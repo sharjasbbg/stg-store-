@@ -31,13 +31,15 @@ body{font-family:Arial;background:#f5f5f5}
 .filter-title span{font-size:13px;color:#007bff;cursor:pointer}
 .filter-tiles{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;scroll-behavior:auto;-webkit-overflow-scrolling:touch}
 .filter-tiles::-webkit-scrollbar{display:none}
-/* BIG CATEGORY BOX */
 .filter-tile{min-width:220px;height:195px;text-align:center;cursor:pointer;border:2px solid transparent;border-radius:18px;padding:10px;background:#f8f8f8;flex-shrink:0;transition:transform 0.2s, border-color 0.2s;will-change:transform}
 .filter-tile.active{border-color:#007bff;background:#e7f3ff;transform:scale(1.04)}
 .filter-tile img{width:100%;height:138px;object-fit:cover;border-radius:12px;margin-bottom:8px}
 .filter-tile p{font-size:15px;font-weight:900;margin:0;line-height:1.2}
-.filter-tile.brand{background:#0d1b3e;display:flex;align-items:center;justify-content:center}
-.filter-tile.brand p{color:#fff;font-size:16px;font-weight:900}
+/* BRAND - LOGO FEEL - WHITE BG, BIG BOLD NAME */
+.filter-tile.brand{background:#ffffff!important;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #111!important;box-shadow:0 6px 18px rgba(0,0,0,0.12);padding:14px 10px}
+.filter-tile.brand p{color:#111!important;font-size:24px!important;font-weight:900!important;letter-spacing:1.5px;text-transform:uppercase;line-height:1.1;text-align:center}
+.filter-tile.brand small{display:block;font-size:11px;letter-spacing:3px;color:#888;font-weight:700;margin-top:6px}
+.filter-tile.brand.active{border-color:#007bff!important;background:#e7f3ff!important;box-shadow:0 6px 20px rgba(0,123,255,0.25)}
 .filter-tile.all{background:#28a745;display:flex;align-items:center;justify-content:center}
 .filter-tile.all p{color:#fff;font-size:17px;font-weight:900}
 .filters{padding:10px 15px;background:#fff;display:flex;gap:8px;align-items:center;border-top:1px solid #eee;overflow-x:auto}
@@ -53,7 +55,7 @@ body{font-family:Arial;background:#f5f5f5}
 .drawer-sec h4{font-size:14px;margin-bottom:10px;color:#333;border-bottom:1px solid #eee;padding-bottom:6px}
 .drawer-item{padding:14px 12px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:700;border:1px solid #eee;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
 .drawer-item.active{background:#e7f3ff;border-color:#007bff;color:#007bff}
-.drawer-item.brand-item{background:#0d1b3e;color:#fff}
+.drawer-item.brand-item{background:#fff;color:#111;border:2px solid #111;font-size:17px;font-weight:900;letter-spacing:0.5px}
 .brand-info-card{background:#fff;margin:12px 15px 0;border-left:5px solid #111;padding:14px 15px;display:flex;gap:12px;align-items:flex-start;border-radius:0 10px 10px 0;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
 .brand-info-card.sipro{border-left-color:#ff3b30}
 .brand-info-card h2{font-size:20px;font-weight:900}
@@ -175,7 +177,7 @@ function applyPriceVisibility(){const btn=document.getElementById('priceToggleBt
 function togglePrice(){showPrice=!showPrice;applyPriceVisibility();}
 function openDrawer(){document.getElementById('sideDrawer').classList.add('active');document.getElementById('drawerOverlay').classList.add('active');}
 function closeDrawer(){document.getElementById('sideDrawer').classList.remove('active');document.getElementById('drawerOverlay').classList.remove('active');}
-// SMOOTH CONTINUOUS ROTATION - No stuck, no jump
+// INFINITE SMOOTH LOOP - NO RETURN TO START
 function startRotation(){
   if(rotateRAF) cancelAnimationFrame(rotateRAF);
   lastFrame = performance.now();
@@ -184,15 +186,14 @@ function startRotation(){
     let dt = now - lastFrame; lastFrame = now;
     if(rotatePaused) return;
     const el = document.getElementById('filterTiles');
-    if(!el || el.children.length < 3) return;
-    // 28px per second = very smooth slow move
-    el.scrollLeft += (dt * 0.028);
-    // Endil ethiyal smooth aayi thirichu thudakkam - jump illa
-    if(el.scrollLeft + el.clientWidth >= el.scrollWidth - 2){
-      // last item kazhinjal 0.8 sec wait cheythu smooth reset
-      // oru cheriya pause koduthu thirichu pokum
-      rotatePaused = true;
-      setTimeout(()=>{ el.scrollTo({left:0, behavior:'smooth'}); setTimeout(()=>{ rotatePaused=false; lastFrame=performance.now(); }, 600); }, 800);
+    if(!el || el.children.length < 4) return;
+    // Speed kootti - 75px per second
+    el.scrollLeft += (dt * 0.075);
+    // Half ethiyal thanne first half-ilekku seamless aayi jump - user-ku ariyilla
+    // duplicate cheythathu kondu same content thanne varum
+    let half = el.scrollWidth / 2;
+    if(el.scrollLeft >= half){
+      el.scrollLeft -= half;
     }
   }
   rotateRAF = requestAnimationFrame(loop);
@@ -213,7 +214,7 @@ if(!navigator.onLine && cached){document.getElementById('offlineBar').style.disp
 fetch(BANNER_CSV+'&cache='+Date.now()).then(r=>r.text()).then(csv=>{const rows=csvToArray(csv);const h=rows[0].map(x=>x.replace(/^"|"$/g,'').trim().toLowerCase());const ti=h.indexOf('type');const ii=h.indexOf('image');banners={};for(let i=1;i<rows.length;i++){const row=rows[i];const type=row[ti]?row[ti].replace(/^"|"$/g,'').trim().toUpperCase().replace(/\s+/g,''):'';const img=getImageUrl(row[ii]?row[ii].replace(/^"|"$/g,'').trim():'');if(!type)continue;if(img) banners[type]=img;}if(banners.LOGO)document.getElementById('logo').src=banners.LOGO;const slides=['MAIN-SLIDER1','MAIN-SLIDER2','MAIN-SLIDER3','MAIN-SLIDER4','MAIN-SLIDER5','MAIN-SLIDER6'].map(k=>banners[k]).filter(s=>s);const slider=document.getElementById('slider');if(slides.length>0){slider.innerHTML=slides.map((s,i)=>'<img src="'+s+'" loading="'+(i==0?'eager':'lazy')+'" class="'+(i===0?'active':'')+'">').join('');let idx=0;setInterval(()=>{const imgs=document.querySelectorAll('.slider img');if(imgs.length>0){imgs[idx].classList.remove('active');idx=(idx+1)%imgs.length;imgs[idx].classList.add('active');}},3500);}}).catch(()=>{});
 fetch(PRODUCTS_CSV+'&cache='+Date.now()).then(r=>r.text()).then(csv=>{allProducts=parseProducts(csv);try{localStorage.setItem('stg_products_cache',JSON.stringify(allProducts));localStorage.setItem('stg_products_time',Date.now().toString());}catch(e){}loadFilterTiles();filterProducts();updateCartCount();applyGridView();}).catch(()=>{if(cached){document.getElementById('offlineBar').style.display='block';try{allProducts=JSON.parse(cached);loadFilterTiles();filterProducts();}catch(e){}}});
 }
-function loadFilterTiles(){const cats=[...new Set(allProducts.map(p=>p.category).filter(c=>c&&c!=='General'))];const brands=[...new Set(allProducts.map(p=>p.brand).filter(b=>b&&b!=='No Brand'))];const div=document.getElementById('filterTiles');let h=`<div class="filter-tile all ${(selectedCat===''&&selectedBrand===''? 'active':'')}" data-type="all"><p>ALL</p></div>`;cats.forEach(cat=>{const key='CAT-'+cat.toUpperCase().replace(/\s+/g,'');const img=banners[key]||'https://via.placeholder.com/110x65?text='+encodeURIComponent(cat);h+=`<div class="filter-tile ${(selectedCat===cat?'active':'')}" data-type="cat" data-value="${cat}"><img src="${img}" loading="lazy"><p>${cat.toUpperCase()}</p></div>`;});brands.forEach(b=>{h+=`<div class="filter-tile brand ${(selectedBrand===b?'active':'')}" data-type="brand" data-value="${b}"><p>${b.toUpperCase()}</p></div>`;});div.innerHTML=h;
+function loadFilterTiles(){const cats=[...new Set(allProducts.map(p=>p.category).filter(c=>c&&c!=='General'))];const brands=[...new Set(allProducts.map(p=>p.brand).filter(b=>b&&b!=='No Brand'))];const div=document.getElementById('filterTiles');let single=`<div class="filter-tile all ${(selectedCat===''&&selectedBrand===''? 'active':'')}" data-type="all"><p>ALL</p></div>`;cats.forEach(cat=>{const key='CAT-'+cat.toUpperCase().replace(/\s+/g,'');const img=banners[key]||'https://via.placeholder.com/110x65?text='+encodeURIComponent(cat);single+=`<div class="filter-tile ${(selectedCat===cat?'active':'')}" data-type="cat" data-value="${cat}"><img src="${img}" loading="lazy"><p>${cat.toUpperCase()}</p></div>`;});brands.forEach(b=>{let sub='OFFICIAL BRAND';if(b.toUpperCase().includes('CONFLO')) sub='PREMIUM • STG';if(b.toUpperCase().includes('SI')) sub='TRAIL BRAND • STG';single+=`<div class="filter-tile brand ${(selectedBrand===b?'active':'')}" data-type="brand" data-value="${b}"><p>${b.toUpperCase()}</p><small>${sub}</small></div>`;});div.innerHTML=single+single;div.scrollLeft=0;
 const dc=document.getElementById('drawerCats');const db=document.getElementById('drawerBrands');if(dc) dc.innerHTML=cats.map(c=>`<div class="drawer-item ${selectedCat===c?'active':''}" data-type="cat" data-value="${c}"><span>${c}</span><span>›</span></div>`).join('')||'<p style="font-size:12px;color:#888">No Category</p>';if(db) db.innerHTML=brands.map(b=>`<div class="drawer-item brand-item ${selectedBrand===b?'active':''}" data-type="brand" data-value="${b}"><span>${b}</span><span>›</span></div>`).join('')||'<p style="font-size:12px;color:#888">No Brand</p>';}
 function filterProducts(){let f=allProducts;if(selectedCat) f=f.filter(p=>p.category===selectedCat);if(selectedBrand) f=f.filter(p=>p.brand===selectedBrand);if(searchText){const s=searchText.toLowerCase();f=f.filter(p=>p.name.toLowerCase().includes(s)||p.brand.toLowerCase().includes(s)||p.category.toLowerCase().includes(s));}if(sortBy==='name') f=[...f].sort((a,b)=>a.name.localeCompare(b.name));if(sortBy==='low') f=[...f].sort((a,b)=>finalPrice(a)-finalPrice(b));if(sortBy==='high') f=[...f].sort((a,b)=>finalPrice(b)-finalPrice(a));renderBrandInfo();displayProducts(f);}
 function getDisplayPrice(p, variantIdx){let base=p.price, offer=p.offer;if(p.variants&&p.variants.length>0 && variantIdx!==undefined){base=p.variants[variantIdx].price;}let fp=base;if(offer>0) fp=base*(1-offer/100);return {base,fp};}
@@ -253,7 +254,6 @@ if(e.target.id==='zoomModal'||e.target.id==='zoomClose')document.getElementById(
 });
 document.addEventListener('change',function(e){if(e.target.classList.contains('qty-input')){setQty(e.target);}if(e.target.classList.contains('variant-select')){const pid=e.target.getAttribute('data-id');const prod=allProducts.find(p=>p.id===pid);const card=e.target.closest('.card');const pr=getDisplayPrice(prod, parseInt(e.target.value));let priceEl=card.querySelector('.price-row');if(priceEl){priceEl.innerHTML=prod.offer>0?'<span class="price-new">'+fmt(pr.fp)+'</span><span class="price-old">'+fmt(pr.base)+'</span><span class="save-tag">SAVE '+prod.offer+'%</span>':'<span class="price-new">'+fmt(pr.fp)+'</span>';}}if(e.target.id==='sortSelect'){sortBy=e.target.value;filterProducts();}});
 document.addEventListener('input',function(e){if(e.target.id==='searchInput'){clearTimeout(searchTimeout);searchTimeout=setTimeout(()=>{searchText=e.target.value;filterProducts();},400);}});
-// Smooth pause on hover / touch
 const ft=document.getElementById('filterTiles');
 ft.addEventListener('mouseenter',()=>{rotatePaused=true;});
 ft.addEventListener('mouseleave',()=>{rotatePaused=false; lastFrame=performance.now();});
