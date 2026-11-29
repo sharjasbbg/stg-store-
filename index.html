@@ -29,16 +29,17 @@ body{font-family:Arial;background:#f5f5f5}
 .filter-section{background:#fff;padding:16px 15px 12px}
 .filter-title{font-size:16px;font-weight:bold;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
 .filter-title span{font-size:13px;color:#007bff;cursor:pointer}
-.filter-tiles{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;scroll-behavior:smooth}
+.filter-tiles{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;scroll-behavior:auto;-webkit-overflow-scrolling:touch}
 .filter-tiles::-webkit-scrollbar{display:none}
-.filter-tile{min-width:160px;height:145px;text-align:center;cursor:pointer;border:2px solid transparent;border-radius:14px;padding:8px;background:#f8f8f8;flex-shrink:0;transition:0.2s}
-.filter-tile.active{border-color:#007bff;background:#e7f3ff;transform:scale(1.05)}
-.filter-tile img{width:100%;height:95px;object-fit:cover;border-radius:10px;margin-bottom:6px}
-.filter-tile p{font-size:13px;font-weight:900;margin:0;line-height:1.2}
+/* BIG CATEGORY BOX */
+.filter-tile{min-width:220px;height:195px;text-align:center;cursor:pointer;border:2px solid transparent;border-radius:18px;padding:10px;background:#f8f8f8;flex-shrink:0;transition:transform 0.2s, border-color 0.2s;will-change:transform}
+.filter-tile.active{border-color:#007bff;background:#e7f3ff;transform:scale(1.04)}
+.filter-tile img{width:100%;height:138px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.filter-tile p{font-size:15px;font-weight:900;margin:0;line-height:1.2}
 .filter-tile.brand{background:#0d1b3e;display:flex;align-items:center;justify-content:center}
-.filter-tile.brand p{color:#fff;font-size:14px;font-weight:900}
+.filter-tile.brand p{color:#fff;font-size:16px;font-weight:900}
 .filter-tile.all{background:#28a745;display:flex;align-items:center;justify-content:center}
-.filter-tile.all p{color:#fff;font-size:15px;font-weight:900}
+.filter-tile.all p{color:#fff;font-size:17px;font-weight:900}
 .filters{padding:10px 15px;background:#fff;display:flex;gap:8px;align-items:center;border-top:1px solid #eee;overflow-x:auto}
 .filters button,.filters select{padding:0 14px;border:1px solid #ddd;border-radius:10px;font-size:14px;background:#f8f8f8;cursor:pointer;height:46px;white-space:nowrap;font-weight:bold;outline:none}
 .search-box{flex:1;min-width:120px;height:46px;padding:0 12px;border:1px solid #ddd;border-radius:10px;font-size:15px;outline:none}
@@ -167,14 +168,35 @@ let allProducts=[];let banners={};let cart=JSON.parse(localStorage.getItem('stg_
 let currentView=localStorage.getItem('stg_view_cols')||'1';
 let showPrice = localStorage.getItem('stg_show_price')!=='0';
 let imgIndexes={};
-let rotatePaused=false;let rotateTimer=null;
+let rotatePaused=false;let rotateRAF=null;let lastFrame=0;
 function fmt(n){return 'SAR '+Number(n).toFixed(2);}
 function finalPrice(p){if(!p.offer||p.offer<=0) return p.price; return p.price*(1-p.offer/100);}
 function applyPriceVisibility(){const btn=document.getElementById('priceToggleBtn');if(showPrice){document.body.classList.remove('hide-price');btn.textContent='👁️ PRICE ON';btn.classList.remove('off');}else{document.body.classList.add('hide-price');btn.textContent='🙈 PRICE OFF';btn.classList.add('off');}localStorage.setItem('stg_show_price',showPrice?'1':'0');}
 function togglePrice(){showPrice=!showPrice;applyPriceVisibility();}
 function openDrawer(){document.getElementById('sideDrawer').classList.add('active');document.getElementById('drawerOverlay').classList.add('active');}
 function closeDrawer(){document.getElementById('sideDrawer').classList.remove('active');document.getElementById('drawerOverlay').classList.remove('active');}
-function startRotation(){if(rotateTimer) clearInterval(rotateTimer);rotateTimer=setInterval(()=>{if(rotatePaused) return;const el=document.getElementById('filterTiles');if(!el||el.children.length<3) return;if(el.scrollLeft + el.clientWidth >= el.scrollWidth - 10){el.scrollTo({left:0,behavior:'smooth'});}else{el.scrollBy({left:170,behavior:'smooth'});}},2200);}
+// SMOOTH CONTINUOUS ROTATION - No stuck, no jump
+function startRotation(){
+  if(rotateRAF) cancelAnimationFrame(rotateRAF);
+  lastFrame = performance.now();
+  function loop(now){
+    rotateRAF = requestAnimationFrame(loop);
+    let dt = now - lastFrame; lastFrame = now;
+    if(rotatePaused) return;
+    const el = document.getElementById('filterTiles');
+    if(!el || el.children.length < 3) return;
+    // 28px per second = very smooth slow move
+    el.scrollLeft += (dt * 0.028);
+    // Endil ethiyal smooth aayi thirichu thudakkam - jump illa
+    if(el.scrollLeft + el.clientWidth >= el.scrollWidth - 2){
+      // last item kazhinjal 0.8 sec wait cheythu smooth reset
+      // oru cheriya pause koduthu thirichu pokum
+      rotatePaused = true;
+      setTimeout(()=>{ el.scrollTo({left:0, behavior:'smooth'}); setTimeout(()=>{ rotatePaused=false; lastFrame=performance.now(); }, 600); }, 800);
+    }
+  }
+  rotateRAF = requestAnimationFrame(loop);
+}
 function csvToArray(csv){const rows=[];let curRow=[];let curCell='';let inQ=false;for(let i=0;i<csv.length;i++){const c=csv[i];const n=csv[i+1];if(c=='"'&&inQ&&n=='"'){curCell+='"';i++;}else if(c=='"'){inQ=!inQ;}else if(c==','&&!inQ){curRow.push(curCell);curCell='';}else if((c=='\n'||c=='\r')&&!inQ){if(curCell||curRow.length>0){curRow.push(curCell);rows.push(curRow);curRow=[];curCell='';}}else if(c!='\r'){curCell+=c;}}if(curCell||curRow.length>0){curRow.push(curCell);rows.push(curRow);}return rows;}
 function getImageUrl(url){if(!url)return'';url=url.trim();if(url.includes('lh3.googleusercontent'))return url;const m=url.match(/\/d\/([a-zA-Z0-9_-]+)/);if(m)return 'https://lh3.googleusercontent.com/d/'+m[1]+'=w400';const m2=url.match(/id=([a-zA-Z0-9_-]+)/);if(m2)return 'https://lh3.googleusercontent.com/d/'+m2[1]+'=w400';return url;}
 function parseImages(imgStr){if(!imgStr) return [];return imgStr.split(/[,|\n]+/).map(s=>getImageUrl(s.trim())).filter(s=>s);}
@@ -231,8 +253,12 @@ if(e.target.id==='zoomModal'||e.target.id==='zoomClose')document.getElementById(
 });
 document.addEventListener('change',function(e){if(e.target.classList.contains('qty-input')){setQty(e.target);}if(e.target.classList.contains('variant-select')){const pid=e.target.getAttribute('data-id');const prod=allProducts.find(p=>p.id===pid);const card=e.target.closest('.card');const pr=getDisplayPrice(prod, parseInt(e.target.value));let priceEl=card.querySelector('.price-row');if(priceEl){priceEl.innerHTML=prod.offer>0?'<span class="price-new">'+fmt(pr.fp)+'</span><span class="price-old">'+fmt(pr.base)+'</span><span class="save-tag">SAVE '+prod.offer+'%</span>':'<span class="price-new">'+fmt(pr.fp)+'</span>';}}if(e.target.id==='sortSelect'){sortBy=e.target.value;filterProducts();}});
 document.addEventListener('input',function(e){if(e.target.id==='searchInput'){clearTimeout(searchTimeout);searchTimeout=setTimeout(()=>{searchText=e.target.value;filterProducts();},400);}});
-document.getElementById('filterTiles').addEventListener('mouseenter',()=>{rotatePaused=true;});
-document.getElementById('filterTiles').addEventListener('mouseleave',()=>{rotatePaused=false;});
+// Smooth pause on hover / touch
+const ft=document.getElementById('filterTiles');
+ft.addEventListener('mouseenter',()=>{rotatePaused=true;});
+ft.addEventListener('mouseleave',()=>{rotatePaused=false; lastFrame=performance.now();});
+ft.addEventListener('touchstart',()=>{rotatePaused=true;},{passive:true});
+ft.addEventListener('touchend',()=>{setTimeout(()=>{rotatePaused=false; lastFrame=performance.now();},1500);},{passive:true});
 window.addEventListener('online',()=>{document.getElementById('offlineBar').style.display='none';loadData(true);});
 window.addEventListener('offline',()=>{document.getElementById('offlineBar').style.display='block';});
 applyPriceVisibility();loadData(false);applyGridView();startRotation();
