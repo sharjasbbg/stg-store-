@@ -10,18 +10,21 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial;background:#f5f5f5}
-.header{background:#fff;padding:10px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 5px rgba(0,0,0,0.1);position:fixed;top:0;left:0;right:0;z-index:9999;height:72px}
-.header-left{display:flex;align-items:center;gap:8px}
+.header{background:#fff;padding:10px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;box-shadow:0 2px 5px rgba(0,0,0,0.1);position:fixed;top:0;left:0;right:0;z-index:9999;height:72px}
+.header-left{display:flex;align-items:center;gap:6px}
 .header img{height:48px}
-.header h1{font-size:17px;color:#333;font-weight:bold}
-.header-right{display:flex;align-items:center;gap:8px}
-.price-top-btn{padding:12px 16px;border:none;border-radius:25px;font-weight:900;font-size:14px;cursor:pointer;background:#111;color:#fff;white-space:nowrap}
+.header h1{font-size:15px;color:#333;font-weight:bold}
+.header-right{display:flex;align-items:center;gap:6px}
+.price-top-btn{padding:11px 12px;border:none;border-radius:25px;font-weight:900;font-size:12px;cursor:pointer;background:#111;color:#fff;white-space:nowrap}
 .price-top-btn.off{background:#dc3545!important}
-.cat-menu-btn{padding:12px 16px;border:1px solid #ddd;border-radius:25px;font-weight:900;font-size:14px;cursor:pointer;background:#fff;white-space:nowrap}
-.cart-badge{background:#28a745;color:#fff;padding:14px 22px;border-radius:30px;font-weight:900;font-size:17px;display:flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(40,167,69,0.4)}
-.cart-badge span{background:#fff;color:#28a745;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.offer-top-btn{padding:11px 12px;border:none;border-radius:25px;font-weight:900;font-size:12px;cursor:pointer;background:#ff6a00;color:#fff;white-space:nowrap}
+.offer-top-btn.off{background:#6c757d!important}
+.cat-menu-btn{padding:11px 12px;border:1px solid #ddd;border-radius:25px;font-weight:900;font-size:12px;cursor:pointer;background:#fff;white-space:nowrap}
+.cart-badge{background:#28a745;color:#fff;padding:12px 16px;border-radius:30px;font-weight:900;font-size:15px;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(40,167,69,0.4)}
+.cart-badge span{background:#fff;color:#28a745;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
 .page-wrapper{padding-top:72px}
 .slider{width:100%;height:380px;overflow:hidden;position:relative;background:#222;display:block}
+body.hide-offer .slider{display:none!important}
 @media(min-width:768px){.slider{height:580px}}
 .slider img,.slider video{width:100%;height:100%;object-fit:cover;position:absolute;opacity:0;transition:1s;top:0;left:0}
 .slider img.active,.slider video.active{opacity:1}
@@ -79,6 +82,7 @@ body{font-family:Arial;background:#f5f5f5}
 body.hide-price .price-row, body.hide-price .price-old, body.hide-price .save-tag{display:none!important}
 body.hide-price .offer-badge{display:none!important}
 body.hide-price .cart-total{display:none!important}
+body.hide-offer .offer-badge{display:none!important}
 .variant-select{width:100%;padding:11px;margin:8px 0;border:1px solid #b3e6b3;border-radius:10px;font-size:13px;background:#e8f8e8;font-weight:bold}
 .qty-box{display:flex!important;margin-top:auto!important;border-radius:12px!important;overflow:hidden!important;height:60px!important;border:2px solid #ddd!important;margin-top:12px!important}
 .qty-box button{border:none!important;font-size:28px!important;font-weight:900!important;cursor:pointer!important;flex:1!important}
@@ -141,7 +145,7 @@ body.hide-price .cart-total{display:none!important}
 <body>
 <div class="header">
 <div class="header-left"><button class="cat-menu-btn" id="catMenuBtn">☰ Category</button><img id="logo" src="https://via.placeholder.com/150x40?text=Logo" loading="lazy"><h1 id="shopName">STERLING</h1></div>
-<div class="header-right"><button class="price-top-btn" id="priceToggleBtn">👁️ PRICE ON</button><div class="cart-badge" id="cartBtn">🛒 <span id="cartCount">0</span></div></div>
+<div class="header-right"><button class="offer-top-btn" id="offerToggleBtn">🎁 OFFER ON</button><button class="price-top-btn" id="priceToggleBtn">👁️ PRICE ON</button><div class="cart-badge" id="cartBtn">🛒 <span id="cartCount">0</span></div></div>
 </div>
 <div id="offlineBar" class="offline-bar">⚠️ OFFLINE MODE - Last Saved Products Showing</div>
 <div class="drawer-overlay" id="drawerOverlay"></div>
@@ -182,12 +186,15 @@ const COL={id:0,name:1,brand:2,price:3,category:4,image:5,stock:6,variants:7,off
 let allProducts=[];let banners={};let cart=JSON.parse(localStorage.getItem('stg_cart_v2')||'{}');let selectedCat='';let selectedBrand='';let searchText='';let sortBy='';
 let currentView=localStorage.getItem('stg_view_cols')||'1';
 let showPrice = localStorage.getItem('stg_show_price')!=='0';
+let showOffer = localStorage.getItem('stg_show_offer')!=='0';
 let imgIndexes={};
 let rotatePaused=false;let rotateRAF=null;let lastFrame=0;
 function fmt(n){return 'SAR '+Number(n).toFixed(2);}
 function finalPrice(p){if(!p.offer||p.offer<=0) return p.price; return p.price*(1-p.offer/100);}
 function applyPriceVisibility(){const btn=document.getElementById('priceToggleBtn');if(showPrice){document.body.classList.remove('hide-price');btn.textContent='👁️ PRICE ON';btn.classList.remove('off');}else{document.body.classList.add('hide-price');btn.textContent='🙈 PRICE OFF';btn.classList.add('off');}localStorage.setItem('stg_show_price',showPrice?'1':'0');}
 function togglePrice(){showPrice=!showPrice;applyPriceVisibility();}
+function applyOfferVisibility(){const btn=document.getElementById('offerToggleBtn');if(showOffer){document.body.classList.remove('hide-offer');btn.textContent='🎁 OFFER ON';btn.classList.remove('off');}else{document.body.classList.add('hide-offer');btn.textContent='🚫 OFFER OFF';btn.classList.add('off');}localStorage.setItem('stg_show_offer',showOffer?'1':'0');}
+function toggleOffer(){showOffer=!showOffer;applyOfferVisibility();}
 function openDrawer(){document.getElementById('sideDrawer').classList.add('active');document.getElementById('drawerOverlay').classList.add('active');}
 function closeDrawer(){document.getElementById('sideDrawer').classList.remove('active');document.getElementById('drawerOverlay').classList.remove('active');}
 function startRotation(){
@@ -255,6 +262,7 @@ if(e.target.id==='resetBtn'){selectedCat='';selectedBrand='';searchText='';sortB
 if(e.target.id==='refreshBtn')loadData(true);
 if(e.target.id==='viewToggleBtn')toggleView();
 if(e.target.id==='priceToggleBtn')togglePrice();
+if(e.target.id==='offerToggleBtn')toggleOffer();
 if(e.target.classList.contains('qty-plus'))changeQty(e.target.getAttribute('data-id'),1);
 if(e.target.classList.contains('qty-minus'))changeQty(e.target.getAttribute('data-id'),-1);
 if(e.target.classList.contains('img-arrow')){e.stopPropagation();changeProductImage(e.target.getAttribute('data-id'), parseInt(e.target.getAttribute('data-dir')));}
@@ -278,7 +286,7 @@ ft.addEventListener('touchstart',()=>{rotatePaused=true;},{passive:true});
 ft.addEventListener('touchend',()=>{setTimeout(()=>{rotatePaused=false; lastFrame=performance.now();},1500);},{passive:true});
 window.addEventListener('online',()=>{document.getElementById('offlineBar').style.display='none';loadData(true);});
 window.addEventListener('offline',()=>{document.getElementById('offlineBar').style.display='block';});
-applyPriceVisibility();loadData(false);applyGridView();startRotation();
+applyPriceVisibility();applyOfferVisibility();loadData(false);applyGridView();startRotation();
 </script>
 </body>
 </html>
