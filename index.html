@@ -16,28 +16,33 @@ a{text-decoration:none}
 .nav{display:flex;gap:22px;font-size:13px;font-weight:700;letter-spacing:1px}
 .nav a{color:#ddd}
 .shop-btn{background:#c9a227;color:#111!important;padding:13px 24px;border-radius:30px;font-weight:900;font-size:14px;cursor:pointer;border:none}
-.hero{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:#111}
+.hero{position:relative;min-height:600px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:#111}
 .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.55}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.45),rgba(0,0,0,0.85))}
-.hero-content{position:relative;z-index:2;padding:50px 18px;max-width:800px}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.45),rgba(0,0,0,0.88))}
+.hero-content{position:relative;z-index:2;padding:60px 18px;max-width:850px}
 .hero-content small{letter-spacing:4px;color:#c9a227;font-weight:800;font-size:11px}
-.hero-content h1{font-size:48px;line-height:1.05;color:#fff;margin:14px 0;font-weight:900}
+.hero-content h1{font-size:52px;line-height:1.05;color:#fff;margin:14px 0;font-weight:900}
 .hero-content h1 span{color:#c9a227}
-.hero-content p{font-size:16px;color:#ddd;line-height:1.7;max-width:620px;margin:0 auto}
+.hero-content p{font-size:16px;color:#ddd;line-height:1.7;max-width:650px;margin:0 auto}
 .hero-btns{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{padding:16px 30px;border-radius:30px;font-weight:900;font-size:15px;display:inline-block;cursor:pointer;border:none}
 .btn-gold{background:#c9a227;color:#111}
 .btn-white{background:#fff;color:#111}
 .btn-outline{background:transparent;color:#fff;border:2px solid #fff}
+.btn-green{background:#28a745;color:#fff}
 .stats{background:#fff;display:flex;box-shadow:0 15px 35px rgba(0,0,0,0.25);margin:-30px 18px 0;border-radius:18px;overflow:hidden;position:relative;z-index:3}
-.stat{flex:1;padding:20px 8px;text-align:center;border-right:1px solid #eee}
+.stat{flex:1;padding:22px 8px;text-align:center;border-right:1px solid #eee}
 .stat:last-child{border:none}
 .stat b{font-size:24px;display:block}
 .stat span{font-size:11px;color:#888;letter-spacing:1px}
-.section{padding:44px 18px;max-width:1080px;margin:0 auto;background:#fff}
-.section h2{font-size:30px;margin-bottom:8px;font-weight:900}
+.section{padding:52px 18px;max-width:1080px;margin:0 auto;background:#fff}
+.section.gray{background:#fafafa}
+.section.dark{background:#0f0f0f;color:#fff;max-width:none}
+.section.dark h2{color:#fff}
+.section.dark p.sub{color:#bbb}
+.section h2{font-size:32px;margin-bottom:8px;font-weight:900}
 .section h2 span{color:#c9a227}
-.section p.sub{color:#666;font-size:14px;line-height:1.7;max-width:700px}
+.section p.sub{color:#666;font-size:14px;line-height:1.7;max-width:720px}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
 @media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}.hero-content h1{font-size:34px}.nav{display:none}}
 .g-card{border-radius:18px;overflow:hidden;position:relative;height:260px;cursor:pointer;background:#eee;display:block}
@@ -59,17 +64,42 @@ a{text-decoration:none}
 .brand-card .count{position:absolute;top:12px;right:12px;background:#c9a227;color:#111;font-size:11px;font-weight:900;padding:5px 10px;border-radius:20px}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
 @media(max-width:700px){.features{grid-template-columns:1fr}}
-.feat{background:#f8f8f8;border-radius:16px;padding:20px}
-.feat span{font-size:28px}
+.feat{background:#f8f8f8;border-radius:16px;padding:22px}
+.feat span{font-size:30px}
 .feat b{font-size:16px;display:block;margin:8px 0 6px}
 .feat p{font-size:13px;color:#666;line-height:1.6}
-.cta{background:linear-gradient(135deg,#111,#3a2d00);color:#fff;text-align:center;padding:42px 20px;border-radius:22px}
-.cta h2{font-size:28px;color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid #eee;border-radius:18px;padding:22px;text-align:center;position:relative}
+.step b.num{width:52px;height:52px;background:#c9a227;color:#111;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 12px}
+.step h4{font-size:16px;margin-bottom:8px}
+.step p{font-size:13px;color:#666;line-height:1.6}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+@media(max-width:700px){.reviews{grid-template-columns:1fr}}
+.review{background:#fff;border-radius:16px;padding:22px;border:1px solid #eee}
+.review .stars{color:#c9a227;font-size:16px;margin-bottom:10px}
+.review p{font-size:13px;color:#555;line-height:1.7}
+.review b{display:block;margin-top:12px;font-size:14px}
+.review small{color:#888}
+.areas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.area{background:#fff;border:1px solid #eee;padding:10px 18px;border-radius:30px;font-weight:700;font-size:13px}
+.area.hot{background:#c9a227;border-color:#c9a227}
+.faq{margin-top:22px}
+.faq-item{background:#f8f8f8;border-radius:14px;padding:18px 20px;margin-bottom:12px;cursor:pointer}
+.faq-item b{font-size:15px}
+.faq-item p{font-size:13px;color:#666;line-height:1.6;margin-top:8px}
+.cta{background:linear-gradient(135deg,#111,#3a2d00);color:#fff;text-align:center;padding:48px 20px;border-radius:22px}
+.cta h2{font-size:30px;color:#fff}
 .cta p{color:#ddd;margin:10px 0 22px;font-size:14px}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
 @media(max-width:700px){.contact{grid-template-columns:1fr}}
 .contact-box{background:#f8f8f8;border-radius:16px;padding:22px;line-height:1.8;font-size:14px}
-.footer{background:#0a0a0a;padding:30px 18px 110px;text-align:center;border-top:1px solid #222}
+.footer{background:#0a0a0a;padding:36px 18px 110px;text-align:center;border-top:1px solid #222;color:#bbb}
+.footer-grid{max-width:1080px;margin:0 auto 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:left}
+@media(max-width:700px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
+.footer-grid h4{color:#fff;margin-bottom:12px;font-size:14px;letter-spacing:1px}
+.footer-grid a,.footer-grid p{color:#bbb;font-size:13px;line-height:2;display:block}
 .dev-badge{display:inline-flex;align-items:center;gap:12px;background:#1a1a1a;padding:12px 22px 12px 12px;border-radius:60px;border:1px solid #333}
 .dev-badge img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #c9a227}
 .dev-badge small{font-size:9px;letter-spacing:2px;color:#999;font-weight:700}
@@ -203,7 +233,7 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 <div class="topbar"><span>📍 Riyadh, Saudi Arabia</span><span>📞 +966 55 989 5503 | ✉️ info@sterlingtradings.com</span></div>
 <div class="corp-header">
 <div class="logo">STERLING <span>TRADINGS</span></div>
-<div class="nav"><a href="#gallery">COLLECTION</a><a href="#brands">BRANDS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div>
+<div class="nav"><a href="#gallery">COLLECTION</a><a href="#brands">BRANDS</a><a href="#how">HOW TO ORDER</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div>
 <button class="shop-btn" onclick="showCatalog('')">🛍️ View Products →</button>
 </div>
 <button class="full-catalog-bar" onclick="showCatalog('')">🛍️ CLICK HERE TO VISIT FULL CATALOG → LIVE PRICE & OFFERS</button>
@@ -212,7 +242,7 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 <div class="hero-content">
 <small>STERLING TRADINGS • RIYADH • KSA</small>
 <h1>Everything You Need.<br><span>One Trusted Place.</span></h1>
-<p>From daily essentials to bulk wholesale - 6 Brands. Live catalogue, live offers, easy WhatsApp ordering.</p>
+<p>From daily essentials to bulk wholesale - 6 Brands. Live catalogue, live offers, easy WhatsApp ordering. Shops, businesses & homes - ellavarkkum oru solution.</p>
 <div class="hero-btns">
 <button class="btn btn-gold" onclick="showCatalog('')">🛍️ Shop Products Now →</button>
 <a class="btn btn-white" href="https://wa.me/966559895503?text=Hello%20Sterling%20Tradings">💬 WhatsApp Us</a>
@@ -225,15 +255,17 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 <div class="stat"><b>10+2</b><span>FOC OFFERS</span></div>
 <div class="stat"><b>Fast</b><span>DELIVERY</span></div>
 </div>
+
 <div class="section" id="gallery">
 <h2>Our <span>Collection</span> <span style="font-size:12px;background:#fff3cd;padding:5px 10px;border-radius:20px;color:#856404">ORIGINAL CATALOG PHOTOS</span></h2>
-<p class="sub">Ithil kanikkunna photos ellam ninte catalog / banner sheet-il ninnum thanne auto varunnathaanu.</p>
+<p class="sub">Ithil kanikkunna photos ellam ninte catalog / banner sheet-il ninnum thanne auto varunnathaanu. Photo-il click cheythal direct catalogue-ilek pokum.</p>
 <div class="gallery" id="galleryGrid"></div>
 <div style="text-align:center;margin-top:22px"><button class="btn btn-gold" onclick="showCatalog('')">View Full Catalogue →</button></div>
 </div>
-<div class="section" id="brands" style="background:#fafafa">
+
+<div class="section gray" id="brands">
 <h2>Our <span>Brands</span> - 6 Brands</h2>
-<p class="sub">Brand-il click cheythal direct aa brand-inte products mathram ulla catalogue thurakkum.</p>
+<p class="sub">Brand-il click cheythal direct aa brand-inte products mathram ulla catalogue thurakkum. Ellam Sterling Tradings-inte own brands aanu.</p>
 <div class="brands">
 <a class="brand-card" onclick="showCatalog('STG')"><span class="count" id="count-STG"></span><img id="brandImgSTG" src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800&q=80"><div class="b-body"><h3 style="color:#b8961a">STERLING • STG</h3><span class="tag">HOUSE BRAND • TRUSTED</span><p>STG is our own house brand - direct sourcing, best wholesale rate, regular supply for shops across KSA.</p><span class="go">View STG Products →</span></div></a>
 <a class="brand-card" onclick="showCatalog('SIPRO')"><span class="count" id="count-SIPRO"></span><img id="brandImgSIPRO" src="https://images.unsplash.com/photo-1584813470613-5b1c1cad3d69?w=800&q=80"><div class="b-body"><h3 style="color:#d00000">SI PRO • SIPRO</h3><span class="tag">SMART VALUE • STG</span><p>Sipro is our smart, strategic extension brand - flexible, adaptive and built to support both STG and Conflo.</p><span class="go">View Si Pro Products →</span></div></a>
@@ -243,35 +275,104 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 <a class="brand-card" onclick="showCatalog('SALVO')"><span class="count" id="count-SALVO"></span><img id="brandImgSALVO" src="https://images.unsplash.com/photo-1587855049254-351f4e55fe2a?w=800&q=80"><div class="b-body"><h3 style="color:#0a7a2a">SALVO</h3><span class="tag">VALUE • EVERYDAY • STG</span><p>Salvo - everyday value range. Correct price, correct stock, for daily needs and bulk supply.</p><span class="go">View Salvo Products →</span></div></a>
 </div>
 </div>
+
 <div class="section" id="about">
 <h2>About <span>Sterling Tradings</span></h2>
 <p class="sub">We supply to shops, businesses and customers across Saudi Arabia. Genuine stock, fair price, and on-time delivery. Bulk wholesale aano, single item aano - WhatsApp-ilum online catalogue-ilum ordering easy aanu.</p>
+<p class="sub" style="margin-top:12px">Sterling Tradings thudangiyathu oru simple idea-yil ninnum - Riyadh-il ulla ella shop-kum veedukalkkum nalla products correct price-il kittanam. Innu 6 brands-um 500+ products-um ayi njagal KSA full-il supply cheyyunnu. Njangalude ella product-um direct sourcing aanu, athu kondaanu price kuravum quality kooduthalum.</p>
+<p class="sub" style="margin-top:12px">Shop owners-nu vendi special wholesale rate, regular supply, FOC offers pole 10+2, fast delivery - ellam undu. Veettil use cheyyunnavarkku vendi single piece-um easy aayi order cheyyam. Catalogue-il price live aanu, offer ON/OFF cheyyam, cart-il add cheythu WhatsApp-il oru click-il order cheyyam.</p>
 <div class="features">
-<div class="feat"><span>✅</span><b>Genuine Stock</b><p>All products checked and sourced directly.</p></div>
-<div class="feat"><span>💰</span><b>Wholesale Rate</b><p>Best market rate for bulk and retail. Special offers like 10+2 FOC regularly.</p></div>
-<div class="feat"><span>🚚</span><b>Fast Delivery</b><p>Quick delivery in Riyadh and across KSA.</p></div>
+<div class="feat"><span>✅</span><b>Genuine Stock</b><p>All products checked and sourced directly. No duplicate, no compromise. Ella stock-um verify cheythathaanu.</p></div>
+<div class="feat"><span>💰</span><b>Wholesale Rate</b><p>Best market rate for bulk and retail. Special offers like 10+2 FOC regularly. Shop-kku special rate undu.</p></div>
+<div class="feat"><span>🚚</span><b>Fast Delivery</b><p>Quick delivery in Riyadh and across KSA. Order today, receive soon. Same-day delivery Riyadh-il.</p></div>
+<div class="feat"><span>📦</span><b>Bulk Supply</b><p>Carton, bulk, wholesale - ellam ready stock. Regular supply vendi monthly plan-um undu.</p></div>
+<div class="feat"><span>💬</span><b>Easy Ordering</b><p>Catalogue-il ninnu select cheythu WhatsApp-il order. No app download venda, no account venda.</p></div>
+<div class="feat"><span>🤝</span><b>Trusted Partner</b><p>100+ shops already Sterling-il ninnum regular aayi edukunnu. Long-term relationship aanu njangalude lakshyam.</p></div>
 </div>
 </div>
+
+<div class="section gray" id="how">
+<h2>How To <span>Order</span> - 4 Easy Steps</h2>
+<p class="sub">Order cheyyan 2 minute mathi. App download venda, account venda.</p>
+<div class="steps">
+<div class="step"><b class="num">1</b><h4>🛍️ Catalogue Open Cheyyu</h4><p>View Products click cheythu live catalogue thurakku. Brand, Category wise filter cheyyam.</p></div>
+<div class="step"><b class="num">2</b><h4>✅ Products Select Cheyyu</h4><p>Venam product + / - button vechu cart-il add cheyyu. Offer price auto kanikkum.</p></div>
+<div class="step"><b class="num">3</b><h4>💬 WhatsApp-il Order</h4><p>Cart-il WhatsApp Order click cheythal order message ready aayi WhatsApp thurakkum. Send cheyyuka.</p></div>
+<div class="step"><b class="num">4</b><h4>🚚 Delivery</h4><p>Njangal confirm cheythu delivery arrange cheyyum. Riyadh-il fast delivery, KSA full-il supply.</p></div>
+</div>
+<div style="text-align:center;margin-top:26px"><button class="btn btn-gold" onclick="showCatalog('')">Start Ordering Now →</button></div>
+</div>
+
+<div class="section dark">
+<h2>Bulk & <span>Wholesale</span> - Shops-nu Special</h2>
+<p class="sub">Shop owner aano? Restaurant, supermarket, baqala, cleaning company aano? Ningalkku special wholesale rate undu.</p>
+<div class="features" style="margin-top:24px">
+<div class="feat" style="background:#1a1a1a"><span>🏪</span><b style="color:#fff">Shop Supply</b><p style="color:#bbb">Regular supply for shops. Weekly / monthly delivery plan. Stock out aakilla.</p></div>
+<div class="feat" style="background:#1a1a1a"><span>🎁</span><b style="color:#fff">FOC Offers</b><p style="color:#bbb">10+2, 12+3 pole FOC offers. Catalogue-il After FOC Price-um kanikkum.</p></div>
+<div class="feat" style="background:#1a1a1a"><span>📄</span><b style="color:#fff">PDF Order</b><p style="color:#bbb">Cart-il ninnum PDF download cheythu staff-nu ayakkam, account-nu kodukkam.</p></div>
+</div>
+<div style="text-align:center;margin-top:26px"><a class="btn btn-gold" href="https://wa.me/966559895503?text=I%20want%20wholesale%20rate">Get Wholesale Rate →</a></div>
+</div>
+
+<div class="section">
+<h2>Delivery <span>Areas</span></h2>
+<p class="sub">Riyadh-il fast delivery, KSA full-il supply. Ningalude area ivide undo ennu nokku.</p>
+<div class="areas">
+<span class="area hot">📍 Riyadh - Same Day</span><span class="area hot">📍 Al Khobar</span><span class="area hot">📍 Dammam</span><span class="area">📍 Jeddah</span><span class="area">📍 Makkah</span><span class="area">📍 Madinah</span><span class="area">📍 Qassim</span><span class="area">📍 Abha</span><span class="area">📍 Tabuk</span><span class="area">📍 Hail</span><span class="area">📍 Jizan</span><span class="area">📍 All KSA</span>
+</div>
+<p class="sub" style="margin-top:16px">Riyadh-il same-day / next-day delivery. Vere city-kku courier / transport vazhi 2-4 days-il ethum. Delivery charge order size anusarichu aayirikkum - WhatsApp-il chodichal exact parayam.</p>
+</div>
+
+<div class="section gray">
+<h2>What Our <span>Customers Say</span></h2>
+<p class="sub">100+ shops-um customers-um Sterling-il ninnum regular aayi edukunnu.</p>
+<div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>"Conflo products nalla fast-moving aanu. Price-um correct, delivery-um time-il. Ente shop-il best seller aanu."</p><b>Ahmed - Baqala Owner, Riyadh</b><small>Regular Customer</small></div>
+<div class="review"><div class="stars">★★★★★</div><p>"Catalogue-il ninnum order cheyyan romba easy. WhatsApp-il oru click mathi. Offer price-um clear aayi kanikkum."</p><b>Mohammed - Supermarket, Dammam</b><small>Wholesale Customer</small></div>
+<div class="review"><div class="stars">★★★★★</div><p>"10+2 offer super aanu. Stock-um quality-um nallathaanu. STG products customer-nu ishtam aayi."</p><b>Priya - Shop Owner, Riyadh</b><small>Bulk Buyer</small></div>
+</div>
+</div>
+
+<div class="section">
+<h2>Frequently Asked <span>Questions</span></h2>
+<div class="faq">
+<div class="faq-item"><b>Q: Minimum order ethraya?</b><p>A: Minimum order illa. Oru piece-um order cheyyam. Bulk-nu special rate undu.</p></div>
+<div class="faq-item"><b>Q: Delivery ethra samayam edukkur?</b><p>A: Riyadh-il same-day / next-day. Vere city-kku 2-4 days.</p></div>
+<div class="faq-item"><b>Q: Offer price engane kanikkum?</b><p>A: Catalogue-il OFFER ON aanel 10+2 pole offer-um After FOC Price-um kanikkum. OFFER OFF aanel original price mathram.</p></div>
+<div class="faq-item"><b>Q: Payment engane?</b><p>A: Cash on delivery, bank transfer, STC Pay - WhatsApp-il confirm cheyyam.</p></div>
+<div class="faq-item"><b>Q: Shop-nu wholesale rate kittumo?</b><p>A: Yes. WhatsApp-il "wholesale rate" ennu message ayachal special rate list ayakkam.</p></div>
+</div>
+</div>
+
 <div class="section">
 <div class="cta">
 <h2>Ready to Order?</h2>
-<p>Live catalogue nokku, offer price check cheyyu, 1 minute-il WhatsApp-il order cheyyu.</p>
+<p>Live catalogue nokku, offer price check cheyyu, 1 minute-il WhatsApp-il order cheyyu. 6 brands, 500+ products - ellam oru idathu.</p>
 <button class="btn btn-gold" onclick="showCatalog('')">🛍️ Open Full Catalogue</button>
 <a class="btn btn-outline" href="https://wa.me/966559895503?text=Hello" style="margin-left:8px">💬 Chat Now</a>
 </div>
 </div>
+
 <div class="section" id="contact">
 <h2>Contact <span>Us</span></h2>
 <div class="contact">
-<div class="contact-box"><b>📍 Sterling Tradings</b><br>Riyadh, Saudi Arabia<br>Open: Sat - Thu, 9 AM - 10 PM<br><br>📞 +966 55 989 5503<br>✉️ info@sterlingtradings.com</div>
-<div class="contact-box"><b>🤝 For Shops & Bulk Orders</b><br>Shop owner aano? Special wholesale rate vendi contact cheyyu.<br><br><a href="https://wa.me/966559895503?text=I%20want%20wholesale%20rate" style="font-weight:900;color:#b8961a">Get Wholesale Rate →</a></div>
+<div class="contact-box"><b>📍 Sterling Tradings</b><br>Riyadh, Saudi Arabia<br>Open: Sat - Thu, 9 AM - 10 PM<br>Friday: 4 PM - 10 PM<br><br>📞 +966 55 989 5503<br>✉️ info@sterlingtradings.com<br>🌐 sharjasbbg.github.io/stg</div>
+<div class="contact-box"><b>🤝 For Shops & Bulk Orders</b><br>Shop owner aano? Special wholesale rate, regular supply, FOC offers vendi contact cheyyu.<br><br><a href="https://wa.me/966559895503?text=I%20want%20wholesale%20rate" style="font-weight:900;color:#b8961a">Get Wholesale Rate →</a><br><br><b>📦 Bulk Order?</b><br>Carton / bulk order-nu WhatsApp-il list ayachal same-day quote tharam.</div>
 </div>
 </div>
+
 <div class="footer">
+<div class="footer-grid">
+<div><h4>STERLING TRADINGS</h4><p>Riyadh, Saudi Arabia<br>Trusted wholesale & trading company. 6 own brands, 500+ products.</p></div>
+<div><h4>BRANDS</h4><a onclick="showCatalog('STG')" style="cursor:pointer">STG</a><a onclick="showCatalog('SIPRO')" style="cursor:pointer">SIPRO</a><a onclick="showCatalog('CONFLO')" style="cursor:pointer">CONFLO</a><a onclick="showCatalog('STARK')" style="cursor:pointer">STARK</a><a onclick="showCatalog('STEORRA')" style="cursor:pointer">STEORRA</a><a onclick="showCatalog('SALVO')" style="cursor:pointer">SALVO</a></div>
+<div><h4>QUICK LINKS</h4><a onclick="showCatalog('')" style="cursor:pointer">Full Catalogue</a><a href="#how">How to Order</a><a href="#about">About Us</a><a href="#contact">Contact</a></div>
+<div><h4>CONTACT</h4><p>📞 +966 55 989 5503<br>✉️ info@sterlingtradings.com<br>📍 Riyadh, KSA<br>⏰ Sat-Thu: 9 AM - 10 PM</p></div>
+</div>
 <div class="dev-badge"><img src="https://lh3.googleusercontent.com/d/1PkHJkmTNhcaL1SPMGMGuC2WDue4CtIFq=w200"><div style="text-align:left;line-height:1.2"><small>APP DEVELOPED BY</small><b>Sharjas Naranchirakkal</b></div></div>
-<div style="font-size:11px;color:#777;margin-top:14px">© 2026 Sterling Tradings. All Rights Reserved.</div>
+<div style="font-size:11px;color:#777;margin-top:14px">© 2026 Sterling Tradings. All Rights Reserved. | STG • SIPRO • CONFLO • STARK • STEORRA • SALVO</div>
 </div>
 </div>
+
 <div id="catalogView" style="display:none">
 <div class="cat-header">
 <div class="cat-header-left"><button class="cat-menu-btn" id="catMenuBtn">☰ Category</button><img id="logo" src="https://via.placeholder.com/150x40?text=Logo" loading="lazy"><h1>STERLING</h1></div>
@@ -343,7 +444,7 @@ function updateCartCount(){const t=Object.values(cart).reduce((s,i)=>s+i.qty,0);
 function applyGridView(){const grid=document.getElementById('products');const btn=document.getElementById('viewToggleBtn');grid.classList.remove('cols-1','cols-2','cols-3');if(currentView==='1'){grid.classList.add('cols-1');btn.textContent='🔍 BIG (1)';}else if(currentView==='2'){grid.classList.add('cols-2');btn.textContent='📱 MED (2)';}else{grid.classList.add('cols-3');btn.textContent='📱 SMALL (3)';}localStorage.setItem('stg_view_cols',currentView);}
 function toggleView(){if(currentView==='1')currentView='2';else if(currentView==='2')currentView='3';else currentView='1';applyGridView();}
 function changeProductImage(pid,dir){const prod=allProducts.find(p=>p.id===pid);if(!prod||!prod.images||prod.images.length<=1) return;let idx=imgIndexes[pid]||0;idx=(idx+dir+prod.images.length)%prod.images.length;imgIndexes[pid]=idx;const wrap=document.getElementById('img-wrap-'+pid);if(!wrap) return;wrap.querySelectorAll('img').forEach((im,i)=>{im.classList.toggle('active-img',i===idx);});wrap.querySelectorAll('.img-dots span').forEach((d,i)=>{d.classList.toggle('active',i===idx);});const cnt=wrap.querySelector('.img-count');if(cnt) cnt.textContent=(idx+1)+'/'+prod.images.length;wrap.setAttribute('data-zoom',prod.images[idx]);}
-function renderBrandInfo(){const c=document.getElementById('catBannerContainer');let html='';const key=normBrand(selectedBrand).replace(' ','');const info=BRAND_INFO[normBrand(selectedBrand)]||BRAND_INFO[key];if(selectedBrand&&info){html=`<div class="brand-info-card" style="border-left-color:${info.color}"><div><h2 style="color:${info.color}">${info.title}</h2></div><div><b>${info.title}</b><p>${info.desc}</p></div></div>`;}c.innerHTML=html;}
+function renderBrandInfo(){const c=document.getElementById('catBannerContainer');let html='';const info=BRAND_INFO[normBrand(selectedBrand)]||BRAND_INFO[normBrand(selectedBrand).replace(' ','')];if(selectedBrand&&info){html=`<div class="brand-info-card" style="border-left-color:${info.color}"><div><h2 style="color:${info.color}">${info.title}</h2></div><div><b>${info.title}</b><p>${info.desc}</p></div></div>`;}c.innerHTML=html;}
 function updateBrandCounts(){ALL_BRANDS.forEach(b=>{const cnt=allProducts.filter(p=>brandMatch(p.brand,b)).length;const el=document.getElementById('count-'+b);if(el) el.textContent=cnt>0?cnt+' Products':'New';});}
 function parseProducts(csv){const rows=csvToArray(csv);let list=[];for(let i=1;i<rows.length;i++){const row=rows[i];const gc=(ix)=>{return (row[ix]||'').replace(/^"|"$/g,'').trim();};const idVal=gc(COL.id);const nameVal=gc(COL.name);const brand=gc(COL.brand);const priceVal=gc(COL.price);const category=gc(COL.category);const stock=gc(COL.stock);const imageStr=gc(COL.image);const vr=gc(COL.variants)||'';const offerNote=gc(COL.offerNote)||'';const focRaw=gc(COL.focPrice)||'';let fp=1;if(priceVal){const p=parseFloat(priceVal.replace(/[^0-9.]/g,''));if(!isNaN(p)&&p>0)fp=p;}let focPrice=parseFloat(focRaw.replace(/[^0-9.]/g,''))||0;const fid=(idVal||'product-'+i).toString().replace(/[^a-zA-Z0-9-]/g,'-');let variants=[];if(vr.trim()!==''){try{variants=vr.split(',').map(v=>{const parts=v.split(':');return{size:parts[0].trim(),price:parseFloat(parts[1])||fp};});}catch(e){variants=[];}}const imgs=parseImages(imageStr);list.push({id:fid,name:nameVal,brand:brand||'No Brand',price:fp,category:category||'General',stock:stock||'IN',image:imgs[0]||'',images:imgs,variants:variants,offerNote:offerNote,focPrice:focPrice});}return list;}
 function loadData(force){
@@ -356,7 +457,7 @@ if(banners.LOGO)document.getElementById('logo').src=banners.LOGO;
 if(banners['MAIN-SLIDER1'])document.getElementById('heroImg').src=banners['MAIN-SLIDER1'];
 ALL_BRANDS.forEach(b=>{const el=document.getElementById('brandImg'+b);if(el&&banners[b]) el.src=banners[b];if(el&&b==='SIPRO'&&banners['SI-PRO']) el.src=banners['SI-PRO'];});
 const galleryItems=[{img:banners['MAIN-SLIDER1'],label:'Featured Collection'},{img:banners['MAIN-SLIDER2'],label:'New Arrivals'},{img:banners['MAIN-SLIDER3'],label:'Best Sellers'},{img:banners['MAIN-SLIDER4'],label:'Offer Collection'},{img:banners['MAIN-SLIDER5'],label:'Premium Range'},{img:banners['MAIN-SLIDER6'],label:'Wholesale Range'}].filter(x=>x.img);
-Object.keys(banners).forEach(k=>{if(k.startsWith('CAT-')&&galleryItems.length<6) galleryItems.push({img:banners[k],label:k.replace('CAT-','')});});
+Object.keys(banners).forEach(k=>{if(k.startsWith('CAT-')&&galleryItems.length<9) galleryItems.push({img:banners[k],label:k.replace('CAT-','')});});
 const grid=document.getElementById('galleryGrid');
 if(galleryItems.length>0){grid.innerHTML=galleryItems.map(g=>`<a class="g-card" onclick="showCatalog('')"><img src="${g.img}" loading="lazy"><div class="label"><b>${g.label}</b><span>VIEW →</span></div></a>`).join('');}
 const slides=['MAIN-SLIDER1','MAIN-SLIDER2','MAIN-SLIDER3','MAIN-SLIDER4','MAIN-SLIDER5','MAIN-SLIDER6'].map(k=>banners[k]).filter(s=>s);
@@ -370,9 +471,7 @@ const cats=[...new Set(allProducts.map(p=>p.category).filter(c=>c&&c!=='General'
 let brands=[...new Set(allProducts.map(p=>p.brand).filter(b=>b&&b!=='No Brand'))];
 ALL_BRANDS.forEach(b=>{if(!brands.some(x=>brandMatch(x,b))) brands.push(b);});
 const div=document.getElementById('filterTiles');let single=`<div class="filter-tile all ${(selectedCat===''&&selectedBrand===''? 'active':'')}" data-type="all"><div class="tile-visual all-visual"><b>ALL</b><small>ALL PRODUCTS</small></div><p>ALL</p></div>`;cats.forEach(cat=>{const key='CAT-'+cat.toUpperCase().replace(/\s+/g,'');const img=banners[key]||'https://via.placeholder.com/400x300?text='+encodeURIComponent(cat);single+=`<div class="filter-tile ${(selectedCat===cat?'active':'')}" data-type="cat" data-value="${cat}"><img src="${img}" loading="lazy"><p>${cat.toUpperCase()}</p></div>`;});
-brands.forEach(b=>{const img=banners[normBrand(b).replace(' ','')]||banners[normBrand(b)]||'';
-let visual=img?`<img src="${img}" loading="lazy">`:`<div class="tile-visual"><b>${b.toUpperCase()}</b><small>BRAND • STG</small></div>`;
-single+=`<div class="filter-tile brand ${(selectedBrand&&brandMatch(b,selectedBrand)?'active':'')}" data-type="brand" data-value="${b}">${visual}<p>${b.toUpperCase()}</p></div>`;});
+brands.forEach(b=>{const img=banners[normBrand(b).replace(' ','')]||banners[normBrand(b)]||'';let visual=img?`<img src="${img}" loading="lazy">`:`<div class="tile-visual"><b>${b.toUpperCase()}</b><small>BRAND • STG</small></div>`;single+=`<div class="filter-tile brand ${(selectedBrand&&brandMatch(b,selectedBrand)?'active':'')}" data-type="brand" data-value="${b}">${visual}<p>${b.toUpperCase()}</p></div>`;});
 div.innerHTML=single+single;div.scrollLeft=0;const dc=document.getElementById('drawerCats');const db=document.getElementById('drawerBrands');if(dc) dc.innerHTML=cats.map(c=>`<div class="drawer-item ${selectedCat===c?'active':''}" data-type="cat" data-value="${c}"><span>${c}</span><span>›</span></div>`).join('');if(db) db.innerHTML=brands.map(b=>`<div class="drawer-item brand-item ${(selectedBrand&&brandMatch(b,selectedBrand)?'active':'')}" data-type="brand" data-value="${b}"><span>${b}</span><span>›</span></div>`).join('');}
 function filterProducts(){let f=allProducts;if(selectedCat) f=f.filter(p=>p.category===selectedCat);if(selectedBrand){f=f.filter(p=>brandMatch(p.brand,selectedBrand));}if(searchText){const s=searchText.toLowerCase();f=f.filter(p=>p.name.toLowerCase().includes(s)||p.brand.toLowerCase().includes(s)||p.category.toLowerCase().includes(s));}if(sortBy==='name') f=[...f].sort((a,b)=>a.name.localeCompare(b.name));if(sortBy==='low') f=[...f].sort((a,b)=>finalPrice(a)-finalPrice(b));if(sortBy==='high') f=[...f].sort((a,b)=>finalPrice(b)-finalPrice(a));renderBrandInfo();displayProducts(f);}
 function getDisplayPrice(p,vi){let base=p.price;if(p.variants&&p.variants.length>0&&vi!==undefined){base=p.variants[vi].price;}let fp=base;if(showOffer&&p.focPrice>0) fp=p.focPrice;return{base,fp};}
