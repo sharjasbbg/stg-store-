@@ -1,297 +1,162 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STERLING TRADINGS (STG)</title>
-<link rel="preconnect" href="https://docs.google.com">
-<link rel="preconnect" href="https://lh3.googleusercontent.com">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<title>STERLING TRADINGS - Corporate | Conflo & Si Pro</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial;background:#f5f5f5}
-.header{background:#fff;padding:10px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;box-shadow:0 2px 5px rgba(0,0,0,0.1);position:fixed;top:0;left:0;right:0;z-index:9999;height:72px}
-.header-left{display:flex;align-items:center;gap:6px}
-.header img{height:48px}
-.header h1{font-size:15px;color:#333;font-weight:bold}
-.header-right{display:flex;align-items:center;gap:6px}
-.price-top-btn{padding:11px 12px;border:none;border-radius:25px;font-weight:900;font-size:12px;cursor:pointer;background:#111;color:#fff;white-space:nowrap}
-.price-top-btn.off{background:#dc3545!important}
-.offer-top-btn{padding:11px 12px;border:none;border-radius:25px;font-weight:900;font-size:12px;cursor:pointer;background:#ff6a00;color:#fff;white-space:nowrap}
-.offer-top-btn.off{background:#6c757d!important}
-.cat-menu-btn{padding:11px 12px;border:1px solid #ddd;border-radius:25px;font-weight:900;font-size:12px;cursor:pointer;background:#fff;white-space:nowrap}
-.cart-badge{background:#28a745;color:#fff;padding:12px 16px;border-radius:30px;font-weight:900;font-size:15px;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(40,167,69,0.4)}
-.cart-badge span{background:#fff;color:#28a745;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
-.page-wrapper{padding-top:72px}
-.slider{width:100%;height:380px;overflow:hidden;position:relative;background:#222;display:block}
-@media(min-width:768px){.slider{height:580px}}
-.slider img,.slider video{width:100%;height:100%;object-fit:cover;position:absolute;opacity:0;transition:1s;top:0;left:0}
-.slider img.active,.slider video.active{opacity:1}
-.sticky-wrap{position:sticky;top:72px;z-index:900;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,0.15)}
-.filter-section{background:#fff;padding:16px 15px 12px}
-.filter-title{font-size:16px;font-weight:bold;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.filter-title span{font-size:13px;color:#007bff;cursor:pointer}
-.filter-tiles{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;scroll-behavior:auto;-webkit-overflow-scrolling:touch}
-.filter-tiles::-webkit-scrollbar{display:none}
-.filter-tile{min-width:220px;width:220px;height:195px;text-align:center;cursor:pointer;border:2px solid #eee;border-radius:18px;padding:10px;background:#ffffff;flex-shrink:0;transition:transform 0.2s, border-color 0.2s, box-shadow 0.2s;will-change:transform;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(0,0,0,0.06)}
-.filter-tile.active{border-color:#007bff;background:#e7f3ff;transform:scale(1.04);box-shadow:0 6px 18px rgba(0,123,255,0.20)}
-.filter-tile img{width:100%;height:138px;object-fit:cover;border-radius:12px;margin-bottom:8px;background:#f8f8f8}
-.filter-tile p{font-size:15px;font-weight:900;margin:0;line-height:1.2;color:#111;text-transform:uppercase;letter-spacing:0.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.filter-tile .tile-visual{width:100%;height:138px;border-radius:12px;margin-bottom:8px;background:#f8f8f8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.filter-tile .tile-visual b{font-size:22px;font-weight:900;color:#111;letter-spacing:1px;line-height:1.1;text-transform:uppercase}
-.filter-tile .tile-visual small{font-size:11px;letter-spacing:2px;color:#888;font-weight:700}
-.filter-tile .tile-visual.all-visual{background:#28a745}
-.filter-tile .tile-visual.all-visual b{color:#fff;font-size:26px}
-.filter-tile .tile-visual.all-visual small{color:#d4edda}
-.filter-tile.brand{border-color:#eee}
-.filter-tile.all{border-color:#eee}
-.filters{padding:10px 15px;background:#fff;display:flex;gap:8px;align-items:center;border-top:1px solid #eee;overflow-x:auto}
-.filters button,.filters select{padding:0 14px;border:1px solid #ddd;border-radius:10px;font-size:14px;background:#f8f8f8;cursor:pointer;height:46px;white-space:nowrap;font-weight:bold;outline:none}
-.search-box{flex:1;min-width:120px;height:46px;padding:0 12px;border:1px solid #ddd;border-radius:10px;font-size:15px;outline:none}
-.drawer-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:10001}
-.drawer-overlay.active{display:block}
-.side-drawer{position:fixed;top:0;left:-320px;width:300px;max-width:85vw;height:100%;background:#fff;z-index:10002;transition:0.3s;overflow-y:auto;box-shadow:2px 0 15px rgba(0,0,0,0.3);display:flex;flex-direction:column}
-.side-drawer.active{left:0}
-.drawer-head{background:#111;color:#fff;padding:18px;font-weight:900;font-size:18px;display:flex;justify-content:space-between;align-items:center}
-.drawer-head button{background:#fff;color:#000;border:none;width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer}
-.drawer-sec{padding:14px}
-.drawer-sec h4{font-size:14px;margin-bottom:10px;color:#333;border-bottom:1px solid #eee;padding-bottom:6px}
-.drawer-item{padding:14px 12px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:700;border:1px solid #eee;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;background:#fff;color:#111}
-.drawer-item.active{background:#e7f3ff;border-color:#007bff;color:#007bff}
-.drawer-item.brand-item{background:#fff;color:#111;border:2px solid #eee;font-size:15px;font-weight:900}
-.brand-info-card{background:#fff;margin:12px 15px 0;border-left:5px solid #111;padding:14px 15px;display:flex;gap:12px;align-items:flex-start;border-radius:0 10px 10px 0;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.brand-info-card.sipro{border-left-color:#ff3b30}
-.brand-info-card h2{font-size:20px;font-weight:900}
-.brand-info-card b{font-size:13px;display:block;margin-bottom:4px}
-.brand-info-card p{font-size:12px;color:#555;line-height:1.5}
-.brand-info-card .logo-text{min-width:90px}
-.grid{display:grid;gap:18px;padding:14px;padding-bottom:20px}
-.grid.cols-2{grid-template-columns:repeat(2,1fr)!important;gap:16px}
-.grid.cols-3{grid-template-columns:repeat(3,1fr)!important;gap:12px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.12);display:flex;flex-direction:column;border:1px solid #eee;position:relative}
-.card.out{opacity:0.55}
-.card-body{padding:16px;display:flex;flex-direction:column;flex:1}
-.card h3{font-size:15px;margin-bottom:6px;min-height:40px;font-weight:800;line-height:1.3;color:#222;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card p{font-size:12px;color:#666;margin:3px 0}
-.price-row{display:flex;align-items:center;gap:8px;margin:8px 0}
-.price-new{font-size:19px;font-weight:900;color:#111}
-.price-old{font-size:14px;color:#999;text-decoration:line-through}
-.offer-badge{position:absolute;top:10px;left:10px;background:#d00000;color:#fff;font-size:13px;font-weight:900;padding:6px 12px;border-radius:20px;z-index:6;box-shadow:0 2px 6px rgba(0,0,0,0.3)}
-.save-tag{background:#e8f8e8;color:#0a7a2a;font-size:12px;font-weight:800;padding:3px 8px;border-radius:10px}
-body.hide-price .price-row, body.hide-price .price-old, body.hide-price .save-tag{display:none!important}
-body.hide-price .offer-badge{display:none!important}
-body.hide-price .cart-total{display:none!important}
-body.hide-offer .offer-badge, body.hide-offer .save-tag, body.hide-offer .price-old, body.hide-offer .offer-note-box{display:none!important}
-.offer-note-box{background:#fff3e0;border:1px dashed #ff6a00;border-radius:10px;padding:10px 12px;margin:8px 0;line-height:1.5}
-.offer-note-box .offer-line{font-size:14px;font-weight:900;color:#e65100}
-.offer-note-box .foc-line{font-size:15px;font-weight:900;color:#0a7a2a;margin-top:2px}
-.offer-note-box .foc-line span{color:#111}
-.variant-select{width:100%;padding:11px;margin:8px 0;border:1px solid #b3e6b3;border-radius:10px;font-size:13px;background:#e8f8e8;font-weight:bold}
-.qty-box{display:flex!important;margin-top:auto!important;border-radius:12px!important;overflow:hidden!important;height:60px!important;border:2px solid #ddd!important;margin-top:12px!important}
-.qty-box button{border:none!important;font-size:28px!important;font-weight:900!important;cursor:pointer!important;flex:1!important}
-.qty-box button:first-child{background:#e0e0e0!important}
-.qty-box button:last-child{background:#28a745!important;color:#fff!important}
-.qty-box input{font-size:22px!important;font-weight:900!important;text-align:center!important;border:none!important;background:#fff!important;width:60px!important;border-left:1px solid #ddd!important;border-right:1px solid #ddd!important}
-.card-img-wrap{position:relative;width:100%;background:#fff;overflow:hidden;cursor:zoom-in}
-.card-img-wrap img{width:100%;object-fit:contain;background:#fff;padding:12px;display:none;content-visibility:auto}
-.card-img-wrap img.active-img{display:block}
-.grid.cols-2 .card-img-wrap img{height:250px}
-.grid.cols-3 .card-img-wrap img{height:180px}
-@media(max-width:480px){.grid.cols-2 .card-img-wrap img{height:200px}.grid.cols-3 .card-img-wrap img{height:150px}.grid{padding:10px}}
-.img-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.6);color:#fff;border:none;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;z-index:5}
-.img-arrow.left{left:8px}.img-arrow.right{right:8px}
-.img-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;gap:5px;justify-content:center;z-index:5}
-.img-dots span{width:8px;height:8px;background:rgba(0,0,0,0.25);border-radius:50%;cursor:pointer}
-.img-dots span.active{background:#007bff;width:18px}
-.img-count{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.7);color:#fff;font-size:12px;padding:4px 9px;border-radius:12px;z-index:5}
-.loading{text-align:center;padding:40px;color:#666}
-.offline-bar{display:none;background:#ff9800;color:#fff;text-align:center;padding:8px;font-size:13px;font-weight:bold;position:fixed;top:72px;left:0;right:0;z-index:9998}
-.whatsapp-float{position:fixed!important;bottom:22px!important;right:18px!important;background:#25D366!important;color:#fff!important;border-radius:60px!important;padding:20px 34px!important;display:flex!important;align-items:center!important;gap:10px!important;box-shadow:0 8px 22px rgba(37,211,102,0.5)!important;z-index:999!important;font-weight:900!important;text-decoration:none!important;font-size:20px!important}
-.whatsapp-float span{font-size:24px}
-.cart-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:10000}
-.cart-modal.active{display:flex;align-items:center;justify-content:center}
-.cart-content{background:#fff;width:92%;max-width:520px;max-height:85vh;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.cart-header{background:#28a745;color:#fff;padding:15px;font-size:18px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
-.cart-close{background:none;border:none;color:#fff;font-size:28px;cursor:pointer}
-.cart-items{flex:1;overflow-y:auto;padding:15px}
-.cart-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #eee;position:relative}
-.cart-item img{width:60px;height:60px;object-fit:contain;background:#f8f8f8;border-radius:5px}
-.cart-item-info{flex:1;padding-right:30px}
-.cart-item-remove{position:absolute;right:0;top:10px;background:#dc3545;color:#fff;border:none;width:24px;height:24px;border-radius:50%;cursor:pointer}
-.cart-actions{padding:15px;display:flex;gap:10px;flex-wrap:wrap}
-.cart-btn{flex:1;min-width:90px;padding:14px;border:none;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px}
-.cart-btn-clear{background:#dc3545;color:#fff}.cart-btn-order{background:#25D366;color:#fff}.cart-btn-pdf{background:#007bff;color:#fff}
-.cart-total{padding:14px 15px;border-top:2px solid #eee;font-weight:900;font-size:18px;display:flex;justify-content:space-between}
-.view-toggle-active{background:#007bff!important;color:#fff!important}
-.zoom-modal img{max-width:90vw;max-height:90vh;object-fit:contain;background:#fff;border-radius:10px}
-.grid.cols-1{padding:16px;gap:26px;background:#ececec}
-.grid.cols-1 .card{flex-direction:row;border-radius:22px;border:none;box-shadow:0 12px 35px rgba(0,0,0,0.15);min-height:390px;background:#fff}
-.grid.cols-1 .card-img-wrap{width:54%;background:radial-gradient(circle at center,#fff 45%,#f5f5f5 100%);display:flex;align-items:center;justify-content:center;border-right:1px solid #eee}
-.grid.cols-1 .card-img-wrap img{height:360px!important;padding:22px;transition:transform 0.45s}
-.grid.cols-1 .card:hover .card-img-wrap img{transform:scale(1.07)}
-.grid.cols-1 .card-body{width:46%;padding:26px 22px;justify-content:center}
-.grid.cols-1 .card h3{font-size:23px!important;min-height:auto;color:#111;font-weight:900;margin-bottom:12px}
-.grid.cols-1 .qty-box{height:64px!important;max-width:360px;border-radius:14px!important;border:2px solid #111!important;margin-top:18px!important}
-.grid.cols-1 .card-img-wrap::after{content:attr(data-brand);position:absolute;top:14px;left:14px;background:#111;color:#fff;font-size:11px;font-weight:900;padding:7px 13px;border-radius:20px;z-index:6;text-transform:uppercase}
-.grid.cols-1 .card-img-wrap[data-brand*="CONFLO"]::after{background:#000}
-.grid.cols-1 .card-img-wrap[data-brand*="SI PRO"]::after,.grid.cols-1 .card-img-wrap[data-brand*="SIPRO"]::after{background:#d00000}
-@media(max-width:768px){.grid.cols-1 .card{flex-direction:column;min-height:auto}.grid.cols-1 .card-img-wrap,.grid.cols-1 .card-body{width:100%}.grid.cols-1 .card-img-wrap img{height:300px!important}}
-.app-footer{background:#fff;color:#111;padding:24px 18px 115px;text-align:center;margin-top:10px;border-top:1px solid #eee}
-.dev-badge{display:inline-flex;align-items:center;gap:12px;background:#f8f8f8;color:#111;padding:12px 22px 12px 12px;border-radius:60px;border:1px solid #eee}
-.dev-badge .dev-photo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
-.dev-badge .dev-text{text-align:left;line-height:1.2}
-.dev-badge .dev-text small{font-size:9px;letter-spacing:2px;color:#888;font-weight:700}
-.dev-badge .dev-text b{font-size:16px;font-weight:900;display:block}
-.app-footer .footer-copy{font-size:11px;color:#aaa;margin-top:14px}
+body{font-family:Arial;background:#fff;color:#111}
+a{text-decoration:none}
+.topbar{background:#111;color:#fff;padding:8px 16px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.topbar b{color:#ffcc00}
+.header{position:sticky;top:0;z-index:999;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span{color:#28a745}
+.nav{display:flex;gap:18px;font-size:14px;font-weight:700}
+.nav a{color:#111}
+.shop-btn{background:#28a745;color:#fff!important;padding:12px 20px;border-radius:30px;font-weight:900;box-shadow:0 4px 12px rgba(40,167,69,0.3)}
+.hero{background:linear-gradient(135deg,#111 0%,#1e7e34 100%);color:#fff;padding:50px 18px 40px;text-align:center}
+.hero small{letter-spacing:3px;color:#ffcc00;font-weight:700;font-size:11px}
+.hero h1{font-size:38px;line-height:1.1;margin:12px 0}
+.hero p{font-size:15px;color:#ddd;max-width:600px;margin:0 auto;line-height:1.6}
+.hero-btns{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:15px 28px;border-radius:30px;font-weight:900;font-size:15px;display:inline-block}
+.btn-green{background:#28a745;color:#fff}
+.btn-white{background:#fff;color:#111}
+.btn-outline{background:transparent;color:#fff;border:2px solid #fff}
+.stats{display:flex;justify-content:center;gap:0;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,0.1);margin:-18px 16px 0;border-radius:16px;overflow:hidden;position:relative}
+.stat{flex:1;padding:18px 8px;text-align:center;border-right:1px solid #eee}
+.stat:last-child{border:none}
+.stat b{font-size:22px;display:block}
+.stat span{font-size:11px;color:#888}
+.section{padding:36px 18px;max-width:1000px;margin:0 auto}
+.section h2{font-size:26px;margin-bottom:8px}
+.section p.sub{color:#666;font-size:14px;line-height:1.6}
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+@media(max-width:600px){.brands{grid-template-columns:1fr}.hero h1{font-size:30px}.nav{display:none}}
+.brand-card{border-radius:18px;padding:24px;border:1px solid #eee;box-shadow:0 4px 16px rgba(0,0,0,0.06)}
+.brand-card.conflo{border-top:5px solid #111}
+.brand-card.sipro{border-top:5px solid #d00000}
+.brand-card h3{font-size:22px;margin-bottom:8px}
+.brand-card p{font-size:13px;color:#555;line-height:1.6}
+.brand-card .tag{display:inline-block;font-size:11px;font-weight:900;padding:5px 10px;border-radius:20px;margin:10px 0;background:#f0f0f0}
+.brand-card a{font-weight:900;color:#007bff;font-size:14px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media(max-width:600px){.features{grid-template-columns:1fr}}
+.feat{background:#f8f8f8;border-radius:14px;padding:18px}
+.feat b{font-size:16px}
+.feat p{font-size:13px;color:#666;margin-top:6px;line-height:1.5}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+@media(max-width:600px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+.cat{border:1px solid #eee;border-radius:14px;padding:18px 10px;text-align:center;font-weight:800;font-size:14px;cursor:pointer}
+.cat span{font-size:28px;display:block;margin-bottom:8px}
+.cta{background:#111;color:#fff;text-align:center;padding:36px 18px;border-radius:20px;margin:0 18px}
+.cta h2{font-size:26px}
+.cta p{color:#ccc;margin:10px 0 20px;font-size:14px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:600px){.contact{grid-template-columns:1fr}}
+.contact-box{background:#f8f8f8;border-radius:14px;padding:20px;line-height:1.7;font-size:14px}
+.contact-box b{font-size:16px}
+.footer{background:#fff;border-top:1px solid #eee;padding:28px 18px 100px;text-align:center}
+.dev-badge{display:inline-flex;align-items:center;gap:12px;background:#f8f8f8;padding:12px 22px 12px 12px;border-radius:60px;border:1px solid #eee}
+.dev-badge img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.dev-badge small{font-size:9px;letter-spacing:2px;color:#888;font-weight:700}
+.dev-badge b{font-size:16px;display:block}
+.wa-float{position:fixed;bottom:20px;right:16px;background:#25D366;color:#fff;padding:16px 26px;border-radius:60px;font-weight:900;z-index:999;box-shadow:0 8px 22px rgba(37,211,102,0.5)}
 </style>
 </head>
 <body>
+
+<div class="topbar"><span>📍 Riyadh, Saudi Arabia</span><span>📞 <b>+966 55 989 5503</b> | ✉️ info@sterlingtradings.com</span></div>
+
 <div class="header">
-<div class="header-left"><button class="cat-menu-btn" id="catMenuBtn">☰ Category</button><img id="logo" src="https://via.placeholder.com/150x40?text=Logo" loading="lazy"><h1 id="shopName">STERLING</h1></div>
-<div class="header-right"><button class="offer-top-btn" id="offerToggleBtn">🎁 OFFER ON</button><button class="price-top-btn" id="priceToggleBtn">👁️ PRICE ON</button><div class="cart-badge" id="cartBtn">🛒 <span id="cartCount">0</span></div></div>
+<div class="logo">STERLING<span> TRADINGS</span></div>
+<div class="nav"><a href="#about">About</a><a href="#brands">Brands</a><a href="#products">Products</a><a href="#contact">Contact</a></div>
+<a class="shop-btn" href="PRODUCTS_APP_LINK">🛍️ View Products →</a>
 </div>
-<div id="offlineBar" class="offline-bar">⚠️ OFFLINE MODE - Last Saved Products Showing</div>
-<div class="drawer-overlay" id="drawerOverlay"></div>
-<div class="side-drawer" id="sideDrawer">
-<div class="drawer-head"><span>☰ Categories</span><button id="drawerClose">&times;</button></div>
-<div class="drawer-sec"><h4>📂 CATEGORY</h4><div id="drawerCats"></div></div>
-<div class="drawer-sec"><h4>🏷️ BRAND</h4><div id="drawerBrands"></div></div>
-<div class="drawer-sec"><button id="drawerAllBtn" style="width:100%;padding:14px;background:#28a745;color:#fff;border:none;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px">SHOW ALL PRODUCTS</button></div>
-</div>
-<div class="page-wrapper">
-<div class="slider" id="slider"></div>
-<div class="sticky-wrap">
-<div class="filter-section"><div class="filter-title">🔍 Filter by Category & Brand <span id="pauseRotateBtn">⏸️ Pause Rotation</span></div><div class="filter-tiles" id="filterTiles"></div></div>
-<div class="filters">
-<button id="resetBtn">Reset All</button>
-<button id="refreshBtn" style="background:#007bff;color:#fff;border:none;">🔄</button>
-<button id="viewToggleBtn" class="view-toggle-active">🔍 BIG VIEW</button>
-<select id="sortSelect"><option value="">Sort By</option><option value="name">Name A-Z</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
-<input type="text" class="search-box" id="searchInput" placeholder="🔍 Search...">
+
+<div class="hero">
+<small>TRUSTED WHOLESALE & TRADING COMPANY</small>
+<h1>Quality Products.<br>Best Prices.<br>Fast Delivery.</h1>
+<p>Sterling Tradings is your trusted partner in Riyadh for high-quality everyday products. From Conflo premium range to Si Pro smart range - all in one place.</p>
+<div class="hero-btns">
+<a class="btn btn-green" href="PRODUCTS_APP_LINK">🛍️ Shop Products Now →</a>
+<a class="btn btn-white" href="https://wa.me/966559895503?text=Hello%20Sterling%20Tradings">💬 WhatsApp Us</a>
 </div>
 </div>
-<div id="catBannerContainer"></div>
-<div class="grid cols-1" id="products"><div class="loading">Loading Products...</div></div>
-<div class="app-footer">
-<div class="dev-badge"><img class="dev-photo" src="https://lh3.googleusercontent.com/d/1PkHJkmTNhcaL1SPMGMGuC2WDue4CtIFq=w200" alt="Sharjas"><div class="dev-text"><small>APP DEVELOPED BY</small><b>Sharjas Naranchirakkal</b></div></div>
-<div class="footer-copy">© 2026 Sterling Tradings. All Rights Reserved.</div>
+
+<div class="stats">
+<div class="stat"><b>500+</b><span>PRODUCTS</span></div>
+<div class="stat"><b>2</b><span>OWN BRANDS</span></div>
+<div class="stat"><b>100%</b><span>TRUSTED</span></div>
+<div class="stat"><b>Fast</b><span>DELIVERY</span></div>
+</div>
+
+<div class="section" id="about">
+<h2>About Sterling Tradings</h2>
+<p class="sub">We supply quality products to shops, businesses and customers across Saudi Arabia. Our focus is simple - genuine products, fair price, and on-time delivery. Whether you need bulk wholesale or single items, we make ordering easy through WhatsApp and our online catalogue.</p>
+<div class="features">
+<div class="feat"><b>✅ Genuine Products</b><p>All products are checked and sourced directly. No duplicate, no compromise.</p></div>
+<div class="feat"><b>💰 Wholesale Price</b><p>Best market price for bulk and retail. Special offers like 10+2 FOC regularly.</p></div>
+<div class="feat"><b>🚚 Fast Delivery</b><p>Quick delivery in Riyadh and across KSA. Order today, receive soon.</p></div>
 </div>
 </div>
-<a href="https://wa.me/966559895503?text=Hello" target="_blank" class="whatsapp-float"><span>💬</span> CHAT</a>
-<div class="cart-modal" id="cartModal"><div class="cart-content"><div class="cart-header"><span>🛒 Your Cart</span><button class="cart-close" id="cartClose">&times;</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><span>Total</span><span id="cartTotal">SAR 0.00</span></div><div class="cart-actions"><button class="cart-btn cart-btn-clear" id="clearCart">Clear</button><button class="cart-btn cart-btn-pdf" id="downloadPDF">📄 PDF</button><button class="cart-btn cart-btn-order" id="orderWhatsApp">WhatsApp Order</button></div></div></div>
-<div class="cart-modal" id="zoomModal"><div class="zoom-modal" style="position:relative"><button class="cart-close" id="zoomClose" style="position:absolute;top:-35px;right:0;background:#fff;color:#000;width:30px;height:30px;border-radius:50%">&times;</button><img id="zoomImg" src=""></div></div>
-<script>
-const SHEET_ID='1f0IojrpWxgWxxOp70KaLrGd5mn0pgFCndztV1v43fqk';
-const PRODUCTS_CSV='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/export?format=csv&gid=0';
-const BANNER_CSV='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=banner';
-const WHATSAPP_NUMBER='966559895503';
-// COLUMNS: A=id, B=name, C=brand, D=price, E=category, F=image, G=stock, H=variants, I=offer_note (eg 10+2), J=foc_price (eg 22)
-const COL={id:0,name:1,brand:2,price:3,category:4,image:5,stock:6,variants:7,offerNote:8,focPrice:9};
-let allProducts=[];let banners={};let cart=JSON.parse(localStorage.getItem('stg_cart_v2')||'{}');let selectedCat='';let selectedBrand='';let searchText='';let sortBy='';
-let currentView=localStorage.getItem('stg_view_cols')||'1';
-let showPrice = localStorage.getItem('stg_show_price')!=='0';
-let showOffer = localStorage.getItem('stg_show_offer')!=='0';
-let imgIndexes={};
-let rotatePaused=false;let rotateRAF=null;let lastFrame=0;
-function fmt(n){return 'SAR '+Number(n).toFixed(2);}
-// Effective price: OFFER ON + FOC price undel -> FOC price, allenkil original price
-function finalPrice(p){if(showOffer && p.focPrice>0) return p.focPrice; return p.price;}
-function applyPriceVisibility(){const btn=document.getElementById('priceToggleBtn');if(showPrice){document.body.classList.remove('hide-price');btn.textContent='👁️ PRICE ON';btn.classList.remove('off');}else{document.body.classList.add('hide-price');btn.textContent='🙈 PRICE OFF';btn.classList.add('off');}localStorage.setItem('stg_show_price',showPrice?'1':'0');}
-function togglePrice(){showPrice=!showPrice;applyPriceVisibility();}
-function applyOfferVisibility(){const btn=document.getElementById('offerToggleBtn');if(showOffer){document.body.classList.remove('hide-offer');btn.textContent='🎁 OFFER ON';btn.classList.remove('off');}else{document.body.classList.add('hide-offer');btn.textContent='🚫 OFFER OFF';btn.classList.add('off');}localStorage.setItem('stg_show_offer',showOffer?'1':'0');}
-function toggleOffer(){showOffer=!showOffer;applyOfferVisibility();filterProducts();}
-function openDrawer(){document.getElementById('sideDrawer').classList.add('active');document.getElementById('drawerOverlay').classList.add('active');}
-function closeDrawer(){document.getElementById('sideDrawer').classList.remove('active');document.getElementById('drawerOverlay').classList.remove('active');}
-function startRotation(){
-  if(rotateRAF) cancelAnimationFrame(rotateRAF);
-  lastFrame = performance.now();
-  function loop(now){
-    rotateRAF = requestAnimationFrame(loop);
-    let dt = now - lastFrame; lastFrame = now;
-    if(rotatePaused) return;
-    const el = document.getElementById('filterTiles');
-    if(!el || el.children.length < 4) return;
-    el.scrollLeft += (dt * 0.075);
-    let half = el.scrollWidth / 2;
-    if(el.scrollLeft >= half){ el.scrollLeft -= half; }
-  }
-  rotateRAF = requestAnimationFrame(loop);
-}
-function csvToArray(csv){const rows=[];let curRow=[];let curCell='';let inQ=false;for(let i=0;i<csv.length;i++){const c=csv[i];const n=csv[i+1];if(c=='"'&&inQ&&n=='"'){curCell+='"';i++;}else if(c=='"'){inQ=!inQ;}else if(c==','&&!inQ){curRow.push(curCell);curCell='';}else if((c=='\n'||c=='\r')&&!inQ){if(curCell||curRow.length>0){curRow.push(curCell);rows.push(curRow);curRow=[];curCell='';}}else if(c!='\r'){curCell+=c;}}if(curCell||curRow.length>0){curRow.push(curCell);rows.push(curRow);}return rows;}
-function getImageUrl(url){if(!url)return'';url=url.trim();if(url.toLowerCase().includes('.mp4')||url.toLowerCase().includes('.webm')||url.toLowerCase().includes('video')) return url;if(url.includes('lh3.googleusercontent'))return url;const m=url.match(/\/d\/([a-zA-Z0-9_-]+)/);if(m)return 'https://lh3.googleusercontent.com/d/'+m[1]+'=w800';const m2=url.match(/id=([a-zA-Z0-9_-]+)/);if(m2)return 'https://lh3.googleusercontent.com/d/'+m2[1]+'=w800';return url;}
-function isVideoUrl(url){if(!url) return false;let u=url.toLowerCase();return u.includes('.mp4')||u.includes('.webm')||u.includes('.mov')||u.includes('video');}
-function parseImages(imgStr){if(!imgStr) return [];return imgStr.split(/[,|\n]+/).map(s=>getImageUrl(s.trim())).filter(s=>s);}
-function updateCartCount(){const t=Object.values(cart).reduce((s,i)=>s+i.qty,0);document.getElementById('cartCount').textContent=t;localStorage.setItem('stg_cart_v2',JSON.stringify(cart));const total=Object.values(cart).reduce((s,i)=>s+i.qty*i.price,0);const el=document.getElementById('cartTotal');if(el)el.textContent=fmt(total);}
-function applyGridView(){const grid=document.getElementById('products');const btn=document.getElementById('viewToggleBtn');grid.classList.remove('cols-1','cols-2','cols-3');if(currentView==='1'){grid.classList.add('cols-1');btn.textContent='🔍 BIG (1)';}else if(currentView==='2'){grid.classList.add('cols-2');btn.textContent='📱 MED (2)';}else{grid.classList.add('cols-3');btn.textContent='📱 SMALL (3)';}localStorage.setItem('stg_view_cols',currentView);}
-function toggleView(){if(currentView==='1')currentView='2';else if(currentView==='2')currentView='3';else currentView='1';applyGridView();}
-function changeProductImage(prodId, dir){const prod = allProducts.find(p=>p.id===prodId);if(!prod||!prod.images||prod.images.length<=1) return;let idx = imgIndexes[prodId]||0;idx = (idx + dir + prod.images.length) % prod.images.length;imgIndexes[prodId]=idx;const wrap = document.getElementById('img-wrap-'+prodId);if(!wrap) return;wrap.querySelectorAll('img').forEach((im,i)=>{im.classList.toggle('active-img', i===idx);});wrap.querySelectorAll('.img-dots span').forEach((d,i)=>{d.classList.toggle('active', i===idx);});const count = wrap.querySelector('.img-count');if(count) count.textContent = (idx+1)+'/'+prod.images.length;wrap.setAttribute('data-zoom', prod.images[idx]);}
-function renderBrandInfo(){const container=document.getElementById('catBannerContainer');let html='';const b = (selectedBrand||'').toUpperCase();if(b.includes('CONFLO')){html=`<div class="brand-info-card"><div class="logo-text"><h2>CONFLO</h2></div><div><b>Conflo - Fast-Moving, High-Demand Brand</b><p>Conflo is our high-rotation brand designed for everyday applications. Known for its dependable quality, modern designs, and competitive pricing.</p></div></div>`;}else if(b.includes('SI PRO')||b.includes('SIPRO')){html=`<div class="brand-info-card sipro"><div class="logo-text"><h2 style="color:#d00000">SI PRO</h2></div><div><b>Sipro - The Trail Brand Supporting STG & Conflo</b><p>Sipro is our smart, strategic extension brand - flexible, adaptive, and built to support both STG and Conflo.</p></div></div>`;}container.innerHTML=html;}
-function parseProducts(csv){const rows=csvToArray(csv);let list=[];for(let i=1;i<rows.length;i++){const row=rows[i];const gc=(ix)=>{return (row[ix]||'').replace(/^"|"$/g,'').trim();};const idVal=gc(COL.id);const nameVal=gc(COL.name);const brand=gc(COL.brand);const priceVal=gc(COL.price);const category=gc(COL.category);const stock=gc(COL.stock);const imageStr=gc(COL.image);const vr=gc(COL.variants)||'';const offerNote=gc(COL.offerNote)||'';const focRaw=gc(COL.focPrice)||'';let fp=1;if(priceVal){const p=parseFloat(priceVal.replace(/[^0-9.]/g,''));if(!isNaN(p)&&p>0)fp=p;}let focPrice=parseFloat(focRaw.replace(/[^0-9.]/g,''))||0;const fid=(idVal||'product-'+i).toString().replace(/[^a-zA-Z0-9-]/g,'-');let variants=[];if(vr.trim()!==''){try{variants=vr.split(',').map(v=>{const parts=v.split(':');let vp=parseFloat(parts[1])||fp;return{size:parts[0].trim(),price:vp,orig:vp};});}catch(e){variants=[];}}const imgs = parseImages(imageStr);list.push({id:fid,name:nameVal,brand:brand||'No Brand',price:fp,category:category||'General',stock:stock||'IN',image:imgs[0]||'',images:imgs,variants:variants,offerNote:offerNote,focPrice:focPrice,offer:0});}return list;}
-function loadData(force){
-const cached=localStorage.getItem('stg_products_cache');const cachedTime=parseInt(localStorage.getItem('stg_products_time')||'0');
-if(!force && cached && (Date.now()-cachedTime < 5*60*1000)){try{allProducts=JSON.parse(cached);loadFilterTiles();filterProducts();updateCartCount();applyGridView();}catch(e){}}
-if(!navigator.onLine && cached){document.getElementById('offlineBar').style.display='block';try{allProducts=JSON.parse(cached);loadFilterTiles();filterProducts();}catch(e){}return;}
-fetch(BANNER_CSV+'&cache='+Date.now()).then(r=>r.text()).then(csv=>{const rows=csvToArray(csv);const h=rows[0].map(x=>x.replace(/^"|"$/g,'').trim().toLowerCase());const ti=h.indexOf('type');const ii=h.indexOf('image');banners={};for(let i=1;i<rows.length;i++){const row=rows[i];const type=row[ti]?row[ti].replace(/^"|"$/g,'').trim().toUpperCase().replace(/\s+/g,''):'';const img=getImageUrl(row[ii]?row[ii].replace(/^"|"$/g,'').trim():'');if(!type)continue;if(img) banners[type]=img;}if(banners.LOGO)document.getElementById('logo').src=banners.LOGO;const slides=['MAIN-SLIDER1','MAIN-SLIDER2','MAIN-SLIDER3','MAIN-SLIDER4','MAIN-SLIDER5','MAIN-SLIDER6'].map(k=>banners[k]).filter(s=>s);const slider=document.getElementById('slider');if(slides.length>0){slider.innerHTML=slides.map((s,i)=>{if(isVideoUrl(s)){return '<video src="'+s+'" '+(i===0?'class="active" autoplay muted loop playsinline':' muted loop playsinline')+'></video>';}else{return '<img src="'+s+'" loading="'+(i==0?'eager':'lazy')+'" class="'+(i===0?'active':'')+'">';}}).join('');let idx=0;setInterval(()=>{const items=document.querySelectorAll('.slider img, .slider video');if(items.length>0){items[idx].classList.remove('active');if(items[idx].tagName==='VIDEO') items[idx].pause();idx=(idx+1)%items.length;items[idx].classList.add('active');if(items[idx].tagName==='VIDEO'){items[idx].play().catch(()=>{});}}},4000);}}).catch(()=>{});
-fetch(PRODUCTS_CSV+'&cache='+Date.now()).then(r=>r.text()).then(csv=>{allProducts=parseProducts(csv);try{localStorage.setItem('stg_products_cache',JSON.stringify(allProducts));localStorage.setItem('stg_products_time',Date.now().toString());}catch(e){}loadFilterTiles();filterProducts();updateCartCount();applyGridView();}).catch(()=>{if(cached){document.getElementById('offlineBar').style.display='block';try{allProducts=JSON.parse(cached);loadFilterTiles();filterProducts();}catch(e){}}});
-}
-function loadFilterTiles(){
-const cats=[...new Set(allProducts.map(p=>p.category).filter(c=>c&&c!=='General'))];
-const brands=[...new Set(allProducts.map(p=>p.brand).filter(b=>b&&b!=='No Brand'))];
-const div=document.getElementById('filterTiles');
-let single=`<div class="filter-tile all ${(selectedCat===''&&selectedBrand===''? 'active':'')}" data-type="all"><div class="tile-visual all-visual"><b>ALL</b><small>ALL PRODUCTS</small></div><p>ALL</p></div>`;
-cats.forEach(cat=>{const key='CAT-'+cat.toUpperCase().replace(/\s+/g,'');const img=banners[key]||'https://via.placeholder.com/400x300?text='+encodeURIComponent(cat);single+=`<div class="filter-tile ${(selectedCat===cat?'active':'')}" data-type="cat" data-value="${cat}"><img src="${img}" loading="lazy"><p>${cat.toUpperCase()}</p></div>`;});
-brands.forEach(b=>{let sub='OFFICIAL BRAND';if(b.toUpperCase().includes('CONFLO')) sub='PREMIUM • STG';if(b.toUpperCase().includes('SI')) sub='TRAIL BRAND • STG';single+=`<div class="filter-tile brand ${(selectedBrand===b?'active':'')}" data-type="brand" data-value="${b}"><div class="tile-visual"><b>${b.toUpperCase()}</b><small>${sub}</small></div><p>${b.toUpperCase()}</p></div>`;});
-div.innerHTML=single+single;div.scrollLeft=0;
-const dc=document.getElementById('drawerCats');const db=document.getElementById('drawerBrands');
-if(dc) dc.innerHTML=cats.map(c=>`<div class="drawer-item ${selectedCat===c?'active':''}" data-type="cat" data-value="${c}"><span>${c}</span><span>›</span></div>`).join('')||'<p style="font-size:12px;color:#888">No Category</p>';
-if(db) db.innerHTML=brands.map(b=>`<div class="drawer-item brand-item ${selectedBrand===b?'active':''}" data-type="brand" data-value="${b}"><span>${b}</span><span>›</span></div>`).join('')||'<p style="font-size:12px;color:#888">No Brand</p>';}
-function filterProducts(){let f=allProducts;if(selectedCat) f=f.filter(p=>p.category===selectedCat);if(selectedBrand) f=f.filter(p=>p.brand===selectedBrand);if(searchText){const s=searchText.toLowerCase();f=f.filter(p=>p.name.toLowerCase().includes(s)||p.brand.toLowerCase().includes(s)||p.category.toLowerCase().includes(s));}if(sortBy==='name') f=[...f].sort((a,b)=>a.name.localeCompare(b.name));if(sortBy==='low') f=[...f].sort((a,b)=>finalPrice(a)-finalPrice(b));if(sortBy==='high') f=[...f].sort((a,b)=>finalPrice(b)-finalPrice(a));renderBrandInfo();displayProducts(f);}
-function getDisplayPrice(p, variantIdx){let base=p.price;if(p.variants&&p.variants.length>0 && variantIdx!==undefined){base=p.variants[variantIdx].price;}let fp=base;if(showOffer && p.focPrice>0) fp=p.focPrice;return {base,fp};}
-function displayProducts(products){const c=document.getElementById('products');if(products.length===0){c.innerHTML='<div class="loading">No Products Found</div>';return;}c.innerHTML=products.map(p=>{let qty=0;let vIdx=0;if(p.variants&&p.variants.length>0){const k=p.id+'_'+p.variants[0].size.replace(/\s/g,'_');const it=cart[k];qty=it?it.qty:0;}else{const it=cart[p.id];qty=it?it.qty:0;}const isOut=p.stock==='OUT';const hasMulti = p.images && p.images.length>1;imgIndexes[p.id]=imgIndexes[p.id]||0;const idx = imgIndexes[p.id];let imagesHtml = '';if(p.images.length>0){imagesHtml = p.images.map((im,i)=>'<img src="'+im+'" loading="lazy" decoding="async" class="'+(i===idx?'active-img':'')+'">').join('');}else{imagesHtml = '<img src="https://via.placeholder.com/400x400?text=No+Image" class="active-img">';}let arrows = hasMulti ? '<button class="img-arrow left" data-id="'+p.id+'" data-dir="-1">‹</button><button class="img-arrow right" data-id="'+p.id+'" data-dir="1">›</button><div class="img-count">'+(idx+1)+'/'+p.images.length+'</div><div class="img-dots">'+p.images.map((_,i)=>'<span class="'+(i===idx?'active':'')+'" data-id="'+p.id+'" data-idx="'+i+'"></span>').join('')+'</div>' : '';const pr=getDisplayPrice(p,0);let priceHtml = '<div class="price-row"><span class="price-new">'+fmt(pr.fp)+'</span></div>';if(showOffer && p.focPrice>0){priceHtml='<div class="price-row"><span class="price-new">'+fmt(pr.fp)+'</span><span class="price-old">'+fmt(pr.base)+'</span></div>';}let badge = (showOffer && (p.offerNote||p.focPrice>0)) ? '<div class="offer-badge">🎁 OFFER</div>' : '';let offerBox='';if(p.offerNote||p.focPrice>0){offerBox='<div class="offer-note-box">'+(p.offerNote?'<div class="offer-line">🎁 OFFER: '+p.offerNote+'</div>':'')+(p.focPrice>0?'<div class="foc-line">After FOC Price: <span>'+fmt(p.focPrice)+'</span></div>':'')+'</div>';}let variantHtml='';if(p.variants&&p.variants.length>0){variantHtml='<select class="variant-select" data-id="'+p.id+'">'+p.variants.map((v,i)=>{let vp=v.price;if(showOffer && p.focPrice>0) vp=p.focPrice;return '<option value="'+i+'">Size: '+v.size+(showPrice?' - '+fmt(vp):'')+'</option>'}).join('')+'</select>';}return '<div class="card '+(isOut?'out':'')+'">'+badge+'<div class="card-img-wrap" id="img-wrap-'+p.id+'" data-zoom="'+(p.images[idx]||p.image)+'" data-brand="'+p.brand+'">'+imagesHtml+arrows+'</div><div class="card-body"><h3>'+(p.name||'')+'</h3><p>Brand: '+p.brand+' | Category: '+p.category+'</p>'+variantHtml+priceHtml+offerBox+'<p>Stock: '+(isOut?'<span style="color:red;font-weight:bold">OUT OF STOCK</span>':p.stock)+'</p><div class="qty-box"><button class="qty-minus" data-id="'+p.id+'" '+(isOut?'disabled':'')+'>-</button><input class="qty-input" id="qty-'+p.id+'" value="'+qty+'" min="0" data-id="'+p.id+'" '+(isOut?'disabled':'')+'><button class="qty-plus" data-id="'+p.id+'" '+(isOut?'disabled':'')+'>+</button></div></div></div>';}).join('');applyGridView();}
-function changeQty(id,d){const prod=allProducts.find(p=>p.id===id);if(!prod) return;let k=id;let price=prod.price;let size='';if(prod.variants&&prod.variants.length>0){const sel=document.querySelector('.variant-select[data-id="'+id+'"]');if(sel){const v=prod.variants[sel.value];k=id+'_'+v.size.replace(/\s/g,'_');price=v.price;size=v.size;}}if(showOffer && prod.focPrice>0) price=prod.focPrice;const inp=document.getElementById('qty-'+id);let val=parseInt(inp.value)||0;val=Math.max(0,val+d);inp.value=val;if(val===0)delete cart[k];else cart[k]={qty:val,name:prod.name,size:size,price:price,image:prod.image,id:prod.id,offerNote:prod.offerNote,focPrice:prod.focPrice};updateCartCount();}
-function setQty(inp){const id=inp.getAttribute('data-id');const prod=allProducts.find(p=>p.id===id);if(!prod) return;let k=id;let price=prod.price;let size='';if(prod.variants&&prod.variants.length>0){const sel=document.querySelector('.variant-select[data-id="'+id+'"]');if(sel){const v=prod.variants[sel.value];k=id+'_'+v.size.replace(/\s/g,'_');price=v.price;size=v.size;}}if(showOffer && prod.focPrice>0) price=prod.focPrice;let val=parseInt(inp.value)||0;val=Math.max(0,val);inp.value=val;if(val===0)delete cart[k];else cart[k]={qty:val,name:prod.name,size:size,price:price,image:prod.image,id:prod.id,offerNote:prod.offerNote,focPrice:prod.focPrice};updateCartCount();}
-function showCart(){const m=document.getElementById('cartModal');const d=document.getElementById('cartItems');const items=Object.entries(cart);updateCartCount();if(items.length===0){d.innerHTML='<div class="loading">Your cart is empty</div>';}else{d.innerHTML=items.map(([key,item])=>{const name=item.size?item.name+' - '+item.size:item.name;let extra='';if(showOffer && item.offerNote) extra='<div style="font-size:11px;color:#e65100;font-weight:bold">🎁 '+item.offerNote+'</div>';if(showOffer && item.focPrice>0) extra+='<div style="font-size:11px;color:#0a7a2a;font-weight:bold">After FOC: '+fmt(item.focPrice)+'</div>';return '<div class="cart-item"><img src="'+item.image+'" loading="lazy"><div class="cart-item-info"><div style="font-weight:bold;font-size:13px">'+name+'</div>'+extra+'<div style="color:#28a745">'+(showPrice? fmt(item.price)+' x '+item.qty+' = '+fmt(item.price*item.qty) : 'Qty: '+item.qty)+'</div></div><button class="cart-item-remove" data-key="'+key+'">&times;</button></div>';}).join('');}m.classList.add('active');}
-function hideCart(){document.getElementById('cartModal').classList.remove('active');}
-function clearCart(){if(!confirm('Clear cart?')) return;cart={};localStorage.removeItem('stg_cart_v2');updateCartCount();document.querySelectorAll('.qty-input').forEach(i=>i.value=0);hideCart();}
-function orderWhatsApp(){const items=Object.values(cart);if(items.length===0){alert('Cart empty!');return;}let total=items.reduce((s,i)=>s+i.qty*i.price,0);let msg='*New Order - STERLING TRADINGS*%0A%0A';items.forEach((it,i)=>{const name=it.size?it.name+' - '+it.size:it.name;let extra='';if(showOffer && it.offerNote) extra=' ('+it.offerNote+')';msg+=(i+1)+'. '+name+extra+(showPrice?' - '+fmt(it.price)+' x '+it.qty+' = '+fmt(it.price*it.qty):' - Qty: '+it.qty)+'%0A';});if(showPrice)msg+='%0A*Total: '+fmt(total)+'*';window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+msg,'_blank');}
-function downloadPDF(){const {jsPDF}=window.jspdf;const items=Object.values(cart);if(items.length===0){alert('Cart empty!');return;}const doc=new jsPDF();let y=20;doc.setFontSize(16);doc.text('STERLING TRADINGS - Order',105,y,{align:'center'});y+=10;doc.setFontSize(11);let total=0;items.forEach((it,i)=>{const name=it.size?it.name+' - '+it.size:it.name;if(y>270){doc.addPage();y=20;}let line=(i+1)+'. '+name.substring(0,50)+(showPrice?' | '+fmt(it.price)+' x '+it.qty+' = '+fmt(it.price*it.qty):' | Qty:'+it.qty);doc.text(line,14,y);y+=8;if(showOffer && it.offerNote){doc.text('   Offer: '+it.offerNote,14,y);y+=8;}total+=it.price*it.qty;});if(showPrice){y+=6;doc.setFontSize(13);doc.text('Total: '+fmt(total),14,y);}doc.save('STG-Order.pdf');}
-let searchTimeout;
-document.addEventListener('click',function(e){
-if(e.target.closest('.drawer-item')){const t=e.target.closest('.drawer-item');const type=t.getAttribute('data-type');const val=t.getAttribute('data-value');if(type==='cat'){selectedCat=val;selectedBrand='';}else if(type==='brand'){selectedBrand=val;selectedCat='';}loadFilterTiles();filterProducts();closeDrawer();return;}
-if(e.target.closest('.filter-tile')){const t=e.target.closest('.filter-tile');const type=t.getAttribute('data-type');const val=t.getAttribute('data-value');if(type==='all'){selectedCat='';selectedBrand='';}else if(type==='cat'){selectedCat=val;selectedBrand='';}else if(type==='brand'){selectedBrand=val;selectedCat='';}loadFilterTiles();filterProducts();}
-if(e.target.id==='catMenuBtn')openDrawer();
-if(e.target.id==='drawerClose'||e.target.id==='drawerOverlay')closeDrawer();
-if(e.target.id==='drawerAllBtn'){selectedCat='';selectedBrand='';loadFilterTiles();filterProducts();closeDrawer();}
-if(e.target.id==='pauseRotateBtn'){rotatePaused=!rotatePaused;e.target.textContent=rotatePaused?'▶️ Start Rotation':'⏸️ Pause Rotation';}
-if(e.target.id==='resetBtn'){selectedCat='';selectedBrand='';searchText='';sortBy='';document.getElementById('searchInput').value='';document.getElementById('sortSelect').value='';loadFilterTiles();filterProducts();}
-if(e.target.id==='refreshBtn')loadData(true);
-if(e.target.id==='viewToggleBtn')toggleView();
-if(e.target.id==='priceToggleBtn')togglePrice();
-if(e.target.id==='offerToggleBtn')toggleOffer();
-if(e.target.classList.contains('qty-plus'))changeQty(e.target.getAttribute('data-id'),1);
-if(e.target.classList.contains('qty-minus'))changeQty(e.target.getAttribute('data-id'),-1);
-if(e.target.classList.contains('img-arrow')){e.stopPropagation();changeProductImage(e.target.getAttribute('data-id'), parseInt(e.target.getAttribute('data-dir')));}
-if(e.target.closest('.img-dots span')){const dot=e.target.closest('.img-dots span');const pid=dot.getAttribute('data-id');const idx=parseInt(dot.getAttribute('data-idx'));imgIndexes[pid]=idx;const prod=allProducts.find(p=>p.id===pid);const wrap=document.getElementById('img-wrap-'+pid);wrap.querySelectorAll('img').forEach((im,i)=>{im.classList.toggle('active-img', i===idx);});wrap.querySelectorAll('.img-dots span').forEach((d,i)=>{d.classList.toggle('active', i===idx);});const cnt=wrap.querySelector('.img-count');if(cnt) cnt.textContent=(idx+1)+'/'+prod.images.length;wrap.setAttribute('data-zoom', prod.images[idx]);}
-if(e.target.id==='cartBtn'||e.target.closest('#cartBtn'))showCart();
-if(e.target.id==='cartClose')hideCart();
-if(e.target.id==='clearCart')clearCart();
-if(e.target.id==='orderWhatsApp')orderWhatsApp();
-if(e.target.id==='downloadPDF')downloadPDF();
-if(e.target.classList.contains('cart-item-remove')){delete cart[e.target.getAttribute('data-key')];updateCartCount();showCart();}
-if(e.target.id==='cartModal')hideCart();
-if(e.target.closest('.card-img-wrap')){const wrap=e.target.closest('.card-img-wrap');if(!e.target.closest('.img-arrow')&&!e.target.closest('.img-dots')){document.getElementById('zoomImg').src=wrap.getAttribute('data-zoom')||wrap.querySelector('img.active-img')?.src;document.getElementById('zoomModal').classList.add('active');}}
-if(e.target.id==='zoomModal'||e.target.id==='zoomClose')document.getElementById('zoomModal').classList.remove('active');
-});
-document.addEventListener('change',function(e){if(e.target.classList.contains('qty-input')){setQty(e.target);}if(e.target.classList.contains('variant-select')){const pid=e.target.getAttribute('data-id');const prod=allProducts.find(p=>p.id===pid);const card=e.target.closest('.card');const pr=getDisplayPrice(prod, parseInt(e.target.value));let priceEl=card.querySelector('.price-row');if(priceEl){priceEl.innerHTML=(showOffer && prod.focPrice>0)?'<span class="price-new">'+fmt(pr.fp)+'</span><span class="price-old">'+fmt(pr.base)+'</span>':'<span class="price-new">'+fmt(pr.fp)+'</span>';}}if(e.target.id==='sortSelect'){sortBy=e.target.value;filterProducts();}});
-document.addEventListener('input',function(e){if(e.target.id==='searchInput'){clearTimeout(searchTimeout);searchTimeout=setTimeout(()=>{searchText=e.target.value;filterProducts();},400);}});
-const ft=document.getElementById('filterTiles');
-ft.addEventListener('mouseenter',()=>{rotatePaused=true;});
-ft.addEventListener('mouseleave',()=>{rotatePaused=false; lastFrame=performance.now();});
-ft.addEventListener('touchstart',()=>{rotatePaused=true;},{passive:true});
-ft.addEventListener('touchend',()=>{setTimeout(()=>{rotatePaused=false; lastFrame=performance.now();},1500);},{passive:true});
-window.addEventListener('online',()=>{document.getElementById('offlineBar').style.display='none';loadData(true);});
-window.addEventListener('offline',()=>{document.getElementById('offlineBar').style.display='block';});
-applyPriceVisibility();applyOfferVisibility();loadData(false);applyGridView();startRotation();
-</script>
+
+<div class="section" id="brands">
+<h2>Our Brands</h2>
+<p class="sub">Two strong brands, one promise - quality.</p>
+<div class="brands">
+<div class="brand-card conflo">
+<h3>CONFLO</h3>
+<span class="tag">PREMIUM • STG</span>
+<p>Conflo is our high-rotation premium brand designed for everyday applications. Dependable quality, modern designs, competitive pricing.</p><br>
+<a href="PRODUCTS_APP_LINK">View Conflo Products →</a>
+</div>
+<div class="brand-card sipro">
+<h3 style="color:#d00000">SI PRO</h3>
+<span class="tag">TRAIL BRAND • STG</span>
+<p>Sipro is our smart, strategic extension brand - flexible, adaptive and built to support both STG and Conflo with smart value products.</p><br>
+<a href="PRODUCTS_APP_LINK">View Si Pro Products →</a>
+</div>
+</div>
+</div>
+
+<div class="section" id="products">
+<h2>Our Product Categories</h2>
+<p class="sub">Click any category to go directly to our live product catalogue with live price & offers.</p>
+<div class="cat-grid">
+<a class="cat" href="PRODUCTS_APP_LINK"><span>🧴</span>Cleaning</a>
+<a class="cat" href="PRODUCTS_APP_LINK"><span>🧻</span>Tissue & Hygiene</a>
+<a class="cat" href="PRODUCTS_APP_LINK"><span>🍽️</span>Household</a>
+<a class="cat" href="PRODUCTS_APP_LINK"><span>📦</span>Bulk / Wholesale</a>
+</div>
+<div style="text-align:center;margin-top:22px"><a class="btn btn-green" href="PRODUCTS_APP_LINK">View Full Catalogue →</a></div>
+</div>
+
+<div class="section">
+<div class="cta">
+<h2>Ready to Order?</h2>
+<p>Browse live catalogue, check offer price, and order in 1 minute via WhatsApp.</p>
+<a class="btn btn-green" href="PRODUCTS_APP_LINK">🛍️ Open Product Catalogue</a>
+<a class="btn btn-outline" href="https://wa.me/966559895503?text=Hello" style="margin-left:8px">💬 Chat Now</a>
+</div>
+</div>
+
+<div class="section" id="contact">
+<h2>Contact Us</h2>
+<div class="contact">
+<div class="contact-box"><b>📍 Sterling Tradings</b><br>Riyadh, Saudi Arabia<br>Open: Sat - Thu, 9 AM - 10 PM<br><br>📞 +966 55 989 5503<br>✉️ info@sterlingtradings.com</div>
+<div class="contact-box"><b>🤝 For Shops & Bulk Orders</b><br>Are you a shop owner? Contact us for special wholesale rate, credit facility and regular supply.<br><br><a href="https://wa.me/966559895503?text=I%20want%20wholesale%20rate" style="font-weight:900;color:#28a745">Get Wholesale Rate →</a></div>
+</div>
+</div>
+
+<div class="footer">
+<div class="dev-badge"><img src="https://lh3.googleusercontent.com/d/1PkHJkmTNhcaL1SPMGMGuC2WDue4CtIFq=w200" alt="Sharjas"><div style="text-align:left;line-height:1.2"><small>APP DEVELOPED BY</small><b>Sharjas Naranchirakkal</b></div></div>
+<div style="font-size:11px;color:#aaa;margin-top:14px">© 2026 Sterling Tradings. All Rights Reserved.</div>
+</div>
+
+<a class="wa-float" href="https://wa.me/966559895503?text=Hello">💬 CHAT</a>
+
 </body>
 </html>
