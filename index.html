@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STERLING TRADINGS | Conflo • Si Pro • STG</title>
+<title>STERLING TRADINGS | STG • SIPRO • CONFLO • STARK • STEORRA • SALVO</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#0a0a0a;color:#111}
 a{text-decoration:none}
-/* ===== CORPORATE ===== */
 .topbar{background:#c9a227;color:#111;padding:9px 18px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:700}
 .corp-header{position:sticky;top:0;z-index:999;background:rgba(10,10,10,0.96);display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #222}
 .logo{font-size:22px;font-weight:900;letter-spacing:2px;color:#fff}
@@ -48,14 +47,16 @@ a{text-decoration:none}
 .g-card .label b{font-size:14px}
 .g-card .label span{font-size:11px;color:#c9a227;font-weight:800}
 .brands{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-@media(max-width:700px){.brands{grid-template-columns:1fr}}
-.brand-card{border-radius:20px;padding:0 0 22px;border:1px solid #eee;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.06);overflow:hidden;cursor:pointer;display:block;color:#111}
+@media(max-width:700px){.brands{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.brands{grid-template-columns:1fr}}
+.brand-card{border-radius:20px;padding:0 0 22px;border:1px solid #eee;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.06);overflow:hidden;cursor:pointer;display:block;color:#111;position:relative}
 .brand-card img{width:100%;height:180px;object-fit:cover}
 .brand-card .b-body{padding:16px 20px 0}
-.brand-card h3{font-size:22px}
+.brand-card h3{font-size:22px;letter-spacing:1px}
 .brand-card .tag{display:inline-block;font-size:11px;font-weight:900;padding:6px 11px;border-radius:20px;margin:10px 0;background:#f5f5f5}
-.brand-card p{font-size:13px;color:#555;line-height:1.6}
+.brand-card p{font-size:13px;color:#555;line-height:1.6;min-height:42px}
 .brand-card .go{font-weight:900;font-size:14px;display:inline-block;margin-top:12px;border-bottom:2px solid #c9a227;padding-bottom:2px}
+.brand-card .count{position:absolute;top:12px;right:12px;background:#c9a227;color:#111;font-size:11px;font-weight:900;padding:5px 10px;border-radius:20px}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
 @media(max-width:700px){.features{grid-template-columns:1fr}}
 .feat{background:#f8f8f8;border-radius:16px;padding:20px}
@@ -75,7 +76,6 @@ a{text-decoration:none}
 .dev-badge b{font-size:16px;display:block;color:#fff}
 .wa-float{position:fixed;bottom:20px;right:16px;background:#25D366;color:#fff;padding:16px 26px;border-radius:60px;font-weight:900;z-index:999;box-shadow:0 8px 22px rgba(37,211,102,0.5)}
 .full-catalog-bar{background:#c9a227;color:#111;text-align:center;padding:16px;font-weight:900;font-size:16px;display:block;cursor:pointer;border:none;width:100%}
-/* ===== CATALOG ===== */
 .cat-header{background:#fff;padding:10px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;box-shadow:0 2px 5px rgba(0,0,0,0.1);position:fixed;top:0;left:0;right:0;z-index:9999;height:72px}
 .cat-header-left{display:flex;align-items:center;gap:6px}
 .cat-header img{height:48px}
@@ -123,7 +123,6 @@ a{text-decoration:none}
 .drawer-item{padding:14px 12px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:700;border:1px solid #eee;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;background:#fff;color:#111}
 .drawer-item.active{background:#e7f3ff;border-color:#007bff;color:#007bff}
 .brand-info-card{background:#fff;margin:12px 15px 0;border-left:5px solid #111;padding:14px 15px;display:flex;gap:12px;border-radius:0 10px 10px 0;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.brand-info-card.sipro{border-left-color:#ff3b30}
 .brand-info-card h2{font-size:20px;font-weight:900}
 .brand-info-card b{font-size:13px;display:block;margin-bottom:4px}
 .brand-info-card p{font-size:12px;color:#555;line-height:1.5}
@@ -200,8 +199,6 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 </style>
 </head>
 <body>
-
-<!-- ================= CORPORATE VIEW ================= -->
 <div id="corporateView">
 <div class="topbar"><span>📍 Riyadh, Saudi Arabia</span><span>📞 +966 55 989 5503 | ✉️ info@sterlingtradings.com</span></div>
 <div class="corp-header">
@@ -215,7 +212,7 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 <div class="hero-content">
 <small>STERLING TRADINGS • RIYADH • KSA</small>
 <h1>Everything You Need.<br><span>One Trusted Place.</span></h1>
-<p>From daily essentials to bulk wholesale - Conflo, Si Pro & STG. Live catalogue, live offers, easy WhatsApp ordering.</p>
+<p>From daily essentials to bulk wholesale - 6 Brands. Live catalogue, live offers, easy WhatsApp ordering.</p>
 <div class="hero-btns">
 <button class="btn btn-gold" onclick="showCatalog('')">🛍️ Shop Products Now →</button>
 <a class="btn btn-white" href="https://wa.me/966559895503?text=Hello%20Sterling%20Tradings">💬 WhatsApp Us</a>
@@ -224,7 +221,7 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 </div>
 <div class="stats">
 <div class="stat"><b>500+</b><span>PRODUCTS</span></div>
-<div class="stat"><b>3</b><span>BRANDS</span></div>
+<div class="stat"><b>6</b><span>BRANDS</span></div>
 <div class="stat"><b>10+2</b><span>FOC OFFERS</span></div>
 <div class="stat"><b>Fast</b><span>DELIVERY</span></div>
 </div>
@@ -235,12 +232,15 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 <div style="text-align:center;margin-top:22px"><button class="btn btn-gold" onclick="showCatalog('')">View Full Catalogue →</button></div>
 </div>
 <div class="section" id="brands" style="background:#fafafa">
-<h2>Our <span>Brands</span></h2>
+<h2>Our <span>Brands</span> - 6 Brands</h2>
 <p class="sub">Brand-il click cheythal direct aa brand-inte products mathram ulla catalogue thurakkum.</p>
 <div class="brands">
-<a class="brand-card" onclick="showCatalog('CONFLO')"><img id="brandImgConflo" src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=800&q=80"><div class="b-body"><h3>CONFLO</h3><span class="tag">PREMIUM • STG</span><p>Conflo is our high-rotation premium brand for everyday applications. Dependable, modern designs, competitive pricing.</p><span class="go">View Conflo Products →</span></div></a>
-<a class="brand-card" onclick="showCatalog('SI PRO')"><img id="brandImgSipro" src="https://images.unsplash.com/photo-1584813470613-5b1c1cad3d69?w=800&q=80"><div class="b-body"><h3 style="color:#d00000">SI PRO</h3><span class="tag">SMART VALUE • STG</span><p>Sipro is our smart, strategic extension brand - flexible, adaptive and built to support both STG and Conflo.</p><span class="go">View Si Pro Products →</span></div></a>
-<a class="brand-card" onclick="showCatalog('STG')"><img id="brandImgStg" src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800&q=80"><div class="b-body"><h3 style="color:#b8961a">STERLING • STG</h3><span class="tag">HOUSE BRAND • TRUSTED</span><p>STG is our own house brand - direct sourcing, best wholesale rate, regular supply for shops across KSA.</p><span class="go">View STG Products →</span></div></a>
+<a class="brand-card" onclick="showCatalog('STG')"><span class="count" id="count-STG"></span><img id="brandImgSTG" src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800&q=80"><div class="b-body"><h3 style="color:#b8961a">STERLING • STG</h3><span class="tag">HOUSE BRAND • TRUSTED</span><p>STG is our own house brand - direct sourcing, best wholesale rate, regular supply for shops across KSA.</p><span class="go">View STG Products →</span></div></a>
+<a class="brand-card" onclick="showCatalog('SIPRO')"><span class="count" id="count-SIPRO"></span><img id="brandImgSIPRO" src="https://images.unsplash.com/photo-1584813470613-5b1c1cad3d69?w=800&q=80"><div class="b-body"><h3 style="color:#d00000">SI PRO • SIPRO</h3><span class="tag">SMART VALUE • STG</span><p>Sipro is our smart, strategic extension brand - flexible, adaptive and built to support both STG and Conflo.</p><span class="go">View Si Pro Products →</span></div></a>
+<a class="brand-card" onclick="showCatalog('CONFLO')"><span class="count" id="count-CONFLO"></span><img id="brandImgCONFLO" src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=800&q=80"><div class="b-body"><h3>CONFLO</h3><span class="tag">PREMIUM • STG</span><p>Conflo is our high-rotation premium brand for everyday applications. Dependable, modern designs, competitive pricing.</p><span class="go">View Conflo Products →</span></div></a>
+<a class="brand-card" onclick="showCatalog('STARK')"><span class="count" id="count-STARK"></span><img id="brandImgSTARK" src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?w=800&q=80"><div class="b-body"><h3 style="color:#0a4d8c">STARK</h3><span class="tag">STRONG • DURABLE • STG</span><p>Stark - strong and durable range built for heavy use. Power, performance and long-lasting value.</p><span class="go">View Stark Products →</span></div></a>
+<a class="brand-card" onclick="showCatalog('STEORRA')"><span class="count" id="count-STEORRA"></span><img id="brandImgSTEORRA" src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&q=80"><div class="b-body"><h3 style="color:#7b2d8b">STEORRA</h3><span class="tag">PREMIUM • LIFESTYLE • STG</span><p>Steorra - premium lifestyle range with elegant design and superior finish. For customers who want best.</p><span class="go">View Steorra Products →</span></div></a>
+<a class="brand-card" onclick="showCatalog('SALVO')"><span class="count" id="count-SALVO"></span><img id="brandImgSALVO" src="https://images.unsplash.com/photo-1587855049254-351f4e55fe2a?w=800&q=80"><div class="b-body"><h3 style="color:#0a7a2a">SALVO</h3><span class="tag">VALUE • EVERYDAY • STG</span><p>Salvo - everyday value range. Correct price, correct stock, for daily needs and bulk supply.</p><span class="go">View Salvo Products →</span></div></a>
 </div>
 </div>
 <div class="section" id="about">
@@ -272,8 +272,6 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 <div style="font-size:11px;color:#777;margin-top:14px">© 2026 Sterling Tradings. All Rights Reserved.</div>
 </div>
 </div>
-
-<!-- ================= CATALOG VIEW ================= -->
 <div id="catalogView" style="display:none">
 <div class="cat-header">
 <div class="cat-header-left"><button class="cat-menu-btn" id="catMenuBtn">☰ Category</button><img id="logo" src="https://via.placeholder.com/150x40?text=Logo" loading="lazy"><h1>STERLING</h1></div>
@@ -308,34 +306,26 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 </div>
 </div>
 </div>
-
 <a href="https://wa.me/966559895503?text=Hello" target="_blank" class="wa-float">💬 CHAT</a>
 <div class="cart-modal" id="cartModal"><div class="cart-content"><div class="cart-header"><span>🛒 Your Cart</span><button class="cart-close" id="cartClose">&times;</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><span>Total</span><span id="cartTotal">SAR 0.00</span></div><div class="cart-actions"><button class="cart-btn cart-btn-clear" id="clearCart">Clear</button><button class="cart-btn cart-btn-pdf" id="downloadPDF">📄 PDF</button><button class="cart-btn cart-btn-order" id="orderWhatsApp">WhatsApp Order</button></div></div></div>
 <div class="cart-modal" id="zoomModal"><div class="zoom-modal" style="position:relative"><button class="cart-close" id="zoomClose" style="position:absolute;top:-35px;right:0;background:#fff;color:#000;width:30px;height:30px;border-radius:50%">&times;</button><img id="zoomImg" src=""></div></div>
-
 <script>
 const SHEET_ID='1f0IojrpWxgWxxOp70KaLrGd5mn0pgFCndztV1v43fqk';
 const PRODUCTS_CSV='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/export?format=csv&gid=0';
 const BANNER_CSV='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=banner';
 const WHATSAPP_NUMBER='966559895503';
 const COL={id:0,name:1,brand:2,price:3,category:4,image:5,stock:6,variants:7,offerNote:8,focPrice:9};
+const ALL_BRANDS=['STG','SIPRO','CONFLO','STARK','STEORRA','SALVO'];
+const BRAND_INFO={STG:{title:'STERLING • STG',desc:'STG is our own house brand - direct sourcing, best wholesale rate.',color:'#b8961a'},SIPRO:{title:'SI PRO • SIPRO',desc:'Sipro - smart, strategic extension brand.',color:'#d00000'},CONFLO:{title:'CONFLO',desc:'Conflo - high-rotation premium brand for everyday applications.',color:'#111'},STARK:{title:'STARK',desc:'Stark - strong and durable range built for heavy use.',color:'#0a4d8c'},STEORRA:{title:'STEORRA',desc:'Steorra - premium lifestyle range with elegant design.',color:'#7b2d8b'},SALVO:{title:'SALVO',desc:'Salvo - everyday value range for daily needs and bulk supply.',color:'#0a7a2a'}};
 let allProducts=[];let banners={};let cart=JSON.parse(localStorage.getItem('stg_cart_v2')||'{}');let selectedCat='';let selectedBrand='';let searchText='';let sortBy='';
 let currentView=localStorage.getItem('stg_view_cols')||'1';
 let showPrice=localStorage.getItem('stg_show_price')!=='0';
 let showOffer=localStorage.getItem('stg_show_offer')!=='0';
 let imgIndexes={};let rotatePaused=false;let rotateRAF=null;let lastFrame=0;
-function showCatalog(brand){
-  if(brand){selectedBrand=brand;selectedCat='';}
-  document.getElementById('corporateView').style.display='none';
-  document.getElementById('catalogView').style.display='block';
-  window.scrollTo(0,0);
-  loadFilterTiles();filterProducts();
-}
-function showCorporate(){
-  document.getElementById('catalogView').style.display='none';
-  document.getElementById('corporateView').style.display='block';
-  window.scrollTo(0,0);
-}
+function normBrand(s){return (s||'').toString().trim().toUpperCase().replace(/[\s\-]+/g,' ');}
+function brandMatch(pBrand,sel){let a=normBrand(pBrand),b=normBrand(sel);if(a===b) return true;if(a.includes(b)||b.includes(a)) return true;if(b==='SI PRO'&&a==='SIPRO') return true;if(b==='SIPRO'&&a==='SI PRO') return true;return false;}
+function showCatalog(brand){if(brand){selectedBrand=brand;selectedCat='';}document.getElementById('corporateView').style.display='none';document.getElementById('catalogView').style.display='block';window.scrollTo(0,0);loadFilterTiles();filterProducts();}
+function showCorporate(){document.getElementById('catalogView').style.display='none';document.getElementById('corporateView').style.display='block';window.scrollTo(0,0);}
 function fmt(n){return 'SAR '+Number(n).toFixed(2);}
 function finalPrice(p){if(showOffer&&p.focPrice>0) return p.focPrice; return p.price;}
 function applyPriceVisibility(){const btn=document.getElementById('priceToggleBtn');if(showPrice){document.body.classList.remove('hide-price');btn.textContent='👁️ PRICE ON';btn.classList.remove('off');}else{document.body.classList.add('hide-price');btn.textContent='🙈 PRICE OFF';btn.classList.add('off');}localStorage.setItem('stg_show_price',showPrice?'1':'0');}
@@ -353,19 +343,18 @@ function updateCartCount(){const t=Object.values(cart).reduce((s,i)=>s+i.qty,0);
 function applyGridView(){const grid=document.getElementById('products');const btn=document.getElementById('viewToggleBtn');grid.classList.remove('cols-1','cols-2','cols-3');if(currentView==='1'){grid.classList.add('cols-1');btn.textContent='🔍 BIG (1)';}else if(currentView==='2'){grid.classList.add('cols-2');btn.textContent='📱 MED (2)';}else{grid.classList.add('cols-3');btn.textContent='📱 SMALL (3)';}localStorage.setItem('stg_view_cols',currentView);}
 function toggleView(){if(currentView==='1')currentView='2';else if(currentView==='2')currentView='3';else currentView='1';applyGridView();}
 function changeProductImage(pid,dir){const prod=allProducts.find(p=>p.id===pid);if(!prod||!prod.images||prod.images.length<=1) return;let idx=imgIndexes[pid]||0;idx=(idx+dir+prod.images.length)%prod.images.length;imgIndexes[pid]=idx;const wrap=document.getElementById('img-wrap-'+pid);if(!wrap) return;wrap.querySelectorAll('img').forEach((im,i)=>{im.classList.toggle('active-img',i===idx);});wrap.querySelectorAll('.img-dots span').forEach((d,i)=>{d.classList.toggle('active',i===idx);});const cnt=wrap.querySelector('.img-count');if(cnt) cnt.textContent=(idx+1)+'/'+prod.images.length;wrap.setAttribute('data-zoom',prod.images[idx]);}
-function renderBrandInfo(){const c=document.getElementById('catBannerContainer');let html='';const b=(selectedBrand||'').toUpperCase();if(b.includes('CONFLO')){html=`<div class="brand-info-card"><div><h2>CONFLO</h2></div><div><b>Conflo - Fast-Moving, High-Demand Brand</b><p>Conflo is our high-rotation brand designed for everyday applications.</p></div></div>`;}else if(b.includes('SI PRO')||b.includes('SIPRO')){html=`<div class="brand-info-card sipro"><div><h2 style="color:#d00000">SI PRO</h2></div><div><b>Sipro - The Trail Brand</b><p>Sipro is our smart, strategic extension brand.</p></div></div>`;}c.innerHTML=html;}
+function renderBrandInfo(){const c=document.getElementById('catBannerContainer');let html='';const key=normBrand(selectedBrand).replace(' ','');const info=BRAND_INFO[normBrand(selectedBrand)]||BRAND_INFO[key];if(selectedBrand&&info){html=`<div class="brand-info-card" style="border-left-color:${info.color}"><div><h2 style="color:${info.color}">${info.title}</h2></div><div><b>${info.title}</b><p>${info.desc}</p></div></div>`;}c.innerHTML=html;}
+function updateBrandCounts(){ALL_BRANDS.forEach(b=>{const cnt=allProducts.filter(p=>brandMatch(p.brand,b)).length;const el=document.getElementById('count-'+b);if(el) el.textContent=cnt>0?cnt+' Products':'New';});}
 function parseProducts(csv){const rows=csvToArray(csv);let list=[];for(let i=1;i<rows.length;i++){const row=rows[i];const gc=(ix)=>{return (row[ix]||'').replace(/^"|"$/g,'').trim();};const idVal=gc(COL.id);const nameVal=gc(COL.name);const brand=gc(COL.brand);const priceVal=gc(COL.price);const category=gc(COL.category);const stock=gc(COL.stock);const imageStr=gc(COL.image);const vr=gc(COL.variants)||'';const offerNote=gc(COL.offerNote)||'';const focRaw=gc(COL.focPrice)||'';let fp=1;if(priceVal){const p=parseFloat(priceVal.replace(/[^0-9.]/g,''));if(!isNaN(p)&&p>0)fp=p;}let focPrice=parseFloat(focRaw.replace(/[^0-9.]/g,''))||0;const fid=(idVal||'product-'+i).toString().replace(/[^a-zA-Z0-9-]/g,'-');let variants=[];if(vr.trim()!==''){try{variants=vr.split(',').map(v=>{const parts=v.split(':');return{size:parts[0].trim(),price:parseFloat(parts[1])||fp};});}catch(e){variants=[];}}const imgs=parseImages(imageStr);list.push({id:fid,name:nameVal,brand:brand||'No Brand',price:fp,category:category||'General',stock:stock||'IN',image:imgs[0]||'',images:imgs,variants:variants,offerNote:offerNote,focPrice:focPrice});}return list;}
 function loadData(force){
 const cached=localStorage.getItem('stg_products_cache');const cachedTime=parseInt(localStorage.getItem('stg_products_time')||'0');
-if(!force&&cached&&(Date.now()-cachedTime<5*60*1000)){try{allProducts=JSON.parse(cached);loadFilterTiles();filterProducts();updateCartCount();applyGridView();}catch(e){}}
+if(!force&&cached&&(Date.now()-cachedTime<5*60*1000)){try{allProducts=JSON.parse(cached);loadFilterTiles();filterProducts();updateBrandCounts();updateCartCount();applyGridView();}catch(e){}}
 fetch(BANNER_CSV+'&cache='+Date.now()).then(r=>r.text()).then(csv=>{
 const rows=csvToArray(csv);const h=rows[0].map(x=>x.replace(/^"|"$/g,'').trim().toLowerCase());const ti=h.indexOf('type');const ii=h.indexOf('image');banners={};
 for(let i=1;i<rows.length;i++){const row=rows[i];const type=row[ti]?row[ti].replace(/^"|"$/g,'').trim().toUpperCase().replace(/\s+/g,''):'';const img=getImageUrl(row[ii]?row[ii].replace(/^"|"$/g,'').trim():'');if(!type)continue;if(img) banners[type]=img;}
 if(banners.LOGO)document.getElementById('logo').src=banners.LOGO;
 if(banners['MAIN-SLIDER1'])document.getElementById('heroImg').src=banners['MAIN-SLIDER1'];
-if(banners['CONFLO'])document.getElementById('brandImgConflo').src=banners['CONFLO'];
-if(banners['SIPRO']||banners['SI-PRO'])document.getElementById('brandImgSipro').src=banners['SIPRO']||banners['SI-PRO'];
-if(banners['STG'])document.getElementById('brandImgStg').src=banners['STG'];
+ALL_BRANDS.forEach(b=>{const el=document.getElementById('brandImg'+b);if(el&&banners[b]) el.src=banners[b];if(el&&b==='SIPRO'&&banners['SI-PRO']) el.src=banners['SI-PRO'];});
 const galleryItems=[{img:banners['MAIN-SLIDER1'],label:'Featured Collection'},{img:banners['MAIN-SLIDER2'],label:'New Arrivals'},{img:banners['MAIN-SLIDER3'],label:'Best Sellers'},{img:banners['MAIN-SLIDER4'],label:'Offer Collection'},{img:banners['MAIN-SLIDER5'],label:'Premium Range'},{img:banners['MAIN-SLIDER6'],label:'Wholesale Range'}].filter(x=>x.img);
 Object.keys(banners).forEach(k=>{if(k.startsWith('CAT-')&&galleryItems.length<6) galleryItems.push({img:banners[k],label:k.replace('CAT-','')});});
 const grid=document.getElementById('galleryGrid');
@@ -374,12 +363,20 @@ const slides=['MAIN-SLIDER1','MAIN-SLIDER2','MAIN-SLIDER3','MAIN-SLIDER4','MAIN-
 const slider=document.getElementById('slider');
 if(slides.length>0){slider.innerHTML=slides.map((s,i)=>{if(isVideoUrl(s)){return '<video src="'+s+'" '+(i===0?'class="active" autoplay muted loop playsinline':' muted loop playsinline')+'></video>';}else{return '<img src="'+s+'" loading="'+(i==0?'eager':'lazy')+'" class="'+(i===0?'active':'')+'">';}}).join('');let idx=0;setInterval(()=>{const items=document.querySelectorAll('.slider img, .slider video');if(items.length>0){items[idx].classList.remove('active');if(items[idx].tagName==='VIDEO') items[idx].pause();idx=(idx+1)%items.length;items[idx].classList.add('active');if(items[idx].tagName==='VIDEO'){items[idx].play().catch(()=>{});}}},4000);}
 }).catch(()=>{});
-fetch(PRODUCTS_CSV+'&cache='+Date.now()).then(r=>r.text()).then(csv=>{allProducts=parseProducts(csv);try{localStorage.setItem('stg_products_cache',JSON.stringify(allProducts));localStorage.setItem('stg_products_time',Date.now().toString());}catch(e){}loadFilterTiles();filterProducts();updateCartCount();applyGridView();}).catch(()=>{if(cached){try{allProducts=JSON.parse(cached);loadFilterTiles();filterProducts();}catch(e){}}});
+fetch(PRODUCTS_CSV+'&cache='+Date.now()).then(r=>r.text()).then(csv=>{allProducts=parseProducts(csv);try{localStorage.setItem('stg_products_cache',JSON.stringify(allProducts));localStorage.setItem('stg_products_time',Date.now().toString());}catch(e){}loadFilterTiles();filterProducts();updateBrandCounts();updateCartCount();applyGridView();}).catch(()=>{if(cached){try{allProducts=JSON.parse(cached);loadFilterTiles();filterProducts();updateBrandCounts();}catch(e){}}});
 }
-function loadFilterTiles(){const cats=[...new Set(allProducts.map(p=>p.category).filter(c=>c&&c!=='General'))];const brands=[...new Set(allProducts.map(p=>p.brand).filter(b=>b&&b!=='No Brand'))];const div=document.getElementById('filterTiles');let single=`<div class="filter-tile all ${(selectedCat===''&&selectedBrand===''? 'active':'')}" data-type="all"><div class="tile-visual all-visual"><b>ALL</b><small>ALL PRODUCTS</small></div><p>ALL</p></div>`;cats.forEach(cat=>{const key='CAT-'+cat.toUpperCase().replace(/\s+/g,'');const img=banners[key]||'https://via.placeholder.com/400x300?text='+encodeURIComponent(cat);single+=`<div class="filter-tile ${(selectedCat===cat?'active':'')}" data-type="cat" data-value="${cat}"><img src="${img}" loading="lazy"><p>${cat.toUpperCase()}</p></div>`;});brands.forEach(b=>{let sub='OFFICIAL BRAND';if(b.toUpperCase().includes('CONFLO')) sub='PREMIUM • STG';if(b.toUpperCase().includes('SI')) sub='TRAIL BRAND • STG';single+=`<div class="filter-tile brand ${(selectedBrand===b?'active':'')}" data-type="brand" data-value="${b}"><div class="tile-visual"><b>${b.toUpperCase()}</b><small>${sub}</small></div><p>${b.toUpperCase()}</p></div>`;});div.innerHTML=single+single;div.scrollLeft=0;const dc=document.getElementById('drawerCats');const db=document.getElementById('drawerBrands');if(dc) dc.innerHTML=cats.map(c=>`<div class="drawer-item ${selectedCat===c?'active':''}" data-type="cat" data-value="${c}"><span>${c}</span><span>›</span></div>`).join('');if(db) db.innerHTML=brands.map(b=>`<div class="drawer-item brand-item ${selectedBrand===b?'active':''}" data-type="brand" data-value="${b}"><span>${b}</span><span>›</span></div>`).join('');}
-function filterProducts(){let f=allProducts;if(selectedCat) f=f.filter(p=>p.category===selectedCat);if(selectedBrand){const sb=selectedBrand.toUpperCase();f=f.filter(p=>p.brand.toUpperCase()===sb||p.brand.toUpperCase().includes(sb)||sb.includes(p.brand.toUpperCase()));}if(searchText){const s=searchText.toLowerCase();f=f.filter(p=>p.name.toLowerCase().includes(s)||p.brand.toLowerCase().includes(s)||p.category.toLowerCase().includes(s));}if(sortBy==='name') f=[...f].sort((a,b)=>a.name.localeCompare(b.name));if(sortBy==='low') f=[...f].sort((a,b)=>finalPrice(a)-finalPrice(b));if(sortBy==='high') f=[...f].sort((a,b)=>finalPrice(b)-finalPrice(a));renderBrandInfo();displayProducts(f);}
+function loadFilterTiles(){
+const cats=[...new Set(allProducts.map(p=>p.category).filter(c=>c&&c!=='General'))];
+let brands=[...new Set(allProducts.map(p=>p.brand).filter(b=>b&&b!=='No Brand'))];
+ALL_BRANDS.forEach(b=>{if(!brands.some(x=>brandMatch(x,b))) brands.push(b);});
+const div=document.getElementById('filterTiles');let single=`<div class="filter-tile all ${(selectedCat===''&&selectedBrand===''? 'active':'')}" data-type="all"><div class="tile-visual all-visual"><b>ALL</b><small>ALL PRODUCTS</small></div><p>ALL</p></div>`;cats.forEach(cat=>{const key='CAT-'+cat.toUpperCase().replace(/\s+/g,'');const img=banners[key]||'https://via.placeholder.com/400x300?text='+encodeURIComponent(cat);single+=`<div class="filter-tile ${(selectedCat===cat?'active':'')}" data-type="cat" data-value="${cat}"><img src="${img}" loading="lazy"><p>${cat.toUpperCase()}</p></div>`;});
+brands.forEach(b=>{const img=banners[normBrand(b).replace(' ','')]||banners[normBrand(b)]||'';
+let visual=img?`<img src="${img}" loading="lazy">`:`<div class="tile-visual"><b>${b.toUpperCase()}</b><small>BRAND • STG</small></div>`;
+single+=`<div class="filter-tile brand ${(selectedBrand&&brandMatch(b,selectedBrand)?'active':'')}" data-type="brand" data-value="${b}">${visual}<p>${b.toUpperCase()}</p></div>`;});
+div.innerHTML=single+single;div.scrollLeft=0;const dc=document.getElementById('drawerCats');const db=document.getElementById('drawerBrands');if(dc) dc.innerHTML=cats.map(c=>`<div class="drawer-item ${selectedCat===c?'active':''}" data-type="cat" data-value="${c}"><span>${c}</span><span>›</span></div>`).join('');if(db) db.innerHTML=brands.map(b=>`<div class="drawer-item brand-item ${(selectedBrand&&brandMatch(b,selectedBrand)?'active':'')}" data-type="brand" data-value="${b}"><span>${b}</span><span>›</span></div>`).join('');}
+function filterProducts(){let f=allProducts;if(selectedCat) f=f.filter(p=>p.category===selectedCat);if(selectedBrand){f=f.filter(p=>brandMatch(p.brand,selectedBrand));}if(searchText){const s=searchText.toLowerCase();f=f.filter(p=>p.name.toLowerCase().includes(s)||p.brand.toLowerCase().includes(s)||p.category.toLowerCase().includes(s));}if(sortBy==='name') f=[...f].sort((a,b)=>a.name.localeCompare(b.name));if(sortBy==='low') f=[...f].sort((a,b)=>finalPrice(a)-finalPrice(b));if(sortBy==='high') f=[...f].sort((a,b)=>finalPrice(b)-finalPrice(a));renderBrandInfo();displayProducts(f);}
 function getDisplayPrice(p,vi){let base=p.price;if(p.variants&&p.variants.length>0&&vi!==undefined){base=p.variants[vi].price;}let fp=base;if(showOffer&&p.focPrice>0) fp=p.focPrice;return{base,fp};}
-function displayProducts(products){const c=document.getElementById('products');if(products.length===0){c.innerHTML='<div class="loading">No Products Found</div>';return;}c.innerHTML=products.map(p=>{let qty=0;if(p.variants&&p.variants.length>0){const k=p.id+'_'+p.variants[0].size.replace(/\s/g,'_');qty=cart[k]?cart[k].qty:0;}else{qty=cart[p.id]?cart[p.id].qty:0;}const isOut=p.stock==='OUT';const hasMulti=p.images&&p.images.length>1;imgIndexes[p.id]=imgIndexes[p.id]||0;const idx=imgIndexes[p.id];let imagesHtml='';if(p.images.length>0){imagesHtml=p.images.map((im,i)=>'<img src="'+im+'" loading="lazy" class="'+(i===idx?'active-img':'')+'">').join('');}else{imagesHtml='<img src="https://via.placeholder.com/400x400?text=No+Image" class="active-img">';}let arrows=hasMulti?'<button class="img-arrow left" data-id="'+p.id+'" data-dir="-1">‹</button><button class="img-arrow right" data-id="'+p.id+'" data-dir="1">›</button><div class="img-count">'+(idx+1)+'/'+p.images.length+'</div><div class="img-dots">'+p.images.map((_,i)=>'<span class="'+(i===idx?'active':'')+'" data-id="'+p.id+'" data-idx="'+i+'"></span>').join('')+'</div>':'';const pr=getDisplayPrice(p,0);let priceHtml='<div class="price-row"><span class="price-new">'+fmt(pr.fp)+'</span></div>';if(showOffer&&p.focPrice>0){priceHtml='<div class="price-row"><span class="price-new">'+fmt(pr.fp)+'</span><span class="price-old">'+fmt(pr.base)+'</span></div>';}let badge=(showOffer&&(p.offerNote||p.focPrice>0))?'<div class="offer-badge">🎁 OFFER</div>':'';let offerBox='';if(p.offerNote||p.focPrice>0){offerBox='<div class="offer-note-box">'+(p.offerNote?'<div class="offer-line">🎁 OFFER: '+p.offerNote+'</div>':'')+(p.focPrice>0?'<div class="foc-line">After FOC Price: '+fmt(p.focPrice)+'</div>':'')+'</div>';}let variantHtml='';if(p.variants&&p.variants.length>0){variantHtml='<select class="variant-select" data-id="'+p.id+'">'+p.variants.map((v,i)=>{let vp=v.price;if(showOffer&&p.focPrice>0) vp=p.focPrice;return '<option value="'+i+'">Size: '+v.size+(showPrice?' - '+fmt(vp):'')+'</option>'}).join('')+'</select>';}return '<div class="card '+(isOut?'out':'')+'">'+badge+'<div class="card-img-wrap" id="img-wrap-'+p.id+'" data-zoom="'+(p.images[idx]||p.image)+'" data-brand="'+p.brand+'">'+imagesHtml+arrows+'</div><div class="card-body"><h3>'+(p.name||'')+'</h3><p>Brand: '+p.brand+' | Category: '+p.category+'</p>'+variantHtml+priceHtml+offerBox+'<p>Stock: '+(isOut?'<span style="color:red;font-weight:bold">OUT OF STOCK</span>':p.stock)+'</p><div class="qty-box"><button class="qty-minus" data-id="'+p.id+'" '+(isOut?'disabled':'')+'>-</button><input class="qty-input" id="qty-'+p.id+'" value="'+qty+'" min="0" data-id="'+p.id+'" '+(isOut?'disabled':'')+'><button class="qty-plus" data-id="'+p.id+'" '+(isOut?'disabled':'')+'>+</button></div></div></div>';}).join('');applyGridView();}
+function displayProducts(products){const c=document.getElementById('products');if(products.length===0){c.innerHTML='<div class="loading"><b>'+(selectedBrand?selectedBrand+' - No Products Found Yet':'No Products Found')+'</b><br><span style="font-size:13px">Sheet-il Brand Column-il '+ (selectedBrand||'') +' ennu ezhuthi product add cheyyuka</span><br><br><button onclick="showCatalog(\'\')" style="padding:12px 20px;background:#28a745;color:#fff;border:none;border-radius:20px;font-weight:900;cursor:pointer">Show All Products</button></div>';return;}c.innerHTML=products.map(p=>{let qty=0;if(p.variants&&p.variants.length>0){const k=p.id+'_'+p.variants[0].size.replace(/\s/g,'_');qty=cart[k]?cart[k].qty:0;}else{qty=cart[p.id]?cart[p.id].qty:0;}const isOut=p.stock==='OUT';const hasMulti=p.images&&p.images.length>1;imgIndexes[p.id]=imgIndexes[p.id]||0;const idx=imgIndexes[p.id];let imagesHtml='';if(p.images.length>0){imagesHtml=p.images.map((im,i)=>'<img src="'+im+'" loading="lazy" class="'+(i===idx?'active-img':'')+'">').join('');}else{imagesHtml='<img src="https://via.placeholder.com/400x400?text=No+Image" class="active-img">';}let arrows=hasMulti?'<button class="img-arrow left" data-id="'+p.id+'" data-dir="-1">‹</button><button class="img-arrow right" data-id="'+p.id+'" data-dir="1">›</button><div class="img-count">'+(idx+1)+'/'+p.images.length+'</div><div class="img-dots">'+p.images.map((_,i)=>'<span class="'+(i===idx?'active':'')+'" data-id="'+p.id+'" data-idx="'+i+'"></span>').join('')+'</div>':'';const pr=getDisplayPrice(p,0);let priceHtml='<div class="price-row"><span class="price-new">'+fmt(pr.fp)+'</span></div>';if(showOffer&&p.focPrice>0){priceHtml='<div class="price-row"><span class="price-new">'+fmt(pr.fp)+'</span><span class="price-old">'+fmt(pr.base)+'</span></div>';}let badge=(showOffer&&(p.offerNote||p.focPrice>0))?'<div class="offer-badge">🎁 OFFER</div>':'';let offerBox='';if(p.offerNote||p.focPrice>0){offerBox='<div class="offer-note-box">'+(p.offerNote?'<div class="offer-line">🎁 OFFER: '+p.offerNote+'</div>':'')+(p.focPrice>0?'<div class="foc-line">After FOC Price: '+fmt(p.focPrice)+'</div>':'')+'</div>';}let variantHtml='';if(p.variants&&p.variants.length>0){variantHtml='<select class="variant-select" data-id="'+p.id+'">'+p.variants.map((v,i)=>{let vp=v.price;if(showOffer&&p.focPrice>0) vp=p.focPrice;return '<option value="'+i+'">Size: '+v.size+(showPrice?' - '+fmt(vp):'')+'</option>'}).join('')+'</select>';}return '<div class="card '+(isOut?'out':'')+'">'+badge+'<div class="card-img-wrap" id="img-wrap-'+p.id+'" data-zoom="'+(p.images[idx]||p.image)+'" data-brand="'+p.brand+'">'+imagesHtml+arrows+'</div><div class="card-body"><h3>'+(p.name||'')+'</h3><p>Brand: '+p.brand+' | Category: '+p.category+'</p>'+variantHtml+priceHtml+offerBox+'<p>Stock: '+(isOut?'<span style="color:red;font-weight:bold">OUT OF STOCK</span>':p.stock)+'</p><div class="qty-box"><button class="qty-minus" data-id="'+p.id+'" '+(isOut?'disabled':'')+'>-</button><input class="qty-input" id="qty-'+p.id+'" value="'+qty+'" min="0" data-id="'+p.id+'" '+(isOut?'disabled':'')+'><button class="qty-plus" data-id="'+p.id+'" '+(isOut?'disabled':'')+'>+</button></div></div></div>';}).join('');applyGridView();}
 function changeQty(id,d){const prod=allProducts.find(p=>p.id===id);if(!prod) return;let k=id;let price=prod.price;let size='';if(prod.variants&&prod.variants.length>0){const sel=document.querySelector('.variant-select[data-id="'+id+'"]');if(sel){const v=prod.variants[sel.value];k=id+'_'+v.size.replace(/\s/g,'_');price=v.price;size=v.size;}}if(showOffer&&prod.focPrice>0) price=prod.focPrice;const inp=document.getElementById('qty-'+id);let val=parseInt(inp.value)||0;val=Math.max(0,val+d);inp.value=val;if(val===0)delete cart[k];else cart[k]={qty:val,name:prod.name,size:size,price:price,image:prod.image,id:prod.id,offerNote:prod.offerNote,focPrice:prod.focPrice};updateCartCount();}
 function setQty(inp){const id=inp.getAttribute('data-id');const prod=allProducts.find(p=>p.id===id);if(!prod) return;let k=id;let price=prod.price;let size='';if(prod.variants&&prod.variants.length>0){const sel=document.querySelector('.variant-select[data-id="'+id+'"]');if(sel){const v=prod.variants[sel.value];k=id+'_'+v.size.replace(/\s/g,'_');price=v.price;size=v.size;}}if(showOffer&&prod.focPrice>0) price=prod.focPrice;let val=parseInt(inp.value)||0;val=Math.max(0,val);inp.value=val;if(val===0)delete cart[k];else cart[k]={qty:val,name:prod.name,size:size,price:price,image:prod.image,id:prod.id,offerNote:prod.offerNote,focPrice:prod.focPrice};updateCartCount();}
 function showCart(){const m=document.getElementById('cartModal');const d=document.getElementById('cartItems');const items=Object.entries(cart);updateCartCount();if(items.length===0){d.innerHTML='<div class="loading">Your cart is empty</div>';}else{d.innerHTML=items.map(([key,item])=>{const name=item.size?item.name+' - '+item.size:item.name;let extra='';if(showOffer&&item.offerNote) extra='<div style="font-size:11px;color:#e65100;font-weight:bold">🎁 '+item.offerNote+'</div>';if(showOffer&&item.focPrice>0) extra+='<div style="font-size:11px;color:#0a7a2a;font-weight:bold">After FOC: '+fmt(item.focPrice)+'</div>';return '<div class="cart-item"><img src="'+item.image+'" loading="lazy"><div class="cart-item-info"><div style="font-weight:bold;font-size:13px">'+name+'</div>'+extra+'<div style="color:#28a745">'+(showPrice? fmt(item.price)+' x '+item.qty+' = '+fmt(item.price*item.qty) : 'Qty: '+item.qty)+'</div></div><button class="cart-item-remove" data-key="'+key+'">&times;</button></div>';}).join('');}m.classList.add('active');}
