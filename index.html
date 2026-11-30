@@ -4,18 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STERLING TRADINGS | Conflo • Si Pro • STG</title>
-<link rel="preconnect" href="https://lh3.googleusercontent.com">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#0a0a0a;color:#111}
 a{text-decoration:none}
 .topbar{background:#c9a227;color:#111;padding:9px 18px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:700}
-.header{position:sticky;top:0;z-index:999;background:rgba(10,10,10,0.96);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #222}
+.header{position:sticky;top:0;z-index:999;background:rgba(10,10,10,0.96);display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #222}
 .logo{font-size:22px;font-weight:900;letter-spacing:2px;color:#fff}
 .logo span{color:#c9a227}
 .nav{display:flex;gap:22px;font-size:13px;font-weight:700;letter-spacing:1px}
 .nav a{color:#ddd}
-.nav a:hover{color:#c9a227}
 .shop-btn{background:#c9a227;color:#111!important;padding:13px 24px;border-radius:30px;font-weight:900;font-size:14px}
 .hero{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:#111}
 .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.55}
@@ -33,37 +31,29 @@ a{text-decoration:none}
 .stats{background:#fff;display:flex;box-shadow:0 15px 35px rgba(0,0,0,0.25);margin:-30px 18px 0;border-radius:18px;overflow:hidden;position:relative;z-index:3}
 .stat{flex:1;padding:20px 8px;text-align:center;border-right:1px solid #eee}
 .stat:last-child{border:none}
-.stat b{font-size:24px;display:block;color:#111}
+.stat b{font-size:24px;display:block}
 .stat span{font-size:11px;color:#888;letter-spacing:1px}
 .section{padding:44px 18px;max-width:1080px;margin:0 auto;background:#fff}
-.section.dark{background:#0f0f0f;color:#fff;max-width:none}
-.section.dark h2{color:#fff}
 .section h2{font-size:30px;margin-bottom:8px;font-weight:900}
 .section h2 span{color:#c9a227}
 .section p.sub{color:#666;font-size:14px;line-height:1.7;max-width:700px}
-.section.dark p.sub{color:#bbb}
-/* GALLERY - CATALOG PICTURES */
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
 @media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}.hero-content h1{font-size:34px}.nav{display:none}}
-.g-card{border-radius:18px;overflow:hidden;position:relative;height:260px;cursor:pointer;background:#eee}
+.g-card{border-radius:18px;overflow:hidden;position:relative;height:260px;cursor:pointer;background:#eee;display:block}
 .g-card img{width:100%;height:100%;object-fit:cover;transition:0.5s}
 .g-card:hover img{transform:scale(1.08)}
-.g-card .label{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);color:#fff;padding:12px 14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+.g-card .label{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(0,0,0,0.75);color:#fff;padding:12px 14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
 .g-card .label b{font-size:14px}
 .g-card .label span{font-size:11px;color:#c9a227;font-weight:800}
-/* BRANDS - ALL BRANDS */
 .brands{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
 @media(max-width:700px){.brands{grid-template-columns:1fr}}
-.brand-card{border-radius:20px;padding:26px;border:1px solid #eee;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.06);position:relative;overflow:hidden}
-.brand-card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px}
-.brand-card.conflo::before{background:#111}
-.brand-card.sipro::before{background:#d00000}
-.brand-card.stg::before{background:#c9a227}
-.brand-card img{width:100%;height:150px;object-fit:cover;border-radius:14px;margin-bottom:14px}
+.brand-card{border-radius:20px;padding:0 0 22px;border:1px solid #eee;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.06);overflow:hidden;cursor:pointer;display:block;color:#111}
+.brand-card img{width:100%;height:180px;object-fit:cover}
+.brand-card .b-body{padding:16px 20px 0}
 .brand-card h3{font-size:22px}
 .brand-card .tag{display:inline-block;font-size:11px;font-weight:900;padding:6px 11px;border-radius:20px;margin:10px 0;background:#f5f5f5}
 .brand-card p{font-size:13px;color:#555;line-height:1.6}
-.brand-card a{font-weight:900;color:#111;font-size:14px;display:inline-block;margin-top:12px;border-bottom:2px solid #c9a227;padding-bottom:2px}
+.brand-card .go{font-weight:900;font-size:14px;display:inline-block;margin-top:12px;border-bottom:2px solid #c9a227;padding-bottom:2px}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
 @media(max-width:700px){.features{grid-template-columns:1fr}}
 .feat{background:#f8f8f8;border-radius:16px;padding:20px}
@@ -82,27 +72,29 @@ a{text-decoration:none}
 .dev-badge small{font-size:9px;letter-spacing:2px;color:#999;font-weight:700}
 .dev-badge b{font-size:16px;display:block;color:#fff}
 .wa-float{position:fixed;bottom:20px;right:16px;background:#25D366;color:#fff;padding:16px 26px;border-radius:60px;font-weight:900;z-index:999;box-shadow:0 8px 22px rgba(37,211,102,0.5)}
+.full-catalog-bar{background:#c9a227;color:#111;text-align:center;padding:16px;font-weight:900;font-size:16px;display:block}
 </style>
 </head>
 <body>
 
-<div class="topbar"><span>📍 Riyadh, Saudi Arabia</span><span>📞 +966 55 989 5503 &nbsp;|&nbsp; ✉️ info@sterlingtradings.com</span></div>
+<div class="topbar"><span>📍 Riyadh, Saudi Arabia</span><span>📞 +966 55 989 5503 | ✉️ info@sterlingtradings.com</span></div>
 
 <div class="header">
 <div class="logo">STERLING <span>TRADINGS</span></div>
 <div class="nav"><a href="#gallery">COLLECTION</a><a href="#brands">BRANDS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div>
-<a class="shop-btn" href="PRODUCTS_APP_LINK">🛍️ View Products →</a>
+<a class="shop-btn" data-link="catalog" href="#">🛍️ View Products →</a>
 </div>
 
-<!-- HERO - Quality Products enna vaku ozhivakki -->
+<a class="full-catalog-bar" data-link="catalog" href="#">🛍️ CLICK HERE TO VISIT FULL CATALOG → LIVE PRICE & OFFERS</a>
+
 <div class="hero">
-<img class="bg" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80" alt="Sterling">
+<img class="bg" id="heroImg" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80">
 <div class="hero-content">
 <small>STERLING TRADINGS • RIYADH • KSA</small>
 <h1>Everything You Need.<br><span>One Trusted Place.</span></h1>
 <p>From daily essentials to bulk wholesale - Conflo, Si Pro & STG. Live catalogue, live offers, easy WhatsApp ordering.</p>
 <div class="hero-btns">
-<a class="btn btn-gold" href="PRODUCTS_APP_LINK">🛍️ Shop Products Now →</a>
+<a class="btn btn-gold" data-link="catalog" href="#">🛍️ Shop Products Now →</a>
 <a class="btn btn-white" href="https://wa.me/966559895503?text=Hello%20Sterling%20Tradings">💬 WhatsApp Us</a>
 </div>
 </div>
@@ -115,54 +107,32 @@ a{text-decoration:none}
 <div class="stat"><b>Fast</b><span>DELIVERY</span></div>
 </div>
 
-<!-- GALLERY - NINTE CATALOG PICTURE STYLE -->
 <div class="section" id="gallery">
-<h2>Our <span>Collection</span></h2>
-<p class="sub">Live catalogue-il ullathu pole - ithil click cheythal direct product catalogue-ilek pokum.</p>
-<div class="gallery">
-<a class="g-card" href="PRODUCTS_APP_LINK"><img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=800&q=80"><div class="label"><b>Cleaning Essentials</b><span>VIEW →</span></div></a>
-<a class="g-card" href="PRODUCTS_APP_LINK"><img src="https://images.unsplash.com/photo-1584813470613-5b1c1cad3d69?w=800&q=80"><div class="label"><b>Tissue & Hygiene</b><span>VIEW →</span></div></a>
-<a class="g-card" href="PRODUCTS_APP_LINK"><img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800&q=80"><div class="label"><b>Household Care</b><span>VIEW →</span></div></a>
-<a class="g-card" href="PRODUCTS_APP_LINK"><img src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?w=800&q=80"><div class="label"><b>Packaging</b><span>VIEW →</span></div></a>
-<a class="g-card" href="PRODUCTS_APP_LINK"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&q=80"><div class="label"><b>Daily Essentials</b><span>VIEW →</span></div></a>
-<a class="g-card" href="PRODUCTS_APP_LINK"><img src="https://images.unsplash.com/photo-1587855049254-351f4e55fe2a?w=800&q=80"><div class="label"><b>Bulk / Wholesale</b><span>VIEW →</span></div></a>
+<h2>Our <span>Collection</span> <span style="font-size:12px;background:#fff3cd;padding:5px 10px;border-radius:20px;color:#856404">ORIGINAL CATALOG PHOTOS</span></h2>
+<p class="sub">Ithil kanikkunna photos ellam ninte catalog / banner sheet-il ninnum thanne auto varunnathaanu. Banner sheet-il photo maattiyal ivideyum auto maatum.</p>
+<div class="gallery" id="galleryGrid">
+<!-- JS will fill from catalog banner sheet -->
 </div>
-<div style="text-align:center;margin-top:22px"><a class="btn btn-gold" href="PRODUCTS_APP_LINK">View Full Catalogue →</a></div>
+<div style="text-align:center;margin-top:22px"><a class="btn btn-gold" data-link="catalog" href="#">View Full Catalogue →</a></div>
 </div>
 
-<!-- ALL BRANDS -->
 <div class="section" id="brands" style="background:#fafafa">
 <h2>Our <span>Brands</span></h2>
-<p class="sub">Moonnu brands, oru promise - correct price, correct stock, correct delivery.</p>
+<p class="sub">Brand-il click cheythal direct aa brand-inte products mathram ulla catalogue page-ilek pokum.</p>
 <div class="brands">
-<div class="brand-card conflo">
-<img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=800&q=80">
-<h3>CONFLO</h3><span class="tag">PREMIUM • STG</span>
-<p>Conflo is our high-rotation premium brand for everyday applications. Dependable, modern designs, competitive pricing.</p>
-<a href="PRODUCTS_APP_LINK">View Conflo Products →</a>
-</div>
-<div class="brand-card sipro">
-<img src="https://images.unsplash.com/photo-1584813470613-5b1c1cad3d69?w=800&q=80">
-<h3 style="color:#d00000">SI PRO</h3><span class="tag">SMART VALUE • STG</span>
-<p>Sipro is our smart, strategic extension brand - flexible, adaptive and built to support both STG and Conflo with smart value.</p>
-<a href="PRODUCTS_APP_LINK">View Si Pro Products →</a>
-</div>
-<div class="brand-card stg">
-<img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800&q=80">
-<h3 style="color:#b8961a">STERLING • STG</h3><span class="tag">HOUSE BRAND • TRUSTED</span>
-<p>STG is our own house brand - direct sourcing, best wholesale rate, regular supply for shops and businesses across KSA.</p>
-<a href="PRODUCTS_APP_LINK">View STG Products →</a>
-</div>
+<a class="brand-card" data-link="brand-CONFLO" href="#"><img id="brandImgConflo" src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=800&q=80"><div class="b-body"><h3>CONFLO</h3><span class="tag">PREMIUM • STG</span><p>Conflo is our high-rotation premium brand for everyday applications. Dependable, modern designs, competitive pricing.</p><span class="go">View Conflo Products →</span></div></a>
+<a class="brand-card" data-link="brand-SI PRO" href="#"><img id="brandImgSipro" src="https://images.unsplash.com/photo-1584813470613-5b1c1cad3d69?w=800&q=80"><div class="b-body"><h3 style="color:#d00000">SI PRO</h3><span class="tag">SMART VALUE • STG</span><p>Sipro is our smart, strategic extension brand - flexible, adaptive and built to support both STG and Conflo.</p><span class="go">View Si Pro Products →</span></div></a>
+<a class="brand-card" data-link="brand-STG" href="#"><img id="brandImgStg" src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800&q=80"><div class="b-body"><h3 style="color:#b8961a">STERLING • STG</h3><span class="tag">HOUSE BRAND • TRUSTED</span><p>STG is our own house brand - direct sourcing, best wholesale rate, regular supply for shops across KSA.</p><span class="go">View STG Products →</span></div></a>
 </div>
 </div>
 
 <div class="section" id="about">
 <h2>About <span>Sterling Tradings</span></h2>
-<p class="sub">We supply to shops, businesses and customers across Saudi Arabia. Our focus is simple - genuine stock, fair price, and on-time delivery. Bulk wholesale aano, single item aano - WhatsApp-ilum online catalogue-ilum ordering easy aanu.</p>
+<p class="sub">We supply to shops, businesses and customers across Saudi Arabia. Genuine stock, fair price, and on-time delivery. Bulk wholesale aano, single item aano - WhatsApp-ilum online catalogue-ilum ordering easy aanu.</p>
 <div class="features">
-<div class="feat"><span>✅</span><b>Genuine Stock</b><p>All products checked and sourced directly. No duplicate, no compromise.</p></div>
+<div class="feat"><span>✅</span><b>Genuine Stock</b><p>All products checked and sourced directly.</p></div>
 <div class="feat"><span>💰</span><b>Wholesale Rate</b><p>Best market rate for bulk and retail. Special offers like 10+2 FOC regularly.</p></div>
-<div class="feat"><span>🚚</span><b>Fast Delivery</b><p>Quick delivery in Riyadh and across KSA. Order today, receive soon.</p></div>
+<div class="feat"><span>🚚</span><b>Fast Delivery</b><p>Quick delivery in Riyadh and across KSA.</p></div>
 </div>
 </div>
 
@@ -170,7 +140,7 @@ a{text-decoration:none}
 <div class="cta">
 <h2>Ready to Order?</h2>
 <p>Live catalogue nokku, offer price check cheyyu, 1 minute-il WhatsApp-il order cheyyu.</p>
-<a class="btn btn-gold" href="PRODUCTS_APP_LINK">🛍️ Open Product Catalogue</a>
+<a class="btn btn-gold" data-link="catalog" href="#">🛍️ Open Full Catalogue</a>
 <a class="btn btn-outline" href="https://wa.me/966559895503?text=Hello" style="margin-left:8px">💬 Chat Now</a>
 </div>
 </div>
@@ -179,7 +149,7 @@ a{text-decoration:none}
 <h2>Contact <span>Us</span></h2>
 <div class="contact">
 <div class="contact-box"><b>📍 Sterling Tradings</b><br>Riyadh, Saudi Arabia<br>Open: Sat - Thu, 9 AM - 10 PM<br><br>📞 +966 55 989 5503<br>✉️ info@sterlingtradings.com</div>
-<div class="contact-box"><b>🤝 For Shops & Bulk Orders</b><br>Shop owner aano? Special wholesale rate, regular supply vendi contact cheyyu.<br><br><a href="https://wa.me/966559895503?text=I%20want%20wholesale%20rate" style="font-weight:900;color:#b8961a">Get Wholesale Rate →</a></div>
+<div class="contact-box"><b>🤝 For Shops & Bulk Orders</b><br>Shop owner aano? Special wholesale rate vendi contact cheyyu.<br><br><a href="https://wa.me/966559895503?text=I%20want%20wholesale%20rate" style="font-weight:900;color:#b8961a">Get Wholesale Rate →</a></div>
 </div>
 </div>
 
@@ -187,7 +157,54 @@ a{text-decoration:none}
 <div class="dev-badge"><img src="https://lh3.googleusercontent.com/d/1PkHJkmTNhcaL1SPMGMGuC2WDue4CtIFq=w200"><div style="text-align:left;line-height:1.2"><small>APP DEVELOPED BY</small><b>Sharjas Naranchirakkal</b></div></div>
 <div style="font-size:11px;color:#777;margin-top:14px">© 2026 Sterling Tradings. All Rights Reserved.</div>
 </div>
-
 <a class="wa-float" href="https://wa.me/966559895503?text=Hello">💬 CHAT</a>
+
+<script>
+// ============ 1. IVIIDE NINTE REAL CATALOG LINK PASTE CHEYYUKA ============
+const APP_LINK = "PASTE_YOUR_CATALOG_LINK_HERE"; // eg: https://script.google.com/macros/s/...../exec  OR  https://yourname.github.io/stg/
+// ============ 2. CATALOG SHEET - SAME SHEET AS PRODUCT APP ============
+const SHEET_ID='1f0IojrpWxgWxxOp70KaLrGd5mn0pgFCndztV1v43fqk';
+const BANNER_CSV='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=banner';
+function getImg(u){if(!u)return'';u=u.trim();const m=u.match(/\/d\/([a-zA-Z0-9_-]+)/);if(m)return 'https://lh3.googleusercontent.com/d/'+m[1]+'=w800';const m2=u.match(/id=([a-zA-Z0-9_-]+)/);if(m2)return 'https://lh3.googleusercontent.com/d/'+m2[1]+'=w800';return u;}
+function csvToArray(csv){const rows=[];let curRow=[];let curCell='';let inQ=false;for(let i=0;i<csv.length;i++){const c=csv[i];const n=csv[i+1];if(c=='"'&&inQ&&n=='"'){curCell+='"';i++;}else if(c=='"'){inQ=!inQ;}else if(c==','&&!inQ){curRow.push(curCell);curCell='';}else if((c=='\n'||c=='\r')&&!inQ){if(curCell||curRow.length>0){curRow.push(curCell);rows.push(curRow);curRow=[];curCell='';}}else if(c!='\r'){curCell+=c;}}if(curCell||curRow.length>0){curRow.push(curCell);rows.push(curRow);}return rows;}
+// ALL LINKS - catalog / brand deep link
+function setupLinks(){
+  document.querySelectorAll('[data-link]').forEach(el=>{
+    const t=el.getAttribute('data-link');
+    if(t==='catalog') el.href=APP_LINK;
+    else if(t.startsWith('brand-')){const b=t.replace('brand-','');el.href=APP_LINK+(APP_LINK.includes('?')?'&':'?')+'brand='+encodeURIComponent(b);}
+  });
+}
+setupLinks();
+// LOAD ORIGINAL CATALOG IMAGES FROM BANNER SHEET
+fetch(BANNER_CSV+'&cache='+Date.now()).then(r=>r.text()).then(csv=>{
+  const rows=csvToArray(csv);
+  const h=rows[0].map(x=>x.replace(/^"|"$/g,'').trim().toLowerCase());
+  const ti=h.indexOf('type'); const ii=h.indexOf('image');
+  let banners={};
+  for(let i=1;i<rows.length;i++){const type=(rows[i][ti]||'').replace(/^"|"$/g,'').trim().toUpperCase().replace(/\s+/g,'');const img=getImg((rows[i][ii]||'').replace(/^"|"$/g,'').trim());if(type&&img) banners[type]=img;}
+  // Hero = MAIN-SLIDER1 (catalog cover)
+  if(banners['MAIN-SLIDER1']) document.getElementById('heroImg').src=banners['MAIN-SLIDER1'];
+  // Brand images - banner sheet-il CONFLO / SIPRO / STG enna type-il photo ittal athu varum
+  if(banners['CONFLO']) document.getElementById('brandImgConflo').src=banners['CONFLO'];
+  if(banners['SIPRO']||banners['SI-PRO']) document.getElementById('brandImgSipro').src=banners['SIPRO']||banners['SI-PRO'];
+  if(banners['STG']) document.getElementById('brandImgStg').src=banners['STG'];
+  // Gallery = MAIN-SLIDER 1-6 + CAT- images (catalog original)
+  const galleryItems=[
+    {img:banners['MAIN-SLIDER1'],label:'Featured Collection'},
+    {img:banners['MAIN-SLIDER2'],label:'New Arrivals'},
+    {img:banners['MAIN-SLIDER3'],label:'Best Sellers'},
+    {img:banners['MAIN-SLIDER4'],label:'Offer Collection'},
+    {img:banners['MAIN-SLIDER5'],label:'Premium Range'},
+    {img:banners['MAIN-SLIDER6'],label:'Wholesale Range'},
+  ].filter(x=>x.img);
+  // CAT- images koodi undel add cheyyam
+  Object.keys(banners).forEach(k=>{if(k.startsWith('CAT-') && galleryItems.length<6) galleryItems.push({img:banners[k],label:k.replace('CAT-','')});});
+  const grid=document.getElementById('galleryGrid');
+  if(galleryItems.length>0){
+    grid.innerHTML=galleryItems.map(g=>`<a class="g-card" href="${APP_LINK}"><img src="${g.img}" loading="lazy"><div class="label"><b>${g.label}</b><span>VIEW →</span></div></a>`).join('');
+  }
+}).catch(()=>{});
+</script>
 </body>
 </html>
