@@ -50,6 +50,14 @@ a{text-decoration:none}
 .g-card .label{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(0,0,0,0.75);color:#fff;padding:12px 14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
 .g-card .label b{font-size:14px}
 .g-card .label span{font-size:11px;color:#c9a227;font-weight:800}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+@media(max-width:700px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.cat-grid{grid-template-columns:1fr}}
+.cat-card{border-radius:18px;overflow:hidden;position:relative;height:180px;cursor:pointer;background:#f5f5f5;display:block;border:1px solid #eee}
+.cat-card img{width:100%;height:100%;object-fit:cover}
+.cat-card .cat-label{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,rgba(0,0,0,0.85),transparent);color:#fff;padding:28px 14px 12px}
+.cat-card .cat-label b{font-size:16px;text-transform:uppercase;display:block}
+.cat-card .cat-label span{font-size:12px;color:#c9a227;font-weight:800}
 .brands{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
 @media(max-width:700px){.brands{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.brands{grid-template-columns:1fr}}
@@ -234,7 +242,7 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 <div class="topbar"><span>📍 Riyadh, Saudi Arabia</span><span>📞 +966 55 989 5503 | ✉️ info@sterlingtradings.com</span></div>
 <div class="corp-header">
 <div class="logo">STERLING <span>TRADINGS</span></div>
-<div class="nav"><a href="#gallery">COLLECTION</a><a href="#brands">BRANDS</a><a href="#how">HOW TO ORDER</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div>
+<div class="nav"><a href="#categories">CATEGORIES</a><a href="#gallery">COLLECTION</a><a href="#brands">BRANDS</a><a href="#how">HOW TO ORDER</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div>
 <button class="shop-btn" onclick="showCatalog('')">🛍️ View Products →</button>
 </div>
 <button class="full-catalog-bar" onclick="showCatalog('')">🛍️ CLICK HERE TO VISIT FULL CATALOG → LIVE PRICE & OFFERS</button>
@@ -255,6 +263,11 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 <div class="stat"><b>6</b><span>BRANDS</span></div>
 <div class="stat"><b>10+2</b><span>FOC OFFERS</span></div>
 <div class="stat"><b>Fast</b><span>DELIVERY</span></div>
+</div>
+<div class="section" id="categories">
+<h2>Shop By <span>Category</span></h2>
+<p class="sub">All categories from your sheet. Click a category to open directly that category's products in catalogue.</p>
+<div class="cat-grid" id="siteCatGrid"><div style="padding:20px;color:#888">Loading Categories...</div></div>
 </div>
 <div class="section" id="gallery">
 <h2>Our <span>Collection</span> <span style="font-size:12px;background:#fff3cd;padding:5px 10px;border-radius:20px;color:#856404">ORIGINAL CATALOG PHOTOS</span></h2>
@@ -278,7 +291,6 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 <h2>About <span>Sterling Tradings</span></h2>
 <p class="sub">We supply to shops, businesses and customers across Saudi Arabia. Genuine stock, fair price, and on-time delivery. Whether bulk wholesale or single item - ordering is easy via WhatsApp and online catalogue.</p>
 <p class="sub" style="margin-top:12px">Sterling Tradings started with a simple idea - every shop and home in Riyadh should get good products at the correct price. Today, with 6 brands and 500+ products, we supply across the whole KSA. All our products are directly sourced, which is why our prices are low and quality is high.</p>
-<p class="sub" style="margin-top:12px">For shop owners we have special wholesale rates, regular supply, FOC offers like 10+2, and fast delivery. For home use, you can easily order a single piece. Prices in the catalogue are live, offers can be turned ON/OFF, add to cart and order in one click on WhatsApp.</p>
 <div class="features">
 <div class="feat"><span>✅</span><b>Genuine Stock</b><p>All products checked and sourced directly. No duplicate, no compromise. All stock is verified.</p></div>
 <div class="feat"><span>💰</span><b>Wholesale Rate</b><p>Best market rate for bulk and retail. Special offers like 10+2 FOC regularly. Special rate for shops.</p></div>
@@ -311,11 +323,8 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 </div>
 <div class="section">
 <h2>Delivery <span>Areas</span></h2>
-<p class="sub">Fast delivery in Riyadh, supply across all KSA. Check if your area is listed here.</p>
-<div class="areas">
-<span class="area hot">📍 Riyadh - Same Day</span><span class="area hot">📍 Al Khobar</span><span class="area hot">📍 Dammam</span><span class="area">📍 Jeddah</span><span class="area">📍 Makkah</span><span class="area">📍 Madinah</span><span class="area">📍 Qassim</span><span class="area">📍 Abha</span><span class="area">📍 Tabuk</span><span class="area">📍 Hail</span><span class="area">📍 Jizan</span><span class="area">📍 All KSA</span>
-</div>
-<p class="sub" style="margin-top:16px">Same-day / next-day delivery in Riyadh. Other cities in 2-4 days via courier / transport. Delivery charge depends on order size - ask on WhatsApp for exact charge.</p>
+<p class="sub">Fast delivery in Riyadh, supply across all KSA.</p>
+<div class="areas"><span class="area hot">📍 Riyadh - Same Day</span><span class="area hot">📍 Al Khobar</span><span class="area hot">📍 Dammam</span><span class="area">📍 Jeddah</span><span class="area">📍 Makkah</span><span class="area">📍 Madinah</span><span class="area">📍 Qassim</span><span class="area">📍 Abha</span><span class="area">📍 Tabuk</span><span class="area">📍 Hail</span><span class="area">📍 Jizan</span><span class="area">📍 All KSA</span></div>
 </div>
 <div class="section gray">
 <h2>What Our <span>Customers Say</span></h2>
@@ -379,7 +388,7 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 <button class="back-link" onclick="showCorporate()">← Back to Website</button>
 <div class="slider" id="slider"></div>
 <div class="sticky-wrap">
-<div class="filter-section"><div class="filter-title">🔍 Filter by Category & Brand</div><div class="filter-tiles" id="filterTiles"></div></div>
+<div class="filter-section"><div class="filter-title">🔍 Filter by Category & Brand <span id="pauseRotateBtn">⏸️ Pause Rotation</span></div><div class="filter-tiles" id="filterTiles"></div></div>
 <div class="filters">
 <button id="resetBtn">Reset All</button>
 <button id="refreshBtn" style="background:#007bff;color:#fff;border:none;">🔄</button>
@@ -411,16 +420,18 @@ let allProducts=[];let banners={};let cart=JSON.parse(localStorage.getItem('stg_
 let currentView=localStorage.getItem('stg_view_cols')||'1';
 let showPrice=localStorage.getItem('stg_show_price')!=='0';
 let showOffer=localStorage.getItem('stg_show_offer')!=='0';
-let imgIndexes={};
+let imgIndexes={};let rotatePaused=false;let rotateRAF=null;let lastFrame=0;
 function normBrand(s){return (s||'').toString().trim().toUpperCase().replace(/[\s\-]+/g,' ');}
 function normCat(s){return (s||'').toString().trim().toLowerCase();}
 function brandMatch(pBrand,sel){let a=normBrand(pBrand),b=normBrand(sel);if(a===b) return true;if(a.includes(b)||b.includes(a)) return true;if(b==='SI PRO'&&a==='SIPRO') return true;if(b==='SIPRO'&&a==='SI PRO') return true;return false;}
 function catMatch(pCat,sel){return normCat(pCat)===normCat(sel);}
 function esc(s){return (s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;');}
-function selectCategory(cat){selectedCat=cat;selectedBrand='';searchText='';document.getElementById('searchInput').value='';loadFilterTiles();filterProducts();setTimeout(()=>{document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'});},80);}
-function selectBrand(brand){selectedBrand=brand;selectedCat='';searchText='';document.getElementById('searchInput').value='';loadFilterTiles();filterProducts();setTimeout(()=>{document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'});},80);}
+function scrollToProducts(){setTimeout(()=>{const el=document.getElementById('products');if(el) el.scrollIntoView({behavior:'smooth',block:'start'});},250);}
+function selectCategory(cat){rotatePaused=true;document.getElementById('pauseRotateBtn').textContent='▶️ Start Rotation';selectedCat=cat;selectedBrand='';searchText='';document.getElementById('searchInput').value='';loadFilterTiles();filterProducts();scrollToProducts();setTimeout(()=>{rotatePaused=false;document.getElementById('pauseRotateBtn').textContent='⏸️ Pause Rotation';},5000);}
+function selectBrand(brand){rotatePaused=true;document.getElementById('pauseRotateBtn').textContent='▶️ Start Rotation';selectedBrand=brand;selectedCat='';searchText='';document.getElementById('searchInput').value='';loadFilterTiles();filterProducts();scrollToProducts();setTimeout(()=>{rotatePaused=false;document.getElementById('pauseRotateBtn').textContent='⏸️ Pause Rotation';},5000);}
 function selectAll(){selectedCat='';selectedBrand='';searchText='';document.getElementById('searchInput').value='';loadFilterTiles();filterProducts();}
-function showCatalog(brand,cat){if(brand){selectedBrand=brand;selectedCat='';}else if(cat){selectedCat=cat;selectedBrand='';}else if(brand===''&&cat===undefined){selectedBrand='';selectedCat='';}document.getElementById('corporateView').style.display='none';document.getElementById('catalogView').style.display='block';window.scrollTo(0,0);loadFilterTiles();filterProducts();}
+function openCategoryDirect(cat){selectedCat=cat;selectedBrand='';searchText='';document.getElementById('corporateView').style.display='none';document.getElementById('catalogView').style.display='block';window.scrollTo(0,0);loadFilterTiles();filterProducts();scrollToProducts();}
+function showCatalog(brand,cat){if(brand){selectedBrand=brand;selectedCat='';document.getElementById('corporateView').style.display='none';document.getElementById('catalogView').style.display='block';window.scrollTo(0,0);loadFilterTiles();filterProducts();scrollToProducts();return;} if(cat){openCategoryDirect(cat);return;} if(brand===''&&cat===undefined){selectedBrand='';selectedCat='';}document.getElementById('corporateView').style.display='none';document.getElementById('catalogView').style.display='block';window.scrollTo(0,0);loadFilterTiles();filterProducts();}
 function showCorporate(){document.getElementById('catalogView').style.display='none';document.getElementById('corporateView').style.display='block';window.scrollTo(0,0);}
 function fmt(n){return 'SAR '+Number(n).toFixed(2);}
 function finalPrice(p){if(showOffer&&p.focPrice>0) return p.focPrice; return p.price;}
@@ -430,6 +441,7 @@ function applyOfferVisibility(){const btn=document.getElementById('offerToggleBt
 function toggleOffer(){showOffer=!showOffer;applyOfferVisibility();filterProducts();}
 function openDrawer(){document.getElementById('sideDrawer').classList.add('active');document.getElementById('drawerOverlay').classList.add('active');}
 function closeDrawer(){document.getElementById('sideDrawer').classList.remove('active');document.getElementById('drawerOverlay').classList.remove('active');}
+function startRotation(){if(rotateRAF) cancelAnimationFrame(rotateRAF);lastFrame=performance.now();function loop(now){rotateRAF=requestAnimationFrame(loop);let dt=now-lastFrame;lastFrame=now;if(rotatePaused) return;const el=document.getElementById('filterTiles');if(!el||el.children.length<4) return;el.scrollLeft+=(dt*0.06);let half=el.scrollWidth/2;if(el.scrollLeft>=half){el.scrollLeft-=half;}}rotateRAF=requestAnimationFrame(loop);}
 function csvToArray(csv){const rows=[];let curRow=[];let curCell='';let inQ=false;for(let i=0;i<csv.length;i++){const c=csv[i];const n=csv[i+1];if(c=='"'&&inQ&&n=='"'){curCell+='"';i++;}else if(c=='"'){inQ=!inQ;}else if(c==','&&!inQ){curRow.push(curCell);curCell='';}else if((c=='\n'||c=='\r')&&!inQ){if(curCell||curRow.length>0){curRow.push(curCell);rows.push(curRow);curRow=[];curCell='';}}else if(c!='\r'){curCell+=c;}}if(curCell||curRow.length>0){curRow.push(curCell);rows.push(curRow);}return rows;}
 function getImageUrl(url){if(!url)return'';url=url.trim();if(url.toLowerCase().includes('.mp4')||url.toLowerCase().includes('.webm')||url.toLowerCase().includes('video')) return url;if(url.includes('lh3.googleusercontent'))return url;const m=url.match(/\/d\/([a-zA-Z0-9_-]+)/);if(m)return 'https://lh3.googleusercontent.com/d/'+m[1]+'=w800';const m2=url.match(/id=([a-zA-Z0-9_-]+)/);if(m2)return 'https://lh3.googleusercontent.com/d/'+m2[1]+'=w800';return url;}
 function isVideoUrl(url){if(!url) return false;let u=url.toLowerCase();return u.includes('.mp4')||u.includes('.webm')||u.includes('.mov')||u.includes('video');}
@@ -439,6 +451,7 @@ function applyGridView(){const grid=document.getElementById('products');const bt
 function toggleView(){if(currentView==='1')currentView='2';else if(currentView==='2')currentView='3';else currentView='1';applyGridView();}
 function changeProductImage(pid,dir){const prod=allProducts.find(p=>p.id===pid);if(!prod||!prod.images||prod.images.length<=1) return;let idx=imgIndexes[pid]||0;idx=(idx+dir+prod.images.length)%prod.images.length;imgIndexes[pid]=idx;const wrap=document.getElementById('img-wrap-'+pid);if(!wrap) return;wrap.querySelectorAll('img').forEach((im,i)=>{im.classList.toggle('active-img',i===idx);});wrap.querySelectorAll('.img-dots span').forEach((d,i)=>{d.classList.toggle('active',i===idx);});const cnt=wrap.querySelector('.img-count');if(cnt) cnt.textContent=(idx+1)+'/'+prod.images.length;wrap.setAttribute('data-zoom',prod.images[idx]);}
 function renderBrandInfo(){const c=document.getElementById('catBannerContainer');let html='';const info=BRAND_INFO[normBrand(selectedBrand)]||BRAND_INFO[normBrand(selectedBrand).replace(' ','')];if(selectedBrand&&info){html=`<div class="brand-info-card" style="border-left-color:${info.color}"><div><h2 style="color:${info.color}">${info.title}</h2></div><div><b>${info.title}</b><p>${info.desc}</p></div></div>`;} else if(selectedCat){html=`<div class="cat-info-card"><div><h2>${selectedCat.toUpperCase()} - CATEGORY</h2></div><div><b>Category: ${selectedCat}</b><p>Showing all products in ${selectedCat} category.</p></div></div>`;} c.innerHTML=html;}
+function renderSiteCategories(){const grid=document.getElementById('siteCatGrid');if(!grid) return;const cats=[...new Set(allProducts.map(p=>p.category).filter(c=>c&&c!=='General'))];if(cats.length===0){grid.innerHTML='<div style="padding:20px;color:#888">No Categories Yet - Add products in Sheet</div>';return;}grid.innerHTML=cats.map(cat=>{const key='CAT-'+cat.toUpperCase().replace(/\s+/g,'');const img=banners[key]||'';const cnt=allProducts.filter(p=>catMatch(p.category,cat)).length;let visual=img?`<img src="${img}" loading="lazy">`:`<div style="width:100%;height:100%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#111">${cat.charAt(0).toUpperCase()}</div>`;return `<a class="cat-card" onclick="openCategoryDirect('${esc(cat)}')">${visual}<div class="cat-label"><b>${cat}</b><span>${cnt} Products • VIEW →</span></div></a>`;}).join('');}
 function updateBrandCounts(){ALL_BRANDS.forEach(b=>{const cnt=allProducts.filter(p=>brandMatch(p.brand,b)).length;const el=document.getElementById('count-'+b);if(el) el.textContent=cnt>0?cnt+' Products':'New';});}
 function parseProducts(csv){const rows=csvToArray(csv);let list=[];for(let i=1;i<rows.length;i++){const row=rows[i];const gc=(ix)=>{return (row[ix]||'').replace(/^"|"$/g,'').trim();};const idVal=gc(COL.id);const nameVal=gc(COL.name);const brand=gc(COL.brand);const priceVal=gc(COL.price);const category=gc(COL.category);const stock=gc(COL.stock);const imageStr=gc(COL.image);const vr=gc(COL.variants)||'';const offerNote=gc(COL.offerNote)||'';const focRaw=gc(COL.focPrice)||'';let fp=1;if(priceVal){const p=parseFloat(priceVal.replace(/[^0-9.]/g,''));if(!isNaN(p)&&p>0)fp=p;}let focPrice=parseFloat(focRaw.replace(/[^0-9.]/g,''))||0;const fid=(idVal||'product-'+i).toString().replace(/[^a-zA-Z0-9-]/g,'-');let variants=[];if(vr.trim()!==''){try{variants=vr.split(',').map(v=>{const parts=v.split(':');return{size:parts[0].trim(),price:parseFloat(parts[1])||fp};});}catch(e){variants=[];}}const imgs=parseImages(imageStr);list.push({id:fid,name:nameVal,brand:brand||'No Brand',price:fp,category:category||'General',stock:stock||'IN',image:imgs[0]||'',images:imgs,variants:variants,offerNote:offerNote,focPrice:focPrice});}return list;}
 function loadData(force){
@@ -455,20 +468,21 @@ if(galleryItems.length>0){grid.innerHTML=galleryItems.map(g=>`<a class="g-card" 
 const slides=['MAIN-SLIDER1','MAIN-SLIDER2','MAIN-SLIDER3','MAIN-SLIDER4','MAIN-SLIDER5','MAIN-SLIDER6'].map(k=>banners[k]).filter(s=>s);
 const slider=document.getElementById('slider');
 if(slides.length>0){slider.innerHTML=slides.map((s,i)=>{if(isVideoUrl(s)){return '<video src="'+s+'" '+(i===0?'class="active" autoplay muted loop playsinline':' muted loop playsinline')+'></video>';}else{return '<img src="'+s+'" loading="'+(i==0?'eager':'lazy')+'" class="'+(i===0?'active':'')+'">';}}).join('');let idx=0;setInterval(()=>{const items=document.querySelectorAll('.slider img, .slider video');if(items.length>0){items[idx].classList.remove('active');if(items[idx].tagName==='VIDEO') items[idx].pause();idx=(idx+1)%items.length;items[idx].classList.add('active');if(items[idx].tagName==='VIDEO'){items[idx].play().catch(()=>{});}}},4000);}
+renderSiteCategories();
 }).catch(()=>{});
-fetch(PRODUCTS_CSV+'&cache='+Date.now()).then(r=>r.text()).then(csv=>{allProducts=parseProducts(csv);loadFilterTiles();filterProducts();updateBrandCounts();updateCartCount();applyGridView();}).catch(()=>{});
+fetch(PRODUCTS_CSV+'&cache='+Date.now()).then(r=>r.text()).then(csv=>{allProducts=parseProducts(csv);loadFilterTiles();filterProducts();updateBrandCounts();renderSiteCategories();updateCartCount();applyGridView();}).catch(()=>{});
 }
 function loadFilterTiles(){
 const cats=[...new Set(allProducts.map(p=>p.category).filter(c=>c&&c!=='General'))];
 let brands=[...new Set(allProducts.map(p=>p.brand).filter(b=>b&&b!=='No Brand'))];
 ALL_BRANDS.forEach(b=>{if(!brands.some(x=>brandMatch(x,b))) brands.push(b);});
 const div=document.getElementById('filterTiles');
-let html=`<div class="filter-tile all ${(selectedCat===''&&selectedBrand===''?'active':'')}" onclick="selectAll()"><div class="tile-visual all-visual"><b>ALL</b><small>ALL PRODUCTS</small></div><p>ALL</p></div>`;
-cats.forEach(cat=>{const key='CAT-'+cat.toUpperCase().replace(/\s+/g,'');const img=banners[key]||'';let visual=img?`<img src="${img}" loading="lazy">`:`<div class="tile-visual"><b>${cat.toUpperCase()}</b><small>CATEGORY</small></div>`;html+=`<div class="filter-tile ${(catMatch(selectedCat,cat)?'active':'')}" onclick="selectCategory('${esc(cat)}')">${visual}<p>${cat.toUpperCase()}</p></div>`;});
-brands.forEach(b=>{const img=banners[normBrand(b).replace(' ','')]||banners[normBrand(b)]||'';let visual=img?`<img src="${img}" loading="lazy">`:`<div class="tile-visual"><b>${b.toUpperCase()}</b><small>BRAND • STG</small></div>`;html+=`<div class="filter-tile brand ${(selectedBrand&&brandMatch(b,selectedBrand)?'active':'')}" onclick="selectBrand('${esc(b)}')">${visual}<p>${b.toUpperCase()}</p></div>`;});
-div.innerHTML=html;
+let single=`<div class="filter-tile all ${(selectedCat===''&&selectedBrand===''?'active':'')}" onclick="selectAll()"><div class="tile-visual all-visual"><b>ALL</b><small>ALL PRODUCTS</small></div><p>ALL</p></div>`;
+cats.forEach(cat=>{const key='CAT-'+cat.toUpperCase().replace(/\s+/g,'');const img=banners[key]||'';let visual=img?`<img src="${img}" loading="lazy">`:`<div class="tile-visual"><b>${cat.toUpperCase()}</b><small>CATEGORY</small></div>`;single+=`<div class="filter-tile ${(catMatch(selectedCat,cat)?'active':'')}" onclick="selectCategory('${esc(cat)}')">${visual}<p>${cat.toUpperCase()}</p></div>`;});
+brands.forEach(b=>{const img=banners[normBrand(b).replace(' ','')]||banners[normBrand(b)]||'';let visual=img?`<img src="${img}" loading="lazy">`:`<div class="tile-visual"><b>${b.toUpperCase()}</b><small>BRAND • STG</small></div>`;single+=`<div class="filter-tile brand ${(selectedBrand&&brandMatch(b,selectedBrand)?'active':'')}" onclick="selectBrand('${esc(b)}')">${visual}<p>${b.toUpperCase()}</p></div>`;});
+div.innerHTML=single+single;div.scrollLeft=0;
 const dc=document.getElementById('drawerCats');const db=document.getElementById('drawerBrands');
-if(dc) dc.innerHTML=cats.map(c=>`<div class="drawer-item ${catMatch(selectedCat,c)?'active':''}" onclick="selectCategory('${esc(c)}');closeDrawer();"><span>${c}</span><span>›</span></div>`).join('');
+if(dc) dc.innerHTML=cats.map(c=>`<div class="drawer-item ${catMatch(selectedCat,c)?'active':''}" onclick="openCategoryDirect('${esc(c)}');closeDrawer();"><span>${c}</span><span>›</span></div>`).join('');
 if(db) db.innerHTML=brands.map(b=>`<div class="drawer-item brand-item ${(selectedBrand&&brandMatch(b,selectedBrand)?'active':'')}" onclick="selectBrand('${esc(b)}');closeDrawer();"><span>${b}</span><span>›</span></div>`).join('');
 }
 function filterProducts(){let f=allProducts;if(selectedCat) f=f.filter(p=>catMatch(p.category,selectedCat));if(selectedBrand){f=f.filter(p=>brandMatch(p.brand,selectedBrand));}if(searchText){const s=searchText.toLowerCase();f=f.filter(p=>p.name.toLowerCase().includes(s)||p.brand.toLowerCase().includes(s)||p.category.toLowerCase().includes(s));}if(sortBy==='name') f=[...f].sort((a,b)=>a.name.localeCompare(b.name));if(sortBy==='low') f=[...f].sort((a,b)=>finalPrice(a)-finalPrice(b));if(sortBy==='high') f=[...f].sort((a,b)=>finalPrice(b)-finalPrice(a));renderBrandInfo();displayProducts(f);}
@@ -486,6 +500,7 @@ document.addEventListener('click',function(e){
 if(e.target.id==='catMenuBtn')openDrawer();
 if(e.target.id==='drawerClose'||e.target.id==='drawerOverlay')closeDrawer();
 if(e.target.id==='drawerAllBtn'){selectAll();closeDrawer();}
+if(e.target.id==='pauseRotateBtn'){rotatePaused=!rotatePaused;e.target.textContent=rotatePaused?'▶️ Start Rotation':'⏸️ Pause Rotation';}
 if(e.target.id==='resetBtn'){selectAll();document.getElementById('sortSelect').value='';sortBy='';}
 if(e.target.id==='refreshBtn')loadData(true);
 if(e.target.id==='viewToggleBtn')toggleView();
@@ -507,7 +522,12 @@ if(e.target.id==='zoomModal'||e.target.id==='zoomClose')document.getElementById(
 });
 document.addEventListener('change',function(e){if(e.target.classList.contains('qty-input')){setQty(e.target);}if(e.target.classList.contains('variant-select')){const pid=e.target.getAttribute('data-id');const prod=allProducts.find(p=>p.id===pid);const card=e.target.closest('.card');const pr=getDisplayPrice(prod,parseInt(e.target.value));let priceEl=card.querySelector('.price-row');if(priceEl){priceEl.innerHTML=(showOffer&&prod.focPrice>0)?'<span class="price-new">'+fmt(pr.fp)+'</span><span class="price-old">'+fmt(pr.base)+'</span>':'<span class="price-new">'+fmt(pr.fp)+'</span>';}}if(e.target.id==='sortSelect'){sortBy=e.target.value;filterProducts();}});
 document.addEventListener('input',function(e){if(e.target.id==='searchInput'){clearTimeout(searchTimeout);searchTimeout=setTimeout(()=>{searchText=e.target.value;filterProducts();},400);}});
-applyPriceVisibility();applyOfferVisibility();loadData(false);applyGridView();
+const ft=document.getElementById('filterTiles');
+ft.addEventListener('mouseenter',()=>{rotatePaused=true;});
+ft.addEventListener('mouseleave',()=>{rotatePaused=false;lastFrame=performance.now();});
+ft.addEventListener('touchstart',()=>{rotatePaused=true;},{passive:true});
+ft.addEventListener('touchend',()=>{setTimeout(()=>{rotatePaused=false;lastFrame=performance.now();},3000);},{passive:true});
+applyPriceVisibility();applyOfferVisibility();loadData(false);applyGridView();startRotation();
 </script>
 </body>
 </html>
