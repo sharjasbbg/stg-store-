@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=1200">
 <title>STERLING TRADINGS | STG • SIPRO • CONFLO • STARK • STEORRA • SALVO</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
@@ -370,7 +370,7 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 <div class="section" id="contact">
 <h2>Contact <span>Us</span></h2>
 <div class="contact">
-<div class="contact-box"><b>📍 Sterling Tradings</b><br>Riyadh, Saudi Arabia<br>Open: Sat - Thu, 9 AM - 10 PM<br>Friday: 4 PM - 10 PM<br><br>📞 +966 55 989 5503<br>✉️ info@sterlingtradings.com<br>🌐 sharjasbbg.github.io/stg</div>
+<div class="contact-box"><b>📍 Sterling Tradings</b><br>Riyadh, Saudi Arabia<br>Open: Sat - Thu, 9 AM - 10 PM<br>Friday: 4 PM - 10 PM<br><br>📞 +966 55 989 5503<br>✉️ info@sterlingtradings.com<br>🌐 sharjas.store</div>
 <div class="contact-box"><b>🤝 For Shops & Bulk Orders</b><br>Are you a shop owner? Contact us for special wholesale rate, regular supply, FOC offers.<br><br><a href="https://wa.me/966559895503?text=I%20want%20wholesale%20rate" style="font-weight:900;color:#b8961a">Get Wholesale Rate →</a><br><br><b>📦 Bulk Order?</b><br>Send your list on WhatsApp and we will send same-day quote.</div>
 </div>
 </div>
@@ -424,7 +424,7 @@ body.hide-offer .offer-badge,body.hide-offer .price-old,body.hide-offer .offer-n
 <div class="cart-modal" id="zoomModal"><div class="zoom-modal" style="position:relative"><button class="cart-close" id="zoomClose" style="position:absolute;top:-35px;right:0;background:#fff;color:#000;width:30px;height:30px;border-radius:50%">&times;</button><img id="zoomImg" src=""></div></div>
 <script>
 const SHEET_ID='1f0IojrpWxgWxxOp70KaLrGd5mn0pgFCndztV1v43fqk';
-const PRODUCTS_CSV='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/export?format=csv&gid=0';
+const PRODUCTS_CSV='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=products';
 const BANNER_CSV='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=banner';
 const WHATSAPP_NUMBER='966559895503';
 const COL={id:0,name:1,brand:2,price:3,category:4,image:5,stock:6,variants:7,offerNote:8,focPrice:9};
@@ -512,4 +512,44 @@ function filterProducts(){let f=allProducts;if(selectedCat) f=f.filter(p=>catMat
 function getDisplayPrice(p,vi){let base=p.price;if(p.variants&&p.variants.length>0&&vi!==undefined){base=p.variants[vi].price;}let fp=base;if(showOffer&&p.focPrice>0) fp=p.focPrice;return{base,fp};}
 function displayProducts(products){const c=document.getElementById('products');if(products.length===0){c.innerHTML='<div class="loading"><b>'+(selectedBrand?selectedBrand+' - No Products Found Yet':(selectedCat?selectedCat+' - No Products Found Yet':'No Products Found'))+'</b><br><span style="font-size:13px">Add product in Sheet with '+(selectedBrand?('Brand Column as '+(selectedBrand)):('Category Column as '+(selectedCat)))+'</span><br><br><button onclick="selectAll()" style="padding:12px 20px;background:#28a745;color:#fff;border:none;border-radius:20px;font-weight:900;cursor:pointer">Show All Products</button></div>';return;}c.innerHTML=products.map(p=>{let qty=0;if(p.variants&&p.variants.length>0){const k=p.id+'_'+p.variants[0].size.replace(/\s/g,'_');qty=cart[k]?cart[k].qty:0;}else{qty=cart[p.id]?cart[p.id].qty:0;}const isOut=p.stock==='OUT';const hasMulti=p.images&&p.images.length>1;imgIndexes[p.id]=imgIndexes[p.id]||0;const idx=imgIndexes[p.id];let imagesHtml='';if(p.images.length>0){imagesHtml=p.images.map((im,i)=>'<img src="'+im+'" loading="lazy" class="'+(i===idx?'active-img':'')+'">').join('');}else{imagesHtml='<img src="https://via.placeholder.com/400x400?text=No+Image" class="active-img">';}let arrows=hasMulti?'<button class="img-arrow left" data-id="'+p.id+'" data-dir="-1">‹</button><button class="img-arrow right" data-id="'+p.id+'" data-dir="1">›</button><div class="img-count">'+(idx+1)+'/'+p.images.length+'</div><div class="img-dots">'+p.images.map((_,i)=>'<span class="'+(i===idx?'active':'')+'" data-id="'+p.id+'" data-idx="'+i+'"></span>').join('')+'</div>':'';const pr=getDisplayPrice(p,0);let priceHtml='<div class="price-row"><span class="price-new">'+fmt(pr.fp)+'</span></div>';if(showOffer&&p.focPrice>0){priceHtml='<div class="price-row"><span class="price-new">'+fmt(pr.fp)+'</span><span class="price-old">'+fmt(pr.base)+'</span></div>';}let badge=(showOffer&&(p.offerNote||p.focPrice>0))?'<div class="offer-badge">🎁 OFFER</div>':'';let offerBox='';if(p.offerNote||p.focPrice>0){offerBox='<div class="offer-note-box">'+(p.offerNote?'<div class="offer-line">🎁 OFFER: '+p.offerNote+'</div>':'')+(p.focPrice>0?'<div class="foc-line">After FOC Price: '+fmt(p.focPrice)+'</div>':'')+'</div>';}let variantHtml='';if(p.variants&&p.variants.length>0){variantHtml='<select class="variant-select" data-id="'+p.id+'">'+p.variants.map((v,i)=>{let vp=v.price;if(showOffer&&p.focPrice>0) vp=p.focPrice;return '<option value="'+i+'">Size: '+v.size+(showPrice?' - '+fmt(vp):'')+'</option>'}).join('')+'</select>';}return '<div class="card '+(isOut?'out':'')+'">'+badge+'<div class="card-img-wrap" id="img-wrap-'+p.id+'" data-zoom="'+(p.images[idx]||p.image)+'" data-brand="'+p.brand+'">'+imagesHtml+arrows+'</div><div class="card-body"><h3>'+(p.name||'')+'</h3><p>Brand: '+p.brand+' | Category: '+p.category+'</p>'+variantHtml+priceHtml+offerBox+'<p>Stock: '+(isOut?'<span style="color:red;font-weight:bold">OUT OF STOCK</span>':p.stock)+'</p><div class="qty-box"><button class="qty-minus" data-id="'+p.id+'" '+(isOut?'disabled':'')+'>-</button><input class="qty-input" id="qty-'+p.id+'" value="'+qty+'" min="0" data-id="'+p.id+'" '+(isOut?'disabled':'')+'><button class="qty-plus" data-id="'+p.id+'" '+(isOut?'disabled':'')+'>+</button></div></div></div>';}).join('');applyGridView();}
 function changeQty(id,d){const prod=allProducts.find(p=>p.id===id);if(!prod) return;let k=id;let price=prod.price;let size='';if(prod.variants&&prod.variants.length>0){const sel=document.querySelector('.variant-select[data-id="'+id+'"]');if(sel){const v=prod.variants[sel.value];k=id+'_'+v.size.replace(/\s/g,'_');price=v.price;size=v.size;}}if(showOffer&&prod.focPrice>0) price=prod.focPrice;const inp=document.getElementById('qty-'+id);let val=parseInt(inp.value)||0;val=Math.max(0,val+d);inp.value=val;if(val===0)delete cart[k];else cart[k]={qty:val,name:prod.name,size:size,price:price,image:prod.image,id:prod.id,offerNote:prod.offerNote,focPrice:prod.focPrice};updateCartCount();}
-function setQty(inp){const id=inp.getAttribute('data-id');const prod=allProducts.find(p=>p.id===id);if(!prod) return;let k=id;let price=prod.price;let size='';if(prod.variants&&prod.variants.length>0){const sel=document.querySelector('
+function setQty(inp){const id=inp.getAttribute('data-id');const prod=allProducts.find(p=>p.id===id);if(!prod) return;let k=id;let price=prod.price;let size='';if(prod.variants&&prod.variants.length>0){const sel=document.querySelector('.variant-select[data-id="'+id+'"]');if(sel){const v=prod.variants[sel.value];k=id+'_'+v.size.replace(/\s/g,'_');price=v.price;size=v.size;}}if(showOffer&&prod.focPrice>0) price=prod.focPrice;let val=parseInt(inp.value)||0;val=Math.max(0,val);inp.value=val;if(val===0)delete cart[k];else cart[k]={qty:val,name:prod.name,size:size,price:price,image:prod.image,id:prod.id,offerNote:prod.offerNote,focPrice:prod.focPrice};updateCartCount();}
+function renderCart(){const wrap=document.getElementById('cartItems');const items=Object.values(cart);if(items.length===0){wrap.innerHTML='<div style="text-align:center;padding:30px;color:#888">Cart is empty<br><br><button onclick="document.getElementById(\'cartModal\').classList.remove(\'active\')" style="padding:10px 20px;background:#28a745;color:#fff;border:none;border-radius:20px;font-weight:900">Shop Now</button></div>';return;}wrap.innerHTML=items.map((it,i)=>{const keys=Object.keys(cart);const key=keys[i];return '<div class="cart-item"><img src="'+(it.image||'https://via.placeholder.com/100')+'"><div class="cart-item-info"><b>'+it.name+'</b><br><small>'+(it.size?('Size: '+it.size+' | '):'')+fmt(it.price)+' x '+it.qty+' = '+fmt(it.price*it.qty)+'</small></div><button class="cart-item-remove" data-key="'+key+'">×</button></div>';}).join('');wrap.querySelectorAll('.cart-item-remove').forEach(b=>{b.onclick=()=>{delete cart[b.getAttribute('data-key')];updateCartCount();renderCart();filterProducts();};});}
+function openCart(){renderCart();document.getElementById('cartModal').classList.add('active');}
+function closeCart(){document.getElementById('cartModal').classList.remove('active');}
+function orderWhatsApp(){const items=Object.values(cart);if(items.length===0){alert('Cart is empty');return;}let msg='Hello Sterling Tradings! I want to order:\n\n';let total=0;items.forEach((it,i)=>{msg+=(i+1)+'. '+it.name+(it.size?' ('+it.size+')':'')+' - Qty: '+it.qty+' x '+fmt(it.price)+' = '+fmt(it.price*it.qty)+'\n';total+=it.price*it.qty;});msg+='\nTotal: '+fmt(total)+'\n\nPlease confirm availability & delivery.';window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank');}
+function downloadPDF(){const items=Object.values(cart);if(items.length===0){alert('Cart is empty');return;}const {jsPDF}=window.jspdf;const doc=new jsPDF();doc.setFontSize(18);doc.text('STERLING TRADINGS - ORDER',14,18);doc.setFontSize(11);doc.text('Riyadh, KSA | +966 55 989 5503',14,26);let y=38;let total=0;items.forEach((it,i)=>{if(y>270){doc.addPage();y=20;}doc.text((i+1)+'. '+it.name+(it.size?' ('+it.size+')':''),14,y);doc.text('Qty: '+it.qty+' x '+fmt(it.price)+' = '+fmt(it.price*it.qty),14,y+6);y+=14;total+=it.price*it.qty;});doc.setFontSize(14);doc.text('Total: '+fmt(total),14,y+6);doc.save('Sterling-Order.pdf');}
+document.addEventListener('click',function(e){
+const minus=e.target.closest('.qty-minus');if(minus){changeQty(minus.getAttribute('data-id'),-1);return;}
+const plus=e.target.closest('.qty-plus');if(plus){changeQty(plus.getAttribute('data-id'),1);return;}
+const arrow=e.target.closest('.img-arrow');if(arrow){changeProductImage(arrow.getAttribute('data-id'),parseInt(arrow.getAttribute('data-dir')));return;}
+const dot=e.target.closest('.img-dots span');if(dot){const pid=dot.getAttribute('data-id');const prod=allProducts.find(p=>p.id===pid);if(prod){imgIndexes[pid]=parseInt(dot.getAttribute('data-idx'));const wrap=document.getElementById('img-wrap-'+pid);if(wrap){wrap.querySelectorAll('img').forEach((im,i)=>im.classList.toggle('active-img',i===imgIndexes[pid]));wrap.querySelectorAll('.img-dots span').forEach((d,i)=>d.classList.toggle('active',i===imgIndexes[pid]));const cnt=wrap.querySelector('.img-count');if(cnt)cnt.textContent=(imgIndexes[pid]+1)+'/'+prod.images.length;wrap.setAttribute('data-zoom',prod.images[imgIndexes[pid]]);}}return;}
+const wrap=e.target.closest('.card-img-wrap');if(wrap){const z=wrap.getAttribute('data-zoom');if(z){document.getElementById('zoomImg').src=z;document.getElementById('zoomModal').classList.add('active');}return;}
+const faq=e.target.closest('.faq-item');if(faq){const p=faq.querySelector('p');if(p)p.style.display=(p.style.display==='none'?'block':'none');}
+});
+document.addEventListener('change',function(e){if(e.target.classList.contains('qty-input')){setQty(e.target);}if(e.target.classList.contains('variant-select')){const id=e.target.getAttribute('data-id');const inp=document.getElementById('qty-'+id);if(inp){inp.value=0;setQty(inp);}filterProducts();}});
+document.getElementById('cartBtn').onclick=openCart;
+document.getElementById('cartClose').onclick=closeCart;
+document.getElementById('cartModal').addEventListener('click',function(e){if(e.target===this)closeCart();});
+document.getElementById('zoomClose').onclick=function(){document.getElementById('zoomModal').classList.remove('active');};
+document.getElementById('zoomModal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('active');});
+document.getElementById('clearCart').onclick=function(){cart={};updateCartCount();renderCart();filterProducts();};
+document.getElementById('orderWhatsApp').onclick=orderWhatsApp;
+document.getElementById('downloadPDF').onclick=downloadPDF;
+document.getElementById('priceToggleBtn').onclick=togglePrice;
+document.getElementById('offerToggleBtn').onclick=toggleOffer;
+document.getElementById('catMenuBtn').onclick=openDrawer;
+document.getElementById('drawerClose').onclick=closeDrawer;
+document.getElementById('drawerOverlay').onclick=closeDrawer;
+document.getElementById('drawerAllBtn').onclick=function(){selectAll();closeDrawer();};
+document.getElementById('resetBtn').onclick=function(){selectAll();};
+document.getElementById('refreshBtn').onclick=function(){loadData(true);};
+document.getElementById('viewToggleBtn').onclick=toggleView;
+document.getElementById('pauseRotateBtn').onclick=function(){siteRotatePaused=!siteRotatePaused;this.textContent=siteRotatePaused?'▶️ Start Rotation':'⏸️ Pause Rotation';};
+document.getElementById('searchInput').addEventListener('input',function(){searchText=this.value;filterProducts();});
+document.getElementById('sortSelect').addEventListener('change',function(){sortBy=this.value;filterProducts();});
+document.getElementById('siteCatRotate').addEventListener('mouseenter',()=>{siteRotatePaused=true;});
+document.getElementById('siteCatRotate').addEventListener('mouseleave',()=>{siteRotatePaused=false;});
+applyPriceVisibility();applyOfferVisibility();updateCartCount();loadData();startRotation();startSiteRotation();
+</script>
+</body>
+</html>
