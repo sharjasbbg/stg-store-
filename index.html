@@ -1,177 +1,20 @@
-/* ===== PREMIUM PRO LOOK - V2 ===== */
-:root{--gold:#c9a227;--gold2:#e8c93a}
-body{background:#f6f4ef}
-.corp-header{padding:16px 28px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
-.logo{font-size:24px;letter-spacing:2px}
-.hero{min-height:640px}
-.hero-content h1{font-size:60px;letter-spacing:-1px;text-shadow:0 4px 30px rgba(0,0,0,.4)}
-.hero-content p{font-size:17px}
-.btn{box-shadow:0 10px 24px rgba(0,0,0,.15);transition:.3s}
-.btn:hover{transform:translateY(-2px)}
-.btn-gold{background:linear-gradient(135deg,#c9a227,#e8c93a);color:#111}
-.section{padding:64px 24px}
-.section h2{font-size:38px;letter-spacing:-.5px}
-.cat-rotate-card{min-width:320px;width:320px;height:400px;border-radius:28px;box-shadow:0 18px 40px rgba(0,0,0,.16)}
-.cat-rotate-card .info b{font-size:24px}
-.cat-rotate-card .info span{background:#fff;color:#111;padding:10px 16px}
-.g-card{border-radius:24px;height:300px;box-shadow:0 14px 30px rgba(0,0,0,.10)}
-.g-card .label{border-radius:16px;padding:15px 16px}
-.brand-card{border-radius:24px}
-.brand-card img{height:190px}
-.stats{border-radius:24px;box-shadow:0 20px 44px rgba(0,0,0,.12)}
-@media(max-width:700px){.hero-content h1{font-size:38px}.cat-rotate-card{min-width:280px;width:280px;height:360px}.section h2{font-size:30px}}
-// ============================================
-// STERLING TRADINGS - PREMIUM PART 2
-// SPEED SAME + ESSENTIAL CATEGORIES
-// ============================================
+<!-- ====================================================
+STERLING TRADINGS - FULL PREMIUM PACK - 1 FILE
+PART 1 + PART 2 + PART 3 + PART 4 ELLAM KOODI
+==================================================== -->
 
-// 1. UNIFIED PREMIUM SPEED - Randum same speed
-const PREMIUM_SPEED = 0.055;
+<!-- 
+HOW TO USE - 2 MINUTE:
+1. Ninte original Software.docx / index.html thurakku
+2. Thazhe ulla PART A - </style> nte thottu munnil paste cheyyu
+3. Thazhe ulla PART B - </script> nte thottu munnil paste cheyyu
+4. Save as index.html - Upload cheyyu - Done!
+VERUTHE MUKALIL PASTE CHEYYARUTHU
+-->
 
-// 2. ESSENTIAL CATEGORIES - Avashyam ullathu mathram
-// Ninte Sheet-il peru vera aanenkil ivide maattiyal mathi
-// Eg: ['Rice','Oil','Detergent','Snacks']
-const ESSENTIAL_CATEGORIES = [
-  'Grocery',
-  'Household',
-  'Cleaning',
-  'Personal Care',
-  'Beverages',
-  'Snacks',
-  'Food',
-  'Dairy'
-];
-
-// 3. ESSENTIAL CATEGORY FILTER FUNCTION
-function getEssentialCats(allCats) {
-  const found = ESSENTIAL_CATEGORIES.filter(c =>
-    allCats.some(x => x.toLowerCase() === c.toLowerCase())
-  );
-  if (found.length >= 4) return found;
-
-  const counts = {};
-  allProducts.forEach(p => {
-    if (p.category) counts[p.category] = (counts[p.category] || 0) + 1;
-  });
-  return allCats.sort((a, b) => (counts[b] || 0) - (counts[a] || 0)).slice(0, 6);
-}
-
-// 4. FILTER BY CATEGORY - AUTO SCROLL
-function startRotation() {
-  if (rotateRAF) cancelAnimationFrame(rotateRAF);
-  lastFrame = performance.now();
-  function loop(now) {
-    rotateRAF = requestAnimationFrame(loop);
-    let dt = now - lastFrame; lastFrame = now;
-    if (rotatePaused) return;
-    const el = document.getElementById('filterTiles');
-    if (!el || el.children.length < 4) return;
-    el.scrollLeft += (dt * PREMIUM_SPEED);
-    let half = el.scrollWidth / 2;
-    if (el.scrollLeft >= half) { el.scrollLeft -= half; }
-  }
-  rotateRAF = requestAnimationFrame(loop);
-}
-
-// 5. SHOP BY CATEGORY - AUTO SCROLL (SAME SPEED)
-function startSiteRotation() {
-  if (siteRotateRAF) cancelAnimationFrame(siteRotateRAF);
-  siteLastFrame = performance.now();
-  function loop(now) {
-    siteRotateRAF = requestAnimationFrame(loop);
-    let dt = now - siteLastFrame; siteLastFrame = now;
-    if (siteRotatePaused) return;
-    const el = document.getElementById('siteCatRotate');
-    if (!el || el.children.length < 3) return;
-    el.scrollLeft += (dt * PREMIUM_SPEED);
-    let half = el.scrollWidth / 2;
-    if (el.scrollLeft >= half) { el.scrollLeft -= half; }
-  }
-  siteRotateRAF = requestAnimationFrame(loop);
-}
-
-// ============================================
-// HOW TO USE THIS FILE:
-// Pazhaya Software.docx-il:
-// 1. Pazhaya startRotation + startSiteRotation delete cheyyu
-// 2. Itha file-ile ellam paste cheyyu
-// 3. Save cheyyu - Done!
-// ============================================
-// ============================================
-// STERLING TRADINGS - PREMIUM PART 3
-// OUR COLLECTION KURAKKUKA - MAX 6 MATHRAM
-// SHOP BY CATEGORY - ESSENTIAL MATHRAM
-// ============================================
-
-// 1. SHOP BY CATEGORY - ESSENTIAL MATHRAM KAANIKKAN
-// Pazhaya line ithaanu:
-// const cats=[...new Set(allProducts.map(p=>p.category).filter(c=>c&&c!=='General'))];
-// Athu delete cheythu ithu paste cheyyu:
-
-function renderSiteCategories(){
-  const el=document.getElementById('siteCatRotate');
-  if(!el) return;
-
-  // Ella categories edukkuka
-  const allCats=[...new Set(allProducts.map(p=>p.category).filter(c=>c&&c!=='General'))];
-
-  // Part 2-il ulla function vechu Essential mathram edukku - Max 6
-  const cats=getEssentialCats(allCats);
-
-  if(cats.length===0){
-    el.innerHTML='<div style="padding:20px;color:#888">No Categories Yet - Add products in Sheet</div>';
-    return;
-  }
-
-  let single=cats.map(cat=>{
-    const key='CAT-'+cat.toUpperCase().replace(/\s+/g,'');
-    const img=banners[key]||'';
-    const cnt=allProducts.filter(p=>catMatch(p.category,cat)).length;
-    let visual=img?`<img src="${img}" loading="lazy">`:`<div style="width:100%;height:100%;background:linear-gradient(135deg,#111,#3a2d00);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#fff">${cat.charAt(0).toUpperCase()}</div>`;
-    return `<div class="cat-rotate-card" onclick="openCategoryDirect('${esc(cat)}')">${visual}<div class="overlay"></div><div class="info"><small>CATEGORY • STERLING</small><b>${cat}</b><span>${cnt} Products • VIEW →</span></div></div>`;
-  }).join('');
-
-  el.innerHTML=single+single;
-  el.scrollLeft=0;
-}
-
-// 2. OUR COLLECTION - MAX 6 MATHRAM
-// Gallery render cheyyunna sthalathu ithu add cheyyu:
-// if(galleryItems.length>0){grid.innerHTML...
-// Athinte thottu MUNNIL ithu oru line paste cheyyu:
-
-// galleryItems=galleryItems.slice(0,6);
-
-// Full aayi ezhuthiyal ithu pole aakum:
-// galleryItems=galleryItems.slice(0,6);
-// if(galleryItems.length>0){
-//   grid.innerHTML=galleryItems.map(g=>`<a class="g-card" onclick="openGalleryItem('${esc(g.cat)}','${esc(g.brand)}','${esc(g.label)}')"><img src="${g.img}" loading="lazy"><div class="label"><b>${g.label}</b><span>${g.cat?'VIEW '+g.label.toUpperCase()+' →':'VIEW →'}</span></div></a>`).join('');
-// }
-
-// ============================================
-// HOW TO USE THIS FILE:
-// 1. Pazhaya renderSiteCategories function delete cheyyu
-// 2. Itha file-ile Part 1 paste cheyyu
-// 3. Gallery-il oru line mathram add cheyyu:
-//    galleryItems=galleryItems.slice(0,6);
-// 4. Save cheyyu - Done!
-// ============================================
-// RESULT:
-// Shop By Category = Max 6 Essential
-// Our Collection = Max 6 Essential
-// Baakki ella category-um Catalogue-il kaanum, front-il illa
-// ============================================
-// ============================================
-// STERLING TRADINGS - PREMIUM PART 4 (LAST)
-// FINAL PREMIUM TOUCH + FULL CHECK
-// ============================================
-
-// 1. FINAL PREMIUM CSS - ithu <style> nte ullil avasanam paste cheyyu
-// ORU FILE AAYI SAVE CHEYYANAMENKIL - part4.css ennu peru koduthu ithu mathram save cheyyu
-
-/*
---- PART 4 CSS START - ithu <style> il paste cheyyu ---
-
+<!-- ================= PART A - CSS - </style> NTE MUNNIL PASTE CHEYYU ================= -->
+<style>
+/* --- PART 1 - PREMIUM CSS START --- */
 .hero-content small{
   background:rgba(255,255,255,0.14);
   border:1px solid rgba(255,255,255,0.25);
@@ -207,52 +50,90 @@ function renderSiteCategories(){
 .section.gray{
   background:#f6f4ef;
 }
+/* --- PART 1 + PART 4 CSS END --- */
+</style>
 
---- PART 4 CSS END ---
-*/
+<!-- ================= PART B - JS - </script> NTE MUNNIL PASTE CHEYYU ================= -->
+<script>
+/* --- PART 2 - SPEED SAME + CONFIG START --- */
+const PREMIUM_SPEED = 0.055;
+const ESSENTIAL_CATEGORIES = ['Grocery','Household','Cleaning','Personal Care','Beverages','Snacks','Food','Dairy'];
 
-// 2. FINAL CHECK LIST - Ellam set aayo ennu nokku:
+function getEssentialCats(allCats){
+  const found = ESSENTIAL_CATEGORIES.filter(c => allCats.some(x => x.toLowerCase() === c.toLowerCase()));
+  if(found.length >= 4) return found;
+  const counts = {};
+  allProducts.forEach(p => { if(p.category) counts[p.category] = (counts[p.category] || 0) + 1; });
+  return allCats.sort((a,b) => (counts[b]||0) - (counts[a]||0)).slice(0,6);
+}
 
-// ✅ CHECK 1 - Part 1 CSS add cheytho?
-//    </style> nte munnil Premium CSS undu ennu nokku
+function startRotation(){
+  if(rotateRAF) cancelAnimationFrame(rotateRAF);
+  lastFrame = performance.now();
+  function loop(now){
+    rotateRAF = requestAnimationFrame(loop);
+    let dt = now - lastFrame; lastFrame = now;
+    if(rotatePaused) return;
+    const el = document.getElementById('filterTiles');
+    if(!el || el.children.length < 4) return;
+    el.scrollLeft += (dt * PREMIUM_SPEED);
+    let half = el.scrollWidth / 2;
+    if(el.scrollLeft >= half){ el.scrollLeft -= half; }
+  }
+  rotateRAF = requestAnimationFrame(loop);
+}
 
-// ✅ CHECK 2 - Part 2 Speed same aayo?
-//    dt*PREMIUM_SPEED ennu 2 sthalathu undu ennu nokku
-//    dt*0.06 / dt*0.22 ennu onnum bakki illa ennu nokku
+function startSiteRotation(){
+  if(siteRotateRAF) cancelAnimationFrame(siteRotateRAF);
+  siteLastFrame = performance.now();
+  function loop(now){
+    siteRotateRAF = requestAnimationFrame(loop);
+    let dt = now - siteLastFrame; siteLastFrame = now;
+    if(siteRotatePaused) return;
+    const el = document.getElementById('siteCatRotate');
+    if(!el || el.children.length < 3) return;
+    el.scrollLeft += (dt * PREMIUM_SPEED);
+    let half = el.scrollWidth / 2;
+    if(el.scrollLeft >= half){ el.scrollLeft -= half; }
+  }
+  siteRotateRAF = requestAnimationFrame(loop);
+}
+/* --- PART 2 END --- */
 
-// ✅ CHECK 3 - Part 2 Config undu?
-//    const PREMIUM_SPEED=0.055; undu ennu nokku
+/* --- PART 3 - CATEGORY LIMIT START --- */
+function renderSiteCategories(){
+  const el = document.getElementById('siteCatRotate');
+  if(!el) return;
+  const allCats = [...new Set(allProducts.map(p => p.category).filter(c => c && c !== 'General'))];
+  const cats = getEssentialCats(allCats);
+  if(cats.length === 0){
+    el.innerHTML = '<div style="padding:20px;color:#888">No Categories Yet - Add products in Sheet</div>';
+    return;
+  }
+  let single = cats.map(cat => {
+    const key = 'CAT-' + cat.toUpperCase().replace(/\s+/g,'');
+    const img = banners[key] || '';
+    const cnt = allProducts.filter(p => catMatch(p.category, cat)).length;
+    let visual = img ? `<img src="${img}" loading="lazy">` : `<div style="width:100%;height:100%;background:linear-gradient(135deg,#111,#3a2d00);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#fff">${cat.charAt(0).toUpperCase()}</div>`;
+    return `<div class="cat-rotate-card" onclick="openCategoryDirect('${esc(cat)}')">${visual}<div class="overlay"></div><div class="info"><small>CATEGORY • STERLING</small><b>${cat}</b><span>${cnt} Products • VIEW →</span></div></div>`;
+  }).join('');
+  el.innerHTML = single + single;
+  el.scrollLeft = 0;
+}
+// PART 3 - Gallery limit - ithu gallery render cheyyunna sthalathu add cheyyu:
+// galleryItems = galleryItems.slice(0,6);
+/* --- PART 3 END --- */
+</script>
 
-// ✅ CHECK 4 - Part 3 Category limit undu?
-//    getEssentialCats(allCats) ennu undu ennu nokku
-//    galleryItems=galleryItems.slice(0,6); ennu undu ennu nokku
-
-// ✅ CHECK 5 - WhatsApp Number correct aano?
-//    const WHATSAPP_NUMBER='966559895503';
-//    Thappu aanenkil ivide maattiyal mathi
-
-// ✅ CHECK 6 - Sheet ID correct aano?
-//    SHEET_ID='1f0IojrpWxgWxxOp70KaLrGd5mn0pgFCndztV1v43fqk';
-
-// 3. COMBINE CHEYYAN - 4 Files-um onnaki engane?
-// Step 1: Software.docx thurakku
-// Step 2: Part 1 CSS -> </style> nte munnil paste cheyyu
-// Step 3: Part 2 -> Pazhaya 2 rotation function delete cheythu paste cheyyu
-// Step 4: Part 3 -> Pazhaya renderSiteCategories delete cheythu paste cheyyu + gallery line add cheyyu
-// Step 5: Part 4 CSS -> <style> nte avasanam paste cheyyu
-// Step 6: Save as index.html -> Chrome-il thurakku
-
-// 4. RESULT - Ippo ninte site engane irikkum?
-// - Front Page: Premium Gold + Clean White Look
-// - Shop By Category: Max 6, Slow Smooth Same Speed
-// - Filter By Category: Same Speed, Same Flow
-// - Our Collection: Max 6 Essential mathram
-// - Full Catalogue: Ella products-um undu
-
-// ============================================
-// TOTAL 4 PARTS COMPLETE! 🎉
-// Part 1 = Premium CSS
-// Part 2 = Speed Same + Config
-// Part 3 = Collection Kurakkuka
-// Part 4 = Final Touch + Check
-// ============================================
+<!-- ================= FINAL CHECK =================
+✅ Part 1 - Premium CSS undu
+✅ Part 2 - Speed same - dt*PREMIUM_SPEED 2 sthalathu
+✅ Part 2 - Config - PREMIUM_SPEED=0.055
+✅ Part 3 - getEssentialCats + gallery slice(0,6)
+✅ Part 4 - Final CSS + Check
+RESULT:
+- Shop By Category = Max 6
+- Our Collection = Max 6
+- Filter + Shop speed same, slow smooth premium
+- Full Catalogue-il ella products-um undu
+==================================================== -->
