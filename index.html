@@ -77,14 +77,14 @@ function askPricePassword(){
   if(showPrice) return true;
   let pw=prompt('🔒 PRICE LOCKED\nEnter PRICE Password to see Price & Enter:');
   if(pw===PRICE_PASSWORD){ showPrice=true; applyPriceVisibility(); return true; }
-  alert('Wrong Password! Price locked aayi thudharum. Ullilekku keran pattilla.');
+  alert('Wrong Password! The price remains locked. You cannot enter without a password.');
   return false;
 }
 function askOfferPassword(){
   if(showOffer) return true;
   let pw=prompt('🔒 OFFER LOCKED\nEnter OFFER Password to see Offer:');
   if(pw===OFFER_PASSWORD){ showOffer=true; applyOfferVisibility(); return true; }
-  alert('Wrong Password! Offer locked aayi thudharum.');
+  alert('Wrong Password! The price remains locked. You cannot enter without a password.');
   return false;
 }
 function selectCategory(cat){specialFilter='';rotatePaused=true;document.getElementById('pauseRotateBtn').textContent='▶ Start Rotation';selectedCat=cat;selectedBrand='';searchText='';document.getElementById('searchInput').value='';loadFilterTiles();filterProducts();scrollToProducts();setTimeout(()=>{rotatePaused=false;document.getElementById('pauseRotateBtn').textContent='⏸ Pause Rotation';},5000);} function selectBrand(brand){specialFilter='';rotatePaused=true;document.getElementById('pauseRotateBtn').textContent='▶ Start Rotation';selectedBrand=brand;selectedCat='';searchText='';document.getElementById('searchInput').value='';loadFilterTiles();filterProducts();scrollToProducts();setTimeout(()=>{rotatePaused=false;document.getElementById('pauseRotateBtn').textContent='⏸ Pause Rotation';},5000);} function selectAll(){specialFilter='';selectedCat='';selectedBrand='';searchText='';document.getElementById('searchInput').value='';sortBy='';document.getElementById('sortSelect').value='';loadFilterTiles();filterProducts();} function pushCatalogState(cat,brand){if(isPopStateNav) return;try{history.pushState({view:'catalog',cat:cat||'',brand:brand||''},'', '#catalog');}catch(e){}} function showCatalogViewOnly(cat,brand){document.getElementById('corporateView').style.display='none';document.getElementById('catalogView').style.display='block';window.scrollTo(0,0);loadFilterTiles();filterProducts();} function openCategoryDirect(cat){specialFilter='';selectedCat=cat;selectedBrand='';searchText='';const si=document.getElementById('searchInput');if(si) si.value='';pushCatalogState(cat,'');document.getElementById('corporateView').style.display='none';document.getElementById('catalogView').style.display='block';window.scrollTo(0,0);loadFilterTiles();filterProducts();scrollToProducts();}
