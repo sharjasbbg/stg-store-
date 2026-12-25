@@ -88,20 +88,27 @@ body{background:#f8f7f4;color:#111}a{text-decoration:none;color:inherit}
 .filters button,.filters select,.filters input{height:46px;padding:0 13px;border:1px solid #ddd;border-radius:10px;background:#f8f8f8;font-weight:800;flex-shrink:0}
 .filters input{flex:1;min-width:140px;background:#fff}
 .layoutBtns{display:flex;gap:6px;flex-shrink:0}
-.layoutBtns button{width:48px;padding:0;font-size:15px}
-.layoutBtns button.active{background:#16a34a;color:#fff;border-color:#16a34a}
+.layoutBtns button{width:54px;padding:0;font-size:15px}
+.layoutBtns button.active{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}
 .bannerInfo{margin:14px 15px 0;background:#fff;border-left:5px solid #16a34a;padding:15px;border-radius:0 12px 12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:15px 15px 100px}
-.grid.layout-1{grid-template-columns:1fr}
-.grid.layout-2{grid-template-columns:repeat(2,1fr)}
-.grid.layout-3{grid-template-columns:repeat(3,1fr)}
-.grid.layout-1 .card img.main{height:340px}
-.grid.layout-3 .card img.main{height:170px}
-.grid.layout-3 .cardBody{padding:11px}
-.grid.layout-3 .cardBody h3{font-size:14px}
-.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.09);display:flex;flex-direction:column;border:1px solid #e5e5e5}
-.card img.main{width:100%;height:230px;object-fit:contain;padding:14px}
-.cardBody{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+
+/* ===== PHOTO LAYER 1 / 2 / 3 FIX ===== */
+#products{display:grid!important;width:100%;gap:14px;padding:14px 14px 100px}
+#products.layout-1{grid-template-columns:minmax(0,1fr)!important}
+#products.layout-2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#products.layout-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#products.layout-1 .card img.main{height:340px}
+#products.layout-2 .card img.main{height:230px}
+#products.layout-3 .card img.main{height:160px}
+#products.layout-3 .cardBody{padding:10px}
+#products.layout-3 .cardBody h3{font-size:13px}
+#products.layout-3 .addCartBtn{font-size:13px;min-height:50px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.09);display:flex;flex-direction:column;border:1px solid #e5e5e5;min-width:0;width:100%}
+.card img.main{width:100%;height:230px;object-fit:contain;padding:12px;display:block;background:#fff}
+.cardBody{padding:15px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.cardBody h3{word-break:break-word}
+/* ===== END LAYER FIX ===== */
+
 .muted{color:#666;font-size:12px}
 .price{font-size:20px;font-weight:900;color:#15803d}
 .old{color:#999;text-decoration:line-through;margin-left:6px}
@@ -120,46 +127,37 @@ body{background:#f8f7f4;color:#111}a{text-decoration:none;color:inherit}
 .sheetHead img{width:74px;height:74px;object-fit:contain;border:1px solid #eee;border-radius:14px;padding:6px}
 .close{margin-left:auto;width:42px;height:42px;border-radius:50%;border:0;background:#111;color:#fff;font-size:22px;cursor:pointer;flex-shrink:0}
 
-/* ===== VARIANT BOX FULL WIDTH BIG ===== */
-#variantModal{padding:0!important}
+/* ===== VARIANT BOX CENTER + FULL WIDTH ===== */
+#variantModal{
+  align-items:center!important;
+  justify-content:center!important;
+  padding:12px!important;
+}
 #variantModal .sheet{
-  width:100vw!important;
-  min-width:100vw!important;
+  width:min(97vw,920px)!important;
+  min-width:0!important;
   max-width:920px!important;
-  max-height:96vh!important;
-  border-radius:28px 28px 0 0;
-  padding:28px!important;
-  margin:0 auto!important;
+  max-height:92dvh!important;
+  border-radius:28px!important;
+  padding:26px!important;
+  margin:auto!important;
 }
-@media(min-width:921px){
-  #variantModal .sheet{
-    width:920px!important;
-    min-width:920px!important;
-  }
-}
-#variantModal .sheetHead{gap:18px;margin-bottom:20px;width:100%}
-#variantModal .sheetHead img{width:105px;height:105px;border-radius:18px;padding:8px}
-#variantModal .sheetHead h3{font-size:24px;line-height:1.3}
+#variantModal .sheetHead{gap:16px;margin-bottom:18px;width:100%}
+#variantModal .sheetHead img{width:100px;height:100px;border-radius:18px;padding:8px}
+#variantModal .sheetHead h3{font-size:23px;line-height:1.3}
 #variantModal .sheetHead .muted{font-size:14px;margin-top:4px}
 #variantList{width:100%}
-.variantRow{
-  display:flex;align-items:center;gap:16px;width:100%;
-  min-height:92px;padding:18px 4px;border-bottom:1px solid #eee;
-}
+.variantRow{display:flex;align-items:center;gap:14px;width:100%;min-height:90px;padding:16px 2px;border-bottom:1px solid #eee}
 .variantInfo{flex:1;min-width:0}
 .variantInfo b{font-size:20px}
 .vprice{color:#15803d;font-weight:900;font-size:19px;margin-top:6px}
-.vQty{
-  display:flex;align-items:center;height:62px;
-  border:2px solid #16a34a;border-radius:16px;
-  overflow:hidden;flex-shrink:0;
-}
+.vQty{display:flex;align-items:center;height:62px;border:2px solid #16a34a;border-radius:16px;overflow:hidden;flex-shrink:0}
 .vQty button{width:60px;height:100%;border:0;font-size:30px;font-weight:900;cursor:pointer}
 .vQty button:first-child{background:#dcfce7;color:#15803d}
 .vQty button:last-child{background:#16a34a;color:#fff}
 .vQty span{width:56px;text-align:center;font-size:22px;font-weight:900}
 #variantModal .doneBtn{height:64px;font-size:18px;border-radius:16px;width:100%}
-/* ===== END VARIANT BOX FULL WIDTH ===== */
+/* ===== END VARIANT BOX CENTER ===== */
 
 .doneBtn{width:100%;height:56px;margin-top:16px;border:0;border-radius:14px;background:#16a34a;color:#fff;font-weight:900;font-size:16px;cursor:pointer}
 .cartItem{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
@@ -169,8 +167,8 @@ body.hide-price .price,body.hide-price .old,body.hide-price .vprice{display:none
 .passBox input{width:100%;height:58px;font-size:24px;text-align:center;letter-spacing:8px;border:2px solid #ddd;border-radius:14px;margin:16px 0}
 .passError{color:#dc3545;font-weight:800;min-height:20px}
 @media(min-width:900px){
-.grid.layout-2{grid-template-columns:repeat(3,1fr)}
-.grid.layout-3{grid-template-columns:repeat(4,1fr)}
+#products.layout-2{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#products.layout-3{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
 @media(max-width:700px){
 .nav{display:none}.heroContent h1{font-size:36px}
@@ -178,18 +176,21 @@ body.hide-price .price,body.hide-price .old,body.hide-price .vprice{display:none
 .steps{grid-template-columns:repeat(2,1fr)}
 .catCard{min-width:295px;width:295px;height:380px}
 .slider{height:300px}
-.grid{gap:10px;padding:12px 12px 100px}
-.card img.main{height:180px}
+#products{gap:10px;padding:12px 10px 100px}
+#products.layout-1 .card img.main{height:320px}
+#products.layout-2 .card img.main{height:185px}
+#products.layout-3 .card img.main{height:125px}
 }
 @media(max-width:600px){
+#variantModal{padding:8px!important}
 #variantModal .sheet{
-  width:100vw!important;min-width:100vw!important;max-width:100vw!important;
-  max-height:97vh!important;padding:22px 16px!important;
-  border-radius:26px 26px 0 0;
+  width:97vw!important;max-width:97vw!important;
+  max-height:94dvh!important;padding:20px 15px!important;
+  border-radius:26px!important;
 }
-#variantModal .sheetHead img{width:88px;height:88px}
+#variantModal .sheetHead img{width:86px;height:86px}
 #variantModal .sheetHead h3{font-size:20px}
-.variantRow{min-height:86px;padding:16px 2px}
+.variantRow{min-height:84px;padding:14px 0}
 .variantInfo b{font-size:18px}
 .vprice{font-size:17px}
 .vQty{height:58px}
@@ -210,16 +211,14 @@ body.hide-price .price,body.hide-price .old,body.hide-price .vprice{display:none
 </div>
 <button class="fullBar" onclick="showCatalog()">🛍 CLICK HERE TO VISIT FULL CATALOG → LIVE PRICE & OFFERS</button>
 
-<div class="hero">
-<img class="bg" id="heroImg">
+<div class="hero"><img class="bg" id="heroImg">
 <div class="heroContent">
 <small>STERLING TRADINGS • RIYADH • KSA</small>
 <h1>Everything You Need.<br><span>One Trusted Place.</span></h1>
 <p>6 Premium Brands, 500+ products, live catalogue, live offers and easy WhatsApp ordering for shops, supermarkets, hotels and wholesale customers across Saudi Arabia.</p>
 <button class="btn btnGold" onclick="showCatalog()">🛍 Shop Products Now →</button>
 <a class="btn btnGreen" href="https://wa.me/966559895503">💬 WhatsApp Us</a>
-</div>
-</div>
+</div></div>
 
 <div class="stats">
 <div class="stat"><b>500+</b><span>PRODUCTS</span></div>
@@ -254,8 +253,7 @@ body.hide-price .price,body.hide-price .old,body.hide-price .vprice{display:none
 <div class="featureCard"><div class="icon">✅</div><h3>Genuine Products</h3><p>Our own brands with quality checking.</p></div>
 <div class="featureCard"><div class="icon">💬</div><h3>Easy WhatsApp Order</h3><p>Add to cart and send order on WhatsApp.</p></div>
 <div class="featureCard"><div class="icon">🤝</div><h3>Wholesale Support</h3><p>Special wholesale rates for regular customers.</p></div>
-</div>
-</div>
+</div></div>
 
 <div class="section gray" id="gallery">
 <div class="eyebrow">CURATED FOR YOU</div>
@@ -281,8 +279,7 @@ body.hide-price .price,body.hide-price .old,body.hide-price .vprice{display:none
 <div class="featureCard"><div class="icon">🧹</div><h3>Cleaning Products</h3><p>Complete cleaning range for commercial use.</p></div>
 <div class="featureCard"><div class="icon">🍳</div><h3>Kitchen Products</h3><p>Kitchenware in multiple sizes and variants.</p></div>
 <div class="featureCard"><div class="icon">⚡</div><h3>Electrical & Fans</h3><p>Exhaust fans and electrical products.</p></div>
-</div>
-</div>
+</div></div>
 
 <div class="section">
 <div class="eyebrow">HOW TO ORDER</div>
@@ -310,11 +307,10 @@ body.hide-price .price,body.hide-price .old,body.hide-price .vprice{display:none
 <div class="faq">
 <div class="faqItem"><b>Price engane kaanam?</b><p>PRICE OFF button click cheythu password adichu Unlock cheyyuka.</p></div>
 <div class="faqItem"><b>Offer price engane kaanam?</b><p>OFFER OFF button click cheythu offer password adikkuka.</p></div>
-<div class="faqItem"><b>Variant product engane add cheyyam?</b><p>Green Add to Cart click cheythaal ella variantsum full width boxil list aayi varum, + / - vechu add cheyyam.</p></div>
+<div class="faqItem"><b>Variant product engane add cheyyam?</b><p>Green Add to Cart click cheythaal variants center boxil list aayi varum.</p></div>
 <div class="faqItem"><b>Order engane ayakkam?</b><p>Cart open cheythu WhatsApp Order click cheyyuka.</p></div>
 <div class="faqItem"><b>Delivery undo?</b><p>Riyadh and Saudi Arabia delivery support undu.</p></div>
-</div>
-</div>
+</div></div>
 
 <div class="section" id="contact">
 <div class="eyebrow">CONTACT</div>
@@ -334,8 +330,7 @@ body.hide-price .price,body.hide-price .old,body.hide-price .vprice{display:none
 <button class="offerBtn off" id="offerBtn" onclick="toggleOffer()">🚫 OFFER OFF</button>
 <button class="off" id="priceBtn" onclick="togglePrice()">🙈 PRICE OFF</button>
 <div class="cartBadge" onclick="openCart()">🛒 <span id="cartCount">0</span></div>
-</div>
-</div>
+</div></div>
 
 <div class="page">
 <button class="back" onclick="showCorporate()">← Back to Website</button>
@@ -345,24 +340,22 @@ body.hide-price .price,body.hide-price .old,body.hide-price .vprice{display:none
 <div class="filterTitle"><span>🔍 Filter by Category & Brand</span><span style="color:#16a34a;cursor:pointer" onclick="rotatePaused=!rotatePaused;this.textContent=rotatePaused?'▶ Start':'⏸ Pause'">⏸ Pause</span></div>
 <div class="filterTiles" id="filterTiles"></div>
 <div class="filters">
-<button onclick="selectAll()">Reset All</button>
+<button type="button" onclick="selectAll()">Reset All</button>
 <div class="layoutBtns">
-<button id="layoutBtn1" onclick="setLayout(1)">▭ 1</button>
-<button id="layoutBtn2" class="active" onclick="setLayout(2)">▦ 2</button>
-<button id="layoutBtn3" onclick="setLayout(3)">▦ 3</button>
+<button type="button" id="layoutBtn1" onclick="setLayout(1)">▭ 1</button>
+<button type="button" id="layoutBtn2" class="active" onclick="setLayout(2)">▦ 2</button>
+<button type="button" id="layoutBtn3" onclick="setLayout(3)">▦ 3</button>
 </div>
 <select id="sortSelect" onchange="sortBy=this.value;renderProducts()">
 <option value="">Sort By</option><option value="name">Name A-Z</option>
 <option value="low">Price Low-High</option><option value="high">Price High-Low</option>
 </select>
 <input id="searchInput" placeholder="🔍 Search..." oninput="searchText=this.value;renderProducts()">
-</div>
-</div>
+</div></div>
 
 <div id="bannerInfo"></div>
-<div class="grid layout-2" id="products">Loading Products...</div>
-</div>
-</div>
+<div id="products" class="layout-2">Loading Products...</div>
+</div></div>
 
 <a class="wa" href="https://wa.me/966559895503" target="_blank">💬 CHAT NOW</a>
 
@@ -373,8 +366,7 @@ body.hide-price .price,body.hide-price .old,body.hide-price .vprice{display:none
 <div class="passError" id="passError"></div>
 <button class="doneBtn" onclick="confirmPassword()">Unlock</button>
 <button class="doneBtn" style="background:#eee;color:#111" onclick="closePassword()">Cancel</button>
-</div>
-</div>
+</div></div>
 
 <div class="modal" id="variantModal" onclick="if(event.target===this)closeVariants()">
 <div class="sheet">
@@ -385,8 +377,7 @@ body.hide-price .price,body.hide-price .old,body.hide-price .vprice{display:none
 </div>
 <div id="variantList"></div>
 <button class="doneBtn" onclick="closeVariants()">✓ Done</button>
-</div>
-</div>
+</div></div>
 
 <div class="modal" id="cartModal" onclick="if(event.target===this)this.classList.remove('active')">
 <div class="sheet">
@@ -395,8 +386,7 @@ body.hide-price .price,body.hide-price .old,body.hide-price .vprice{display:none
 <h3 id="cartTotal" style="margin-top:14px"></h3>
 <button class="doneBtn" onclick="orderWhatsApp()">WhatsApp Order</button>
 <button class="doneBtn" style="background:#dc3545" onclick="clearCart()">Clear Cart</button>
-</div>
-</div>
+</div></div>
 
 <script>
 const SHEET_ID='1f0IojrpWxgWxxOp70KaLrGd5mn0pgFCndztV1v43fqk';
@@ -408,6 +398,7 @@ let selectedCat='',selectedBrand='',searchText='',sortBy='',specialFilter='';
 let showPrice=false,showOffer=false,currentVariantProduct=null,rotatePaused=false;
 let passwordFor='',pendingSpecial='';
 let layoutMode=parseInt(localStorage.getItem('stg_layout')||'2');
+if(![1,2,3].includes(layoutMode))layoutMode=2;
 document.body.classList.add('hide-price');
 const $=id=>document.getElementById(id);
 const fmt=n=>'SAR '+Number(n).toFixed(2);
@@ -442,11 +433,22 @@ async function fetchFirst(urls){
  }
  return'';
 }
+
+/* LAYER 1 / 2 / 3 FIX */
 function setLayout(n){
- layoutMode=n;localStorage.setItem('stg_layout',n);
- $('products').className='grid layout-'+n;
- [1,2,3].forEach(x=>$('layoutBtn'+x).classList.toggle('active',x===n));
+ layoutMode=n;
+ localStorage.setItem('stg_layout',String(n));
+ let grid=$('products');
+ if(grid){
+  grid.classList.remove('layout-1','layout-2','layout-3');
+  grid.classList.add('layout-'+n);
+ }
+ [1,2,3].forEach(x=>{
+  let b=$('layoutBtn'+x);
+  if(b)b.classList.toggle('active',x===n);
+ });
 }
+
 function categoryBannerImage(cat){
  let target=norm(cat);
  for(let key in banners){
@@ -467,6 +469,7 @@ function categoryImgTag(cat){
 }
 
 async function loadData(){
+ setLayout(layoutMode);
  let bannerCsv=await fetchFirst([
   'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=banner',
   'https://corsproxy.io/?url='+encodeURIComponent('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet=banner')
@@ -513,7 +516,8 @@ async function loadData(){
   });
  }
  renderSiteCategories();loadFilterTiles();
- setLayout(layoutMode);renderProducts();renderBrands();updateCart();
+ renderProducts();renderBrands();updateCart();
+ setLayout(layoutMode);
 }
 
 function categories(){return[...new Set(products.map(p=>p.category).filter(c=>c&&c!=='General'))]}
@@ -569,7 +573,7 @@ function showCatalog(){specialFilter='';selectedCat='';selectedBrand='';openCata
 function showCorporate(){$('catalogView').style.display='none';$('corporateView').style.display='block';window.scrollTo(0,0)}
 function openCatalog(){
  $('corporateView').style.display='none';$('catalogView').style.display='block';
- window.scrollTo(0,0);loadFilterTiles();setLayout(layoutMode);renderProducts();
+ window.scrollTo(0,0);loadFilterTiles();renderProducts();setLayout(layoutMode);
 }
 function openCategory(cat){specialFilter='';selectedCat=cat;selectedBrand='';openCatalog()}
 function openBrand(brand){specialFilter='';selectedBrand=brand;selectedCat='';openCatalog()}
@@ -660,6 +664,7 @@ function renderProducts(){
    (showOffer&&p.offerNote?'<div class="offerBox">🎁 OFFER: '+esc(p.offerNote)+'</div>':'')+
    '<p class="muted">Stock: '+esc(p.stock)+'</p>'+action+'</div></div>';
  }).join(''):'<div style="padding:30px">No Products Found</div>';
+
  setLayout(layoutMode);
 }
 
@@ -671,6 +676,7 @@ function openVariants(id){
  $('vMeta').textContent=currentVariantProduct.brand+' | '+currentVariantProduct.category;
  renderVariantList();
  $('variantModal').classList.add('active');
+ document.body.style.overflow='hidden';
 }
 function renderVariantList(){
  let p=currentVariantProduct;
@@ -691,7 +697,11 @@ function changeVariantQty(i,d){
  else{cart[key]={qty:qty,name:p.name,size:v.size,price:variantPrice(p,v),image:p.image,id:p.id}}
  updateCart();renderVariantList();renderProducts();
 }
-function closeVariants(){$('variantModal').classList.remove('active');renderProducts()}
+function closeVariants(){
+ $('variantModal').classList.remove('active');
+ document.body.style.overflow='';
+ renderProducts();
+}
 function changeQty(id,d){setQty(id,cartQty(id)+d)}
 function setQty(id,val){
  let p=products.find(x=>x.id===id);
